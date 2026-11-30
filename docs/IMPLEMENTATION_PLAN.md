@@ -46,7 +46,10 @@ Tasks: `api/_lib/labelProvider.ts` (single adapter reading `LABEL_API_KEY`, `LAB
 Files: `api/read-label.ts`, `api/_lib/labelProvider.ts`, `api/_lib/rateLimit.ts`, `src/lib/readLabel.ts`, `src/lib/image.ts`, `scripts/read-demo-labels.ts`, tests.
 Acceptance: client bundle contains none of the env var names or key values; invalid JSON, wrong shape, empty text and `legible: false` all give Retake; request body contains no profile data; the script prints extracted English and Arabic text for each photo; rate limit returns 429 after the limit.
 
-## Phase 3: Mobile UI, Arabic and English with RTL (2:00)
+## Phase 3: Mobile UI, Arabic and English with RTL (2:00) (built; see TRD §4c and UI_UX_BRIEF.md)
+
+Built in `src/ui/`, `src/i18n/`, with component and flow tests. Remaining for the owner: real-phone check (camera, install), native Arabic review, the verified MedlinePlus URL.
+Original plan (kept for reference):
 
 Tasks: screens per `APP_FLOW.md`; language toggle with `dir`; evidence-and-source component; draft badge; follow `UI_UX_BRIEF.md` (reconcile with the ui-ux-pro-max output once installed).
 Files: `src/App.tsx`, `src/screens/*`, `src/components/*`, `src/i18n/en.ts`, `ar.ts`, `src/styles/*`.

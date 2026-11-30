@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "diraa-care",
   "version": "0.0.1",
   "private": true,
@@ -8,14 +8,34 @@
     "read:demo": "tsx --env-file-if-exists=.env.local scripts/read-demo.ts",
     "fetch:test-set": "tsx scripts/fetch-test-set.ts",
     "eval:test-set": "tsx scripts/eval-test-set.ts",
-    "eval:ocr": "tsx --env-file-if-exists=.env.local scripts/eval-ocr.ts"
+    "eval:ocr": "tsx --env-file-if-exists=.env.local scripts/eval-ocr.ts",
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "compare:models": "tsx --env-file-if-exists=.env.local scripts/compare-models.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json"
   },
   "dependencies": {
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "jsdom": "^31.0.1",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vite-plugin-pwa": "^2.0.0",
     "vitest": "^5.1.2"
   }
 }
-

@@ -1,0 +1,92 @@
+﻿@import "tailwindcss";
+
+/* Design tokens. Contrast is checked by src/ui/contrast.test.ts (WCAG 2.2 AA: text 4.5:1, borders and icons 3:1).
+   Nothing found is neutral blue-grey on purpose: green would read as "approved". */
+@theme {
+  --color-canvas: #fafaf7;
+  --color-surface: #ffffff;
+  --color-ink: #1b2430;
+  --color-ink-muted: #4a5565;
+  --color-edge: #667085; /* borders of controls */
+  --color-line: #d0d5dd; /* decorative dividers only */
+  --color-accent: #0f5e63;
+  --color-accent-ink: #ffffff;
+  --color-focus: #0b57d0;
+
+  --color-alert-bg: #fdecea;
+  --color-alert-edge: #b42318;
+  --color-alert-ink: #7a1710;
+
+  --color-unsure-bg: #fff4d6;
+  --color-unsure-edge: #b54708;
+  --color-unsure-ink: #6b3205;
+
+  --color-clear-bg: #eef2f6;
+  --color-clear-edge: #475467;
+  --color-clear-ink: #1d2939;
+
+  --font-sans: "IBM Plex Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  font-family: var(--font-sans);
+  font-size: 100%;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-canvas);
+  font-size: 1.125rem; /* 18 px base */
+  line-height: 1.5;
+}
+
+/* Arabic: its own family first, more line height (no clipped diacritics), never italic or letter-spaced. */
+:lang(ar) {
+  font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+  line-height: 1.85;
+  letter-spacing: 0;
+  font-style: normal;
+}
+:lang(ar) h1,
+:lang(ar) h2,
+:lang(ar) p,
+:lang(ar) li,
+:lang(ar) button,
+:lang(ar) label,
+:lang(ar) summary {
+  padding-block: 0.06em; /* extra room so marks above and below letters are never cut */
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Reading spinner. Disabled for people who prefer reduced motion (a static ring is shown instead). */
+@keyframes diraa-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.diraa-spinner {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  border: 0.3rem solid var(--color-line);
+  border-block-start-color: var(--color-accent);
+  animation: diraa-spin 1s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diraa-spinner {
+    animation: none;
+    border-color: var(--color-accent);
+  }
+}

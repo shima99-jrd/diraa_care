@@ -78,6 +78,9 @@ export const RuleSchema = z
     const canBeUncertain = r.grade === 'uncertain' || r.variants.some((v) => v.unknown_follower);
     if (canBeUncertain && (!r.uncertain_reason_en || !r.uncertain_reason_ar))
       bad('uncertain_reason_en and uncertain_reason_ar are required', ['uncertain_reason_en']);
+    if (r.review_status === 'reviewed' && canBeUncertain)
+      for (const f of ['uncertain_reason_en', 'uncertain_reason_ar'] as const)
+        if (r[f] && (PLACEHOLDERS as readonly string[]).includes(r[f] as string)) bad(`${f} is still a placeholder`, [f]);
 
     // All Arabic wordings need native-speaker review while the rule is a draft.
     if (r.review_status === 'draft') {

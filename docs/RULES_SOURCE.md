@@ -10,4 +10,6 @@ Source: the founder's PRD document, section 6 "Ingredient rules and evidence mod
 - **Other legumes** (pea protein, lentil, soy lecithin, peanut): NOT flagged. Do not add rules for them.
 - **Henna**: out of scope (not a food ingredient). No rule.
 
+Update (founder, Phase 3): the fava source is displayed as "MedlinePlus (link to be confirmed)" until the verified URL is supplied, so `source_name` is now `MedlinePlus`. Founder-approved draft explanations were added for the fava and chickpea rules (both Arabic texts need native review). All other explanations stay "to be supplied by founder".
+
 Arabic variants all need native-speaker review. Explanation text for every rule: "to be supplied by founder"; do not write explanations yourself.

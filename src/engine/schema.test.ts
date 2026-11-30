@@ -26,9 +26,24 @@ describe('data/rules.json', () => {
     }
   });
 
+  it('founder-supplied explanation text is stored exactly, and still a draft (Arabic needs native review)', () => {
+    const [fava, legume, chickpea] = file.rules;
+    expect(fava.explanation_en).toBe('Fava (broad) beans are a well-established trigger of red blood cell breakdown in people with G6PD deficiency.');
+    expect(fava.explanation_ar).toBe('يُعد الفول (الفول العريض والباقلاء) من المحفزات المعروفة لتكسّر خلايا الدم الحمراء لدى المصابين بنقص إنزيم G6PD.');
+    expect(chickpea.explanation_en).toBe('Some local advice suggests caution with chickpeas for G6PD deficiency, but the evidence is limited or conflicting.');
+    expect(chickpea.explanation_ar).toBe('تنصح بعض الإرشادات المحلية بالحذر من الحمص لدى المصابين بنقص إنزيم G6PD، لكن الأدلة محدودة أو متضاربة.');
+    // no other explanation text was written
+    expect(legume.explanation_en).toBe('to be supplied by founder');
+    expect(legume.explanation_ar).toBe('to be supplied by founder');
+    expect(fava.uncertain_reason_en).toBe('to be supplied by founder');
+    expect(chickpea.uncertain_reason_en).toBe('to be supplied by founder');
+    for (const r of file.rules) expect(r.review_status).toBe('draft');
+  });
+
   it('fava and chickpea sources and evidence match RULES_SOURCE.md', () => {
     const fava = file.rules[0];
-    expect(fava.source_name).toBe('MedlinePlus, G6PD deficiency (exact link to be confirmed by founder)');
+    expect(fava.source_name).toBe('MedlinePlus'); // verified link to be pasted by the founder later; source_url stays null
+    expect(fava.source_url).toBeNull();
     expect(fava.evidence_level).toBe('Established');
     expect(fava.grade).toBe('alert');
     expect(file.rules[2]).toMatchObject({ source_name: 'source to be supplied', evidence_level: 'Limited or conflicting', grade: 'uncertain' });
@@ -71,8 +86,13 @@ describe('schema: "Not applicable" and the "None" source need label_ambiguity', 
 
 describe('schema: other rules', () => {
   it('reviewed needs reviewer and date', () => expect(fails({ ...base(), review_status: 'reviewed' })).toBe(true));
-  it('reviewed rule cannot keep placeholder text', () =>
-    expect(fails({ ...base(), review_status: 'reviewed', reviewer_name: 'A', review_date: '2026-12-01' })).toBe(true));
+  const reviewed = { review_status: 'reviewed', reviewer_name: 'A', review_date: '2026-12-01' };
+  it('reviewed rule cannot keep placeholder explanation text', () => expect(fails({ ...legume(), ...reviewed })).toBe(true));
+  it('reviewed rule cannot keep a placeholder uncertain reason', () => {
+    // fava has real explanations and a real source now, but its uncertain reason (used for unclear wording) is still a placeholder
+    expect(fails({ ...base(), ...reviewed })).toBe(true);
+    expect(fails({ ...base(), ...reviewed, uncertain_reason_en: 'x', uncertain_reason_ar: 'y' })).toBe(false);
+  });
   it('draft cannot carry reviewer fields', () => expect(fails({ ...base(), reviewer_name: 'A' })).toBe(true));
   it('uncertain rule needs both reasons', () => expect(fails({ ...legume(), uncertain_reason_ar: null })).toBe(true));
   it('rule with unknown_follower needs reasons', () => expect(fails({ ...base(), uncertain_reason_en: null })).toBe(true));

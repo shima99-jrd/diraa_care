@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { matchIngredients } from '../src/engine/match';
 import { parseRulesFile } from '../src/engine/schema';
 import { ConfigError, loadConfig } from '../src/server/config';
-import { ProviderError, readLabel, type ImageMime } from '../src/server/labelProvider';
+import { ProviderError, readLabelChain, type ImageMime } from '../src/server/labelProvider';
 
 const PHOTOS = ['hit.jpg', 'ambiguous.jpg', 'nothing.jpg'];
 const MIME: Record<string, ImageMime> = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
@@ -24,7 +24,7 @@ async function main() {
     }
     throw e;
   }
-  console.log(`model: ${cfg.model} | timeout: ${cfg.timeoutMs} ms | key: set`);
+  console.log(`model: ${cfg.model} | fallbacks: ${cfg.fallbacks.join(', ') || 'none'} | total budget: ${cfg.timeoutMs} ms | key: set`);
 
   const rules = parseRulesFile(JSON.parse(readFileSync('data/rules.json', 'utf8'))).rules;
   let failures = 0;
@@ -40,9 +40,9 @@ async function main() {
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     const t0 = Date.now();
     try {
-      const r = await readLabel({ bytes: new Uint8Array(readFileSync(path)), mimeType: MIME[ext] }, cfg);
+      const { result: r, model } = await readLabelChain({ bytes: new Uint8Array(readFileSync(path)), mimeType: MIME[ext] }, cfg);
       const ms = Date.now() - t0;
-      console.log(`status: ok | latency: ${ms} ms | legible: ${r.legible}`);
+      console.log(`status: ok | model: ${model} | latency: ${ms} ms | legible: ${r.legible}`);
       console.log('text:', r.text === '' ? '(empty)' : r.text);
       const m = matchIngredients(r.text, rules, { legible: r.legible });
       console.log(`grade: ${m.outcome}${m.retakeReason ? ` (${m.retakeReason})` : ''}`);

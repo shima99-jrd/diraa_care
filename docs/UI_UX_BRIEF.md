@@ -1,70 +1,80 @@
-# DIRAA CARE: UI/UX Brief
+# DIRAA CARE: UI/UX Brief (final for Phase 3)
 
-**Status: DRAFT. The ui-ux-pro-max skill is NOT yet installed** (Node.js is missing on this machine and the skill's install paths need it; see the review summary). This brief was written from general accessibility and health-UI practice. Once the skill is installed, run its design-system search with the RTL option and reconcile this document with its output before Phase 3. Nothing here is a verified recommendation from the skill.
+Status: final for Phase 3. **Process note:** the ui-ux-pro-max skill and impeccable were not available in this environment, so neither was used. Design decisions below were made from general accessibility and health-UI practice and are enforced by automated checks (see §10) and a visual check in the browser. If the skills are installed later, run them against this brief and reconcile any differences.
 
 ## 1. Design direction
 
-Calm, plain, trustworthy. This is an information tool used standing in an aisle, often one-handed, sometimes anxiously. Prefer clarity over brand flair: large type, few elements per screen, honest wording, one primary action per screen. No gamification, no scores, no confetti, no mascots. Avoid anything that looks like a medical diagnosis.
+Calm, plain, trustworthy. An information tool used in an aisle, often one-handed. Large type, one primary action per screen, honest wording. No scores, no gamification, no mascots, nothing that looks like a diagnosis. Light theme only (dark mode is not shipped).
 
-## 2. Colour and type (proposed, to validate)
+## 2. Colour (tokens in `src/ui/styles.css`)
 
-- Base: off-white background, near-black text, one calm accent (deep teal or blue) for actions.
-- Result tones are secondary signals only: Alert = warm red/orange, Uncertain = amber, Nothing found = **neutral grey-blue, not green** (green reads as "approved", which we must not imply).
-- Contrast: body text ≥ 4.5:1, large text and UI components ≥ 3:1 (WCAG 2.2 AA target). Test in light and dark mode if dark mode is shipped; otherwise light only for tonight.
-- Type: one family covering Latin and Arabic with matching weights (candidates: Noto Sans + Noto Sans Arabic, or IBM Plex Sans + IBM Plex Sans Arabic; to decide). Base 18 px, headings 24 to 28 px. Arabic gets ~10% more line height (about 1.6) than English (about 1.45). Never use italics for Arabic.
-- Numerals: keep source and evidence text in the language it was written; do not force Arabic-Indic digits.
+| Token | Value | Use |
+| --- | --- | --- |
+| canvas / surface | `#fafaf7` / `#ffffff` | page / cards |
+| ink / ink-muted | `#1b2430` / `#4a5565` | text |
+| accent / accent-ink | `#0f5e63` / `#ffffff` | primary button, app name |
+| edge | `#667085` | control borders |
+| focus | `#0b57d0` | focus ring (3 px) |
+| alert bg / edge / ink | `#fdecea` / `#b42318` / `#7a1710` | Alert |
+| unsure bg / edge / ink | `#fff4d6` / `#b54708` / `#6b3205` | Uncertain |
+| clear bg / edge / ink | `#eef2f6` / `#475467` / `#1d2939` | Nothing found |
 
-## 3. Arabic RTL and English
+Nothing found is neutral blue-grey, never green (green reads as approved). Contrast is verified in `contrast.test.ts`: all text pairs at least 4.5:1, borders, icons and the focus ring at least 3:1.
 
-- Set `<html lang dir>` from the chosen language; build with CSS logical properties so layout mirrors automatically.
-- Mirror: navigation, back arrows, progress, list bullets. Do not mirror: the camera icon, brand mark, product photos, URLs, numbers.
-- Mixed-direction text (a Latin ingredient like "Vicia faba" inside Arabic) uses `<bdi>` or `unicode-bidi: isolate`.
-- Language toggle always visible on the capture screen and in settings. Result language follows the toggle, not the label language.
-- Test every screen in both directions at 360 px width.
+## 3. Type
 
-## 4. Mobile layout
+- Latin: **IBM Plex Sans** (400, 600). Arabic: **IBM Plex Sans Arabic** (400, 600). Self-hosted through `@fontsource` (latin and arabic subsets only, about 135 kB of font files), no third-party requests.
+- Base 18 px; headings 24 to 30 px; result label 30 px. Arabic line height 1.85 (English 1.5), no letter spacing, no italics, extra block padding on text so diacritics are never clipped.
+- Matched wording from the label is shown in a bordered chip (`<bdi dir="auto">`), not in quotation marks, because quote marks reorder badly when Latin text sits inside Arabic text.
 
-- Single column, 16 px side gutters, 360 to 430 px design widths.
-- Primary action fixed at the bottom within thumb reach; touch targets ≥ 48 px.
-- Camera screen: full-width viewfinder, guide frame for the ingredient list, shutter button centred bottom, upload as secondary text button.
-- Results scroll; the label and headline sit above the fold; the draft badge is visible without scrolling.
+## 4. Arabic RTL and English
 
-## 5. The three results (colour is never the only signal)
+- `<html lang dir>` and the wrapper follow the language toggle; the choice is saved in the on-device profile.
+- Layout uses logical properties only (`ms-`, `ps-`, `text-start`, `border-s-*`, `border-block-start-color`); `logical.test.ts` fails on any physical left/right utility or property.
+- Mirrored automatically: layout order, the heavy Alert edge, list indents. Not mirrored: icons, the camera and upload glyphs.
+- The language toggle (labelled in the other language, with its own `lang`) is on every screen header.
+- Result language follows the toggle, not the language of the label.
+- Arabic strings are drafts and need native-speaker review.
 
-Each result has: a **distinct icon shape**, a **text label**, a **different layout cue**, plus the colour.
+## 5. Layout
 
-| Result | Icon (shape) | Label | Cue | Tone |
+Single column, max width 28 rem, 16 px gutters, designed at 360 to 430 px. The primary action is a full-width button. Touch targets at least 48 px (`min-h-12`; links `min-h-11`), above the 44 px minimum; a test asserts every button, link, summary and file label carries a minimum height class.
+
+## 6. The three results (colour is never the only signal)
+
+| Result | Icon shape | Label | Border | Tone |
 | --- | --- | --- | --- | --- |
-| Alert | filled triangle with "!" | "Alert" / "تنبيه" | solid bordered card, heavy left (start) edge | red/orange |
-| Uncertain | circle with "?" | "Uncertain" / "غير مؤكد" | dashed border card | amber |
-| Nothing found | outlined circle with a dash, no tick | "Nothing found" / "لم نجد شيئًا" | thin neutral border, mandatory "not a guarantee" line directly under the headline | neutral grey-blue |
+| Alert | solid triangle with "!" | Alert / تنبيه | 4 px solid, extra heavy edge on the start side | red |
+| Uncertain | circle with "?" | Uncertain / غير مؤكد | 4 px dashed | amber |
+| Nothing found | outlined circle with a dash (no tick) | Nothing found / لم نجد شيئًا | 2 px solid, thin | neutral |
 
-Rules: never use a tick or shield icon on any result; never green; "Nothing found" shows its not-a-guarantee line at the same text size as the headline.
+No tick and no shield anywhere. Nothing found shows the "not a guarantee" sentence at headline size directly under the headline.
 
-## 6. Evidence-level and source-link component
+Every result also shows: the matched wording as printed, the reason from the rule fields, the evidence level, the source (link, or "link to be confirmed" / "source to be supplied"), the scope line, the draft-rules badge, and the medical note. The label-ambiguity rule shows a label-limit note instead of an evidence level and source (it is not a medical claim). Retake and Error use a neutral card with their own icons.
 
-A small card under every result: "Evidence level: {level}" with a short level indicator that is text-first (a labelled chip, not stars), "Source: {name}" as a link with an external-link icon, opens in a new tab, and a plain "Link to be supplied" state when no URL exists. Level definitions come from the owner (open question Q4); do not invent a scale.
+## 7. Evidence-and-source component
 
-## 7. Draft-rules badge
+`EvidenceSource`: "Evidence level: Established" and "Source: MedlinePlus (link to be confirmed)" as text-first lines (no stars). With a URL it renders a real link (new tab, `rel="noopener noreferrer"`, an accessible name that says it opens in a new tab). Placeholder text from the rules ("to be supplied by founder") is never shown to users; fixed "pending" strings are used instead.
 
-Persistent pill on every result and in the footer: "Draft rules, pending specialist review" / Arabic equivalent. Shown whenever any matched rule or the table is not `reviewed`. Neutral outline style, readable size (≥ 14 px), not dismissible, not decorative.
+## 8. Draft-rules badge
 
-## 8. Empty and error states
+Outlined pill with a pencil icon: "Draft rules, pending specialist review". Shown on every result and on Welcome and Scan while any rule is a draft; not dismissible; 14 px semibold.
 
-- Capture screen, first use: short how-to with 3 tips, plus "Try a demo product".
-- Retake: friendly, specific tips, one big "Retake photo" button; no result shown.
-- Error: one sentence, "Try again", demo fallback.
-- Offline: banner at top; scanning disabled with an explanation; demo items still work.
-- History empty (if built): "No scans yet."
+## 9. Screens and states
 
-## 9. Accessibility
+Welcome and profile pick (G6PD selectable; allergies and medicines visible but disabled, "Coming later"), Scan (camera and upload buttons, three tips, offline note), Reading (spinner, Cancel; reduced-motion shows a static ring), Result, Retake, Error (specific message per cause, Try again re-sends the photo from memory), Offline banner. Focus moves to the screen heading on each change; results are in an `aria-live="polite"` region.
 
-- Screen-reader order matches visual order in both directions; result label is the first thing announced; `aria-live="polite"` on the result region.
-- Visible focus rings; minimum 48 px targets; text resizable to 200% without loss.
-- Respect `prefers-reduced-motion`; the reading screen uses a simple indicator, no animation required.
-- Camera must have an upload alternative; all images have alt text; icons have text labels.
-- Plain language, reading level around lower secondary; avoid medical jargon; no idioms in translations.
+## 10. Accessibility and checks
 
-## 10. Component list
+- Automated: contrast tokens, logical properties, touch-target classes, forbidden safety words on every screen and result in both languages, localStorage failure, offline and cancel flows.
+- Reduced motion respected. Visible 3 px focus ring. Text scales with the system font size.
+- Camera has an upload alternative. All icons are decorative with text beside them.
+- Checked visually at 375 px in English and Arabic for Welcome, Scan, Alert, Uncertain, Nothing found and Retake (a real label image through the real API). Not yet checked on real phones or with a screen reader.
 
-`LanguageToggle`, `ProfilePicker`, `CaptureView`, `ReadingIndicator`, `ResultCard` (variants: Alert, Uncertain, NothingFound), `EvidenceSource`, `DraftBadge`, `NotAGuarantee`, `RetakePanel`, `ErrorPanel`, `OfflineBanner`, `DemoList`, `ReadTextViewer` ("what we read"), `PrimaryButton`, `SecondaryButton`, `SettingsSheet`, (Phase 6) `IngredientConfirm`, `DemoEntryTag`.
+## 11. Photo handling (UX-relevant decisions)
+
+The photo is resized in the browser before upload: longest side 1600 px, JPEG quality 0.82 (about 300 to 600 kB instead of 3 to 8 MB) so reading is fast. It is never stored; it stays in memory for one scan (so Try again works) and is dropped afterwards.
+
+## 12. Components built
+
+`Icon`, `Button`, `FileButton`, `LanguageToggle`, `Header`, `DraftBadge`, `OfflineBanner`, `ResultPanel` (with `EvidenceSource` and rule cards), `FeedbackPlaceholder` (Phase 4, renders nothing), `Screen`, `Footer`, and the screens Welcome, Scan, Reading, Retake, Error.

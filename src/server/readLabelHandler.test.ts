@@ -41,6 +41,27 @@ describe('happy path', () => {
   });
 });
 
+describe('model fallback through the endpoint', () => {
+  it('primary 503 -> fallback answers; response is still exactly { text, legible }; log names the model that answered', async () => {
+    const env = { ...FAKE_ENV, LABEL_MODEL_FALLBACKS: 'backup-model' };
+    const { deps, fetchImpl, logs } = setup([new Response('busy', { status: 503 }), ok({ text: 'sugar, fava flour, salt', legible: true })], env);
+    const { res, body } = await call(imageRequest(JPEG), deps);
+    expect(res.status).toBe(200);
+    expect(Object.keys(body).sort()).toEqual(['legible', 'text']);
+    expect(fetchImpl.calls).toHaveLength(2);
+    expect(logs[0].model).toBe('backup-model');
+    expect(JSON.stringify(body)).not.toContain('backup-model');
+  });
+  it('all models busy -> 502, no text', async () => {
+    const env = { ...FAKE_ENV, LABEL_MODEL_FALLBACKS: 'b1,b2' };
+    const { deps, fetchImpl } = setup([new Response('busy', { status: 503 })], env);
+    const { res, body } = await call(imageRequest(JPEG), deps);
+    expect(res.status).toBe(502);
+    expect(body).not.toHaveProperty('text');
+    expect(fetchImpl.calls).toHaveLength(3);
+  });
+});
+
 describe('input validation', () => {
   it('oversized image (declared length) -> 413 and the provider is not called', async () => {
     const { deps, fetchImpl } = setup([ok({ text: 'x', legible: true })], { ...FAKE_ENV, LABEL_MAX_IMAGE_BYTES: '100' });

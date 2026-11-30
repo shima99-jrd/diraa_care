@@ -53,7 +53,10 @@ npm install          # install deps
 npm run dev          # local dev
 npm test             # vitest: engine, schema, safety strings, offline demo
 npm run build        # production build
-npm run read:demo    # run demo-photos/ through the configured model, print extracted text
+npm run read:demo    # run public/demo photos through the configured model chain, print extracted text
+npm run compare:models # run public/demo photos through each configured model separately
+npm run typecheck    # tsc --noEmit
+npm run dev          # UI and API together (reads .env.local)
 ```
 
 ## Folder structure (planned)

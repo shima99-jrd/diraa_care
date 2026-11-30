@@ -78,7 +78,44 @@ async function mapHttpError(resp: Response): Promise<ProviderError> {
   return new ProviderError('provider_error', status);
 }
 
-/** Read the ingredient text from one image. At most one retry, only for invalid model output. */
+/** Errors that make the chain move on to the next model: provider busy (503), rate limited (429), timeout. */
+function isFallbackWorthy(e: ProviderError): boolean {
+  return e.kind === 'timeout' || e.kind === 'rate_limited' || (e.kind === 'provider_error' && e.status === 503);
+}
+
+/**
+ * Read with the primary model; on 503, 429 or timeout try each fallback in order.
+ * The total time budget (cfg.timeoutMs) is shared: each model gets an equal share of what is left,
+ * so a slow primary cannot use up the whole budget. Invalid output, a rejected model name and other
+ * errors do not fall through (they are returned as they are).
+ * Returns the model that produced the result so it can be logged (never sent to the client).
+ */
+export async function readLabelChain(
+  image: { bytes: Uint8Array; mimeType: ImageMime },
+  cfg: ServerConfig,
+  fetchImpl: typeof fetch = fetch,
+  now: () => number = Date.now,
+): Promise<{ result: ReadResult; model: string }> {
+  const models = [cfg.model, ...cfg.fallbacks];
+  const deadline = now() + cfg.timeoutMs;
+  let last: ProviderError | null = null;
+  for (let i = 0; i < models.length; i++) {
+    const remaining = deadline - now();
+    if (remaining <= 0) break;
+    const share = Math.max(1, Math.floor(remaining / (models.length - i)));
+    try {
+      const result = await readLabel(image, { ...cfg, model: models[i], timeoutMs: share }, fetchImpl);
+      return { result, model: models[i] };
+    } catch (e) {
+      if (!(e instanceof ProviderError)) throw e;
+      last = e;
+      if (!isFallbackWorthy(e)) throw e;
+    }
+  }
+  throw last ?? new ProviderError('timeout');
+}
+
+/** Read the ingredient text from one image with ONE model. At most one retry, only for invalid model output. */
 export async function readLabel(
   image: { bytes: Uint8Array; mimeType: ImageMime },
   cfg: ServerConfig,

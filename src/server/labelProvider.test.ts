@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { loadConfig, ConfigError } from './config';
-import { parseModelOutput, ProviderError, readLabel, SYSTEM_PROMPT } from './labelProvider';
+import { parseModelOutput, ProviderError, readLabel, readLabelChain, SYSTEM_PROMPT } from './labelProvider';
 import { CFG, FAKE_ENV, hangUntilAborted, JPEG, mockFetch, ok } from './testHelpers';
 
 const img = { bytes: JPEG, mimeType: 'image/jpeg' as const };
@@ -27,13 +27,79 @@ describe('config', () => {
       expect(String((e as Error).message)).not.toMatch(/secret-value-123/);
     }
   });
-  it('rejects a bad URL and bad numbers; defaults are 20 s, 5 MB', () => {
+  it('rejects a bad URL and bad numbers; defaults are 25 s total budget, 5 MB', () => {
     expect(() => loadConfig({ ...FAKE_ENV, LABEL_API_BASE: 'not a url' })).toThrow(ConfigError);
     expect(() => loadConfig({ ...FAKE_ENV, LABEL_TIMEOUT_MS: 'abc' })).toThrow(ConfigError);
     const c = loadConfig(FAKE_ENV);
-    expect(c.timeoutMs).toBe(20_000);
+    expect(c.timeoutMs).toBe(25_000);
     expect(c.maxBytes).toBe(5 * 1024 * 1024);
     expect(c.apiBase).toBe('https://provider.test/v1');
+  });
+  it('fallbacks: default list, custom list, "none", duplicates and the primary removed', () => {
+    const base = { LABEL_API_KEY: 'k', LABEL_API_BASE: 'https://p.test/v1', LABEL_MODEL: 'primary' };
+    expect(loadConfig(base).fallbacks).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash']);
+    expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: '  ' }).fallbacks).toEqual(['gemini-3.8-flash', 'gemini-3.6-flash']);
+    expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: 'a, b ,a,primary' }).fallbacks).toEqual(['a', 'b']);
+    expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: 'none' }).fallbacks).toEqual([]);
+  });
+});
+
+describe('model chain (503 / 429 / timeout fall through, within one total budget)', () => {
+  const chainCfg = { ...CFG, model: 'primary', fallbacks: ['fb1', 'fb2'], timeoutMs: 3000 };
+  const sentModel = (f: ReturnType<typeof mockFetch>, i: number) => JSON.parse(String(f.calls[i].init.body)).model;
+  const good = () => ok({ text: 'sugar, salt, flour', legible: true });
+
+  it('primary works: no fallback is called', async () => {
+    const f = mockFetch([good()]);
+    const r = await readLabelChain(img, chainCfg, f);
+    expect(r.model).toBe('primary');
+    expect(f.calls).toHaveLength(1);
+  });
+  it('503 on the primary -> first fallback answers', async () => {
+    const f = mockFetch([new Response('busy', { status: 503 }), good()]);
+    const r = await readLabelChain(img, chainCfg, f);
+    expect(r.model).toBe('fb1');
+    expect([0, 1].map((i) => sentModel(f, i))).toEqual(['primary', 'fb1']);
+  });
+  it('429, then 503, then success on the last fallback, in order', async () => {
+    const f = mockFetch([new Response('', { status: 429 }), new Response('', { status: 503 }), good()]);
+    const r = await readLabelChain(img, chainCfg, f);
+    expect(r.model).toBe('fb2');
+    expect([0, 1, 2].map((i) => sentModel(f, i))).toEqual(['primary', 'fb1', 'fb2']);
+  });
+  it('a timeout on the primary falls through, and does not use the whole budget', async () => {
+    const f = mockFetch([hangUntilAborted, good()]);
+    const t0 = Date.now();
+    const r = await readLabelChain(img, { ...chainCfg, timeoutMs: 600 }, f);
+    expect(r.model).toBe('fb1');
+    expect(Date.now() - t0).toBeLessThan(600); // primary got ~1/3 of the budget (200 ms)
+  });
+  it('all models fail -> the last error is thrown', async () => {
+    const f = mockFetch([new Response('', { status: 503 })]);
+    await expectKind(readLabelChain(img, chainCfg, f), 'provider_error');
+    expect(f.calls).toHaveLength(3);
+  });
+  it('all models time out -> timeout, within the total budget', async () => {
+    const f = mockFetch([hangUntilAborted]);
+    const t0 = Date.now();
+    await expectKind(readLabelChain(img, { ...chainCfg, timeoutMs: 300 }, f), 'timeout');
+    expect(Date.now() - t0).toBeLessThan(900);
+    expect(f.calls).toHaveLength(3);
+  });
+  it('other errors do not fall through (500, 401, rejected model, invalid output)', async () => {
+    for (const steps of [[new Response('', { status: 500 })], [new Response('', { status: 401 })], [new Response('', { status: 404 })], [ok('bad'), ok('bad')]]) {
+      const f = mockFetch(steps as Response[]);
+      await readLabelChain(img, chainCfg, f).then(
+        () => expect.unreachable(),
+        (e) => expect(e).toBeInstanceOf(ProviderError),
+      );
+      expect(new Set(f.calls.map((_, i) => sentModel(f, i)))).toEqual(new Set(['primary']));
+    }
+  });
+  it('with no fallbacks configured only the primary is tried', async () => {
+    const f = mockFetch([new Response('', { status: 503 })]);
+    await expectKind(readLabelChain(img, { ...chainCfg, fallbacks: [] }, f), 'provider_error');
+    expect(f.calls).toHaveLength(1);
   });
 });
 

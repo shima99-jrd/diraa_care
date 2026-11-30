@@ -6,7 +6,7 @@
 // The output is plain data: it is returned as JSON, never rendered as HTML, never used to build
 // sentences or to choose rules (the matching engine does that from the rules table).
 import { ConfigError, loadConfig, type ServerConfig } from './config';
-import { ProviderError, readLabel, type ImageMime } from './labelProvider';
+import { ProviderError, readLabelChain, type ImageMime } from './labelProvider';
 import { RateLimiter, stats } from './rateLimit';
 
 export interface Deps {
@@ -117,7 +117,8 @@ export async function handleReadLabel(req: Request, deps: Deps): Promise<Respons
 
   try {
     stats.providerCalls += 1;
-    const result = await readLabel({ bytes, mimeType: real }, cfg, deps.fetchImpl);
+    const { result, model: used } = await readLabelChain({ bytes, mimeType: real }, cfg, deps.fetchImpl);
+    model = used; // log which model actually answered (never sent to the client)
     // Response is exactly { text, legible }, whatever the label said.
     return done(200, result.legible ? 'ok' : 'not_legible', json(200, { text: result.text, legible: result.legible }));
   } catch (e) {

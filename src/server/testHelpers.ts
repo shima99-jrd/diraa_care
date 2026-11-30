@@ -1,16 +1,19 @@
 // Test helpers: a mocked provider (no network) and request builders. Not imported by app code.
 import type { ServerConfig } from './config';
 
+/** Fallbacks are switched off here so single-model tests stay simple; chain tests set them explicitly. */
 export const FAKE_ENV = {
   LABEL_API_KEY: 'test-key-not-real',
   LABEL_API_BASE: 'https://provider.test/v1/',
   LABEL_MODEL: 'test-model',
+  LABEL_MODEL_FALLBACKS: 'none',
 };
 
 export const CFG: ServerConfig = {
   apiKey: FAKE_ENV.LABEL_API_KEY,
   apiBase: 'https://provider.test/v1',
   model: FAKE_ENV.LABEL_MODEL,
+  fallbacks: [],
   timeoutMs: 1000,
   maxBytes: 5 * 1024 * 1024,
   ratePerMinute: 10,
@@ -60,6 +63,6 @@ export function imageRequest(
   return new Request(opts.url ?? 'https://app.test/api/read-label', {
     method,
     headers,
-    body: method === 'POST' && bytes ? bytes : undefined,
+    body: method === 'POST' && bytes ? (bytes as BodyInit) : undefined,
   });
 }
