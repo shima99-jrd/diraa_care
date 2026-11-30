@@ -128,7 +128,7 @@ export function FeedbackPlaceholder() {
 export function useFocusOnMount<T extends HTMLElement>() {
   const ref = useRef<T>(null);
   useEffect(() => {
-    ref.current?.focus();
+    ref.current?.focus({ preventScroll: true });
   }, []);
   return ref;
 }

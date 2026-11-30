@@ -4,15 +4,21 @@ import '@fontsource/ibm-plex-sans/latin-600.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-400.css';
 import '@fontsource/ibm-plex-sans-arabic/arabic-600.css';
 import './ui/styles.css';
-import { StrictMode } from 'react';
+import { StrictMode, type ComponentType } from 'react';
 import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
-import App from './ui/App';
 
 registerSW({ immediate: true });
 
-createRoot(document.getElementById('root')!).render(
-  <StrictMode>
-    <App />
-  </StrictMode>,
-);
+const root = createRoot(document.getElementById('root')!);
+const show = (Page: ComponentType) =>
+  root.render(
+    <StrictMode>
+      <Page />
+    </StrictMode>,
+  );
+
+// /showcase is a separate, lazily loaded page (an Arabic showcase with saved results and no network calls).
+// The two pages are loaded separately, so the showcase never loads the main app's reading code, and the main app is untouched.
+if (/^\/showcase\/?$/.test(window.location.pathname)) void import('./showcase/Showcase').then((m) => show(m.default));
+else void import('./ui/App').then((m) => show(m.default as ComponentType));

@@ -1,0 +1,484 @@
+/* /showcase styles. Logical properties only (the page is RTL). Deep green page with a dot grid, cream and gold accents;
+   inside the phone: cream background, rounded white cards, large tap targets, bottom tab bar. */
+.sc-root {
+  /* art + phone (light surfaces) */
+  --sc-bg: #0b2e26;
+  --sc-card: #ffffff;
+  --sc-line: #cfd6cf;
+  --sc-cream: #f6efdc;
+  --sc-gold: #d4ae52;
+  --sc-ink: #16241f;
+  --sc-mute: #5b6b64;
+  /* dark page */
+  --sc-page: #0b2e26;
+  --sc-panel: #123d33;
+  --sc-mini: #0e362c;
+  --sc-border: #2f6554;
+  --sc-text: #f6efdc;
+  --sc-text-mute: #c3d3c9;
+  min-height: 100dvh;
+  color: var(--sc-text);
+  background-color: var(--sc-page);
+  background-image: radial-gradient(circle at 1px 1px, rgb(246 239 220 / 0.11) 1px, transparent 0);
+  background-size: 22px 22px;
+  font-size: 1.0625rem;
+}
+
+/* ---------- header ---------- */
+.sc-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 1.25rem;
+  background: rgb(11 46 38 / 0.94);
+  backdrop-filter: blur(8px);
+  border-block-end: 1px solid var(--sc-border);
+}
+.sc-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.sc-brand-name {
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--sc-cream);
+  line-height: 1.2;
+}
+.sc-brand-tag {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sc-gold);
+  line-height: 1.4;
+}
+.sc-header-note {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--sc-text-mute);
+}
+@media (max-width: 640px) {
+  .sc-header-note {
+    display: none;
+  }
+}
+
+/* ---------- layout ---------- */
+.sc-main {
+  display: flex;
+  flex-direction: column;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-block: 0 2.5rem;
+}
+.sc-phone-wrap {
+  order: 1;
+}
+.sc-panel-col {
+  order: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 0;
+}
+@media (min-width: 1024px) {
+  .sc-main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 420px;
+    gap: 3rem;
+    align-items: start;
+    padding: 2.5rem 1.5rem;
+  }
+  .sc-phone-wrap {
+    order: 2;
+    position: sticky;
+    inset-block-start: 5.5rem;
+    justify-self: center;
+  }
+  .sc-panel-col {
+    order: 1;
+    padding: 0;
+    gap: 1.75rem;
+  }
+}
+
+/* ---------- explanation page ---------- */
+.sc-eyebrow {
+  margin: 0;
+  color: var(--sc-gold);
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.sc-h1 {
+  margin: 0.4rem 0 0;
+  font-size: clamp(1.9rem, 4.2vw, 3rem);
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--sc-cream);
+}
+.sc-h2 {
+  margin: 0.8rem 0 0;
+  font-size: clamp(1.45rem, 2.6vw, 2rem);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sc-cream);
+}
+.sc-body {
+  margin: 0.8rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.9;
+  color: var(--sc-text-mute);
+}
+.sc-step {
+  background: var(--sc-panel);
+  border: 1px solid var(--sc-border);
+  border-radius: 1.5rem;
+  padding: 1.5rem;
+}
+@media (min-width: 1024px) {
+  .sc-step {
+    padding: 2rem;
+  }
+}
+.sc-step-art {
+  margin-block: 1rem 0.2rem;
+  padding: 0.75rem;
+  background: var(--sc-cream);
+  border-radius: 1.25rem;
+}
+.sc-step-art svg {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  margin-inline: auto;
+}
+.sc-art-row {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+.sc-art-row svg {
+  max-width: 76px;
+}
+.sc-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+}
+.sc-mini {
+  background: var(--sc-mini);
+  border: 1px solid var(--sc-border);
+  border-radius: 1rem;
+  padding: 0.9rem 1rem;
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+.sc-mini p {
+  margin: 0;
+}
+.sc-mini-label {
+  color: var(--sc-gold);
+  font-weight: 700;
+  margin-block-end: 0.25rem !important;
+}
+.sc-say {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-inline-start: 4px solid var(--sc-gold);
+  background: rgb(212 174 82 / 0.1);
+  border-start-end-radius: 0.75rem;
+  border-end-end-radius: 0.75rem;
+  color: var(--sc-cream);
+  line-height: 1.8;
+}
+.sc-say span {
+  color: var(--sc-gold);
+  font-weight: 700;
+}
+.sc-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-block-start: 1.25rem;
+}
+.sc-count {
+  margin: 0;
+  color: var(--sc-text-mute);
+  font-size: 0.95rem;
+}
+.sc-nav-btn {
+  min-height: 3rem;
+  padding-inline: 1.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--sc-border);
+  background: transparent;
+  color: var(--sc-cream);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.sc-nav-btn:hover:not(:disabled) {
+  background: rgb(246 239 220 / 0.1);
+}
+.sc-nav-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.sc-nav-next {
+  background: var(--sc-gold);
+  border-color: var(--sc-gold);
+  color: var(--sc-bg);
+}
+.sc-nav-next:hover:not(:disabled) {
+  background: #e2bf6a;
+}
+.sc-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-block-start: 1.25rem;
+}
+.sc-step-chip {
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border-radius: 999px;
+  border: 1px solid var(--sc-border);
+  background: transparent;
+  color: var(--sc-cream);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-step-chip-on {
+  background: var(--sc-cream);
+  color: var(--sc-bg);
+  border-color: var(--sc-cream);
+}
+.sc-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.sc-root :focus-visible {
+  outline: 3px solid #ffd978;
+  outline-offset: 2px;
+}
+
+/* ---------- the phone ---------- */
+.sc-phone {
+  position: relative;
+  width: 100%;
+  height: calc(100dvh - 4.4rem);
+  min-height: 34rem;
+  background: var(--sc-cream);
+  color: var(--sc-ink);
+  overflow: hidden;
+}
+.sc-notch {
+  display: none;
+}
+.sc-screen,
+.sc-screen > div {
+  height: 100%; /* the I18nProvider wrapper div must pass the height down */
+}
+@media (min-width: 1024px) {
+  .sc-phone {
+    width: 392px;
+    height: min(800px, calc(100dvh - 8rem));
+    min-height: 600px;
+    border: 12px solid #03120d;
+    border-radius: 46px;
+    box-shadow: 0 0 0 2px #2f6554, 0 30px 60px rgb(0 0 0 / 0.5);
+  }
+  .sc-notch {
+    display: block;
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+    margin-inline: auto;
+    width: 112px;
+    height: 24px;
+    background: #03120d;
+    border-end-start-radius: 16px;
+    border-end-end-radius: 16px;
+    z-index: 5;
+  }
+  .sc-phone-head {
+    padding-block-start: 1.9rem !important;
+  }
+}
+.sc-phone-app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--sc-cream);
+  font-size: 1.0625rem;
+}
+.sc-phone-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem 0.3rem;
+}
+.sc-badge {
+  margin: 0.3rem 1rem 0.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  border: 1px solid var(--sc-gold);
+  background: var(--sc-bg);
+  color: var(--sc-cream);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.6;
+}
+.sc-phone-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.25rem 1rem 1.25rem;
+  overscroll-behavior: contain;
+}
+/* rounded white card around each screen's content */
+.sc-phone-scroll > :first-child {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 1rem;
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.06);
+}
+.sc-art svg {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  margin-inline: auto;
+}
+.sc-art-sm svg {
+  max-width: 96px;
+  margin-block-end: 0.5rem;
+}
+.sc-field {
+  display: block;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+.sc-field > label,
+.sc-field > legend {
+  display: block;
+  padding: 0;
+  font-weight: 600;
+  margin-block-end: 0.35rem;
+}
+.sc-input {
+  display: block;
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.8rem;
+  border: 2px solid var(--color-edge);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: inherit;
+  font: inherit;
+}
+.sc-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding-inline: 1rem;
+  border: 2px solid var(--color-edge);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--sc-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-chip:focus-within {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+.sc-chip-on {
+  background: var(--sc-bg);
+  border-color: var(--sc-gold);
+  color: var(--sc-cream);
+}
+.sc-btn-small {
+  min-height: 2.75rem;
+  padding-inline: 0.9rem;
+  border: 2px solid var(--color-edge);
+  border-radius: 0.75rem;
+  background: #fff;
+  color: var(--sc-ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sc-btn-small[aria-pressed='true'] {
+  background: var(--sc-bg);
+  color: var(--sc-cream);
+}
+.sc-sim {
+  margin: 0.25rem 0 0;
+  padding: 0.6rem 0.8rem;
+  border: 2px dashed #8a6d1d;
+  border-radius: 0.75rem;
+  background: #fbf1d0;
+  color: #3f3108;
+  font-weight: 600;
+  line-height: 1.7;
+}
+.sc-tabbar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #fff;
+  border-block-start: 1px solid #d9d2bd;
+}
+.sc-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 4rem;
+  padding: 0.4rem 0.2rem;
+  border: 0;
+  background: transparent;
+  color: #4a5565;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.sc-tab-on {
+  color: var(--sc-bg);
+}
+.sc-tab-on::before {
+  content: '';
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: 22%;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: var(--sc-gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sc-root *,
+  .sc-root *::before,
+  .sc-root *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}

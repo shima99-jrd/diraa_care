@@ -16,6 +16,7 @@
     "typecheck": "tsc --noEmit -p tsconfig.json",
     "build:demo": "tsx --env-file-if-exists=.env.local scripts/build-demo.ts",
     "check:offline": "tsx scripts/check-precache.ts",
+    "make:icons": "tsx scripts/make-icons.ts",
     "make:arabic-review": "tsx scripts/make-arabic-review.ts"
   },
   "dependencies": {

@@ -26,6 +26,14 @@ const check = (ok: boolean, what: string) => {
   if (!ok) failed++;
 };
 for (const f of needed) check(precached.has(f), f);
+// The /showcase route: its logo, its page chunk (and its stylesheet) must be built AND precached, so it opens offline.
+// The logo is small, so the build inlines it (a data: URI inside the page chunk); if it is ever emitted as a file it must be precached.
+const logoFile = needed.find((f) => /^assets\/logo-.*\.svg$/.test(f));
+const showcaseChunk = needed.find((f) => f.endsWith('.js') && readFileSync(join(DIST, f), 'utf8').includes('sc-phone-app'));
+check(!!showcaseChunk && precached.has(showcaseChunk), 'showcase page chunk is built and precached');
+check(logoFile ? precached.has(logoFile) : !!showcaseChunk && readFileSync(join(DIST, showcaseChunk), 'utf8').includes('data:image/svg+xml'), 'showcase logo is precached (as a file) or inlined in the precached chunk');
+check(needed.some((f) => f.endsWith('.css') && readFileSync(join(DIST, f), 'utf8').includes('.sc-phone')) , 'showcase styles are built');
+check(/rewrites/.test(readFileSync('vercel.json', 'utf8')) && readFileSync('vercel.json', 'utf8').includes('/showcase'), 'vercel.json rewrites /showcase to the app shell');
 check(/skipWaiting\(\)/.test(sw) && /clientsClaim\(\)/.test(sw), 'new versions activate and take control without a second visit (skipWaiting + clientsClaim)');
 check(/createHandlerBoundToURL\("index\.html"\)/.test(sw), 'page navigations fall back to the cached index.html');
 check(/denylist:\[\/\^\\\/api\\\//.test(sw), 'navigation fallback excludes /api');

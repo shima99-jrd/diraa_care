@@ -39,6 +39,19 @@ export interface SafetyStrings {
   retakeBody: string;
   retakeTips: string[];
   privacyLine: string;
+  /** The /showcase route (a local simulation with saved results). */
+  showcase: {
+    /** Shown on every showcase screen. */
+    badge: string;
+    /** Above the registration form (owner wording, 30 Nov 2026). */
+    simulationLabel: string;
+    consent: string;
+    /** Marks a result as a saved sample, never a live scan. */
+    savedSample: string;
+    limitsTitle: string;
+    /** What is not built or not tested yet. */
+    notBuilt: string[];
+  };
   /** Used when a result has no G6PD rule (allergy-only results). */
   uncertainHeadlineGeneric: string;
   /** Medicine check. These are the ONLY outcomes; none of them says a medicine is OK to take. */
@@ -89,6 +102,23 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     retakeBody: 'Please retake the photo.',
     retakeTips: ['Use good light and avoid glare.', 'Keep the label flat.', 'Fill the frame with the ingredient list.'],
     privacyLine: 'Your profile stays on this phone. We don’t make accounts and we don’t keep photos.',
+    showcase: {
+      badge: 'Showcase demo (simulation, saved results)',
+      simulationLabel: 'Demo simulation: no account is created and your data is not sent',
+      consent: 'I agree to save this file on this device only, for the demo.',
+      savedSample: 'Saved sample, not a live scan',
+      limitsTitle: 'Not built or not tested yet',
+      notBuilt: [
+        'The rules are drafts and no specialist has reviewed them.',
+        'The rule set is small: it does not cover every ingredient or every medicine.',
+        'The Arabic text is a draft and needs a native reader.',
+        'No testing with people outside the team has been done.',
+        'The app has not been tested on a real phone: camera, install and offline use.',
+        'Reading photos with AI can fail in poor light or on curved packs.',
+        'This showcase reads no photos: its results are saved samples, not live scans.',
+        'The medicines you list are kept on your device only and are not used in checks yet.',
+      ],
+    },
     uncertainHeadlineGeneric: 'This may contain something relevant to your profile.',
     medicine: {
       concernHeadline: 'Known concern, ask a pharmacist or doctor',
@@ -106,7 +136,7 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     nothingHeadline: 'لم نجد مكوّنات معروفة ذات صلة في النص الذي أمكن قراءته.',
     notGuarantee: 'هذا ليس ضمانًا. نحن نتحقق من قائمة صغيرة من المكوّنات فقط، وقد لا يكون كل النص قد قُرئ.',
     scope: 'بناءً على النص الذي أمكن قراءته.',
-    draftBadge: 'قواعد أولية بانتظار مراجعة المختصين',
+    draftBadge: 'قواعد مسودة، بانتظار مراجعة مختص',
     medicalNote: 'هذا التطبيق للمعلومات فقط.',
     checkDoctor: 'راجع طبيبك أو الصيدلي للحصول على نصيحة طبية.',
     demoTag: 'مثال توضيحي (نتيجة محفوظة، ملصق تجريبي)',
@@ -134,6 +164,23 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     retakeBody: 'يرجى إعادة التقاط الصورة.',
     retakeTips: ['استخدم إضاءة جيدة وتجنب الانعكاس.', 'اجعل الملصق مسطّحًا.', 'اجعل قائمة المكوّنات تملأ الإطار.'],
     privacyLine: 'ملفك يبقى على هذا الهاتف. لا ننشئ حسابات ولا نحتفظ بالصور.',
+    showcase: {
+      badge: 'عرض تجريبي (محاكاة، نتائج محفوظة)',
+      simulationLabel: 'محاكاة تجريبية: لا يتم إنشاء حساب ولا تُرسل بياناتك',
+      consent: 'أوافق على حفظ هذا الملف على هذا الجهاز فقط، لأغراض العرض التجريبي.',
+      savedSample: 'نتيجة محفوظة، وليست فحصًا حيًّا',
+      limitsTitle: 'ما لم يُبنَ أو لم يُختبر بعد',
+      notBuilt: [
+        'القواعد مسودة ولم يراجعها مختص بعد.',
+        'مجموعة القواعد صغيرة: لا تغطي كل المكوّنات ولا كل الأدوية.',
+        'النص العربي مسودة ويحتاج إلى مراجعة ناطق أصلي.',
+        'لم يُجرَ أي اختبار مع أشخاص من خارج الفريق.',
+        'لم يُختبر التطبيق على هاتف حقيقي بعد: الكاميرا والتثبيت والعمل دون إنترنت.',
+        'قراءة الصور بالذكاء الاصطناعي قد تفشل مع الإضاءة السيئة أو العبوات المنحنية.',
+        'هذا العرض لا يقرأ صورًا: نتائجه محفوظة مسبقًا وليست فحصًا حيًّا.',
+        'الأدوية التي تسجلها تبقى على جهازك فقط ولا تُستخدم في الفحص بعد.',
+      ],
+    },
     uncertainHeadlineGeneric: 'قد يحتوي هذا المنتج على شيء ذي صلة بملفك.',
     medicine: {
       concernHeadline: 'مصدر قلق معروف، اسأل الصيدلي أو الطبيب',

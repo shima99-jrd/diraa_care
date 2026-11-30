@@ -9,6 +9,7 @@ import { AR_PREFIXES, HEADER_WORD_LIST, MAY_CONTAIN_MARKER_TEXT } from '../src/e
 import { AR_WORDS } from '../src/engine/safetyWords';
 import { safetyStrings } from '../src/i18n/safetyStrings';
 import { uiStrings } from '../src/i18n/uiStrings';
+import { showcasePairs } from '../src/showcase/strings';
 
 export interface Row {
   group: string;
@@ -57,6 +58,9 @@ const SAFETY_WHERE: Record<string, string> = {
   retakeBody: 'Retake screen: instruction',
   retakeTips: 'Retake screen: tips list',
   privacyLine: 'Welcome and Scan: privacy sentence',
+  showcase: 'Showcase (/showcase): badge, simulation label, consent, saved-sample tag, limits list',
+  uncertainHeadlineGeneric: 'Uncertain result for allergy-only profiles: headline',
+  medicine: 'Medicine result: the three outcome sentences and labels',
 };
 const UI_WHERE: Record<string, string> = {
   appName: 'Every screen: app name (not translated)',
@@ -137,6 +141,9 @@ export function collectRows(root = process.cwd()): Row[] {
   }
   for (const [key, ar, en] of flatten(uiStrings.ar, uiStrings.en)) {
     rows.push({ group: 'Interface strings (src/i18n/uiStrings.ts)', key, ar, en, where: UI_WHERE[rootKey(key)] ?? 'App screens' });
+  }
+  for (const [key, [ar, en]] of Object.entries(showcasePairs)) {
+    rows.push({ group: 'Showcase page text (src/showcase/strings.ts)', key, ar, en, where: key.includes('.') ? `Showcase explanation page: ${key.split('.')[1]} of the "${key.split('.')[0]}" step` : 'Showcase page or phone screen' });
   }
   const rules = JSON.parse(readFileSync(join(root, 'data', 'rules.json'), 'utf8')).rules as Array<Record<string, any>>;
   for (const r of rules) {

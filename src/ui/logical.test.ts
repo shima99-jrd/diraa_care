@@ -11,7 +11,7 @@ const walk = (dir: string): string[] =>
     return statSync(p).isDirectory() ? walk(p) : [p];
   });
 
-const files = [...walk(join(ROOT, 'src', 'ui')), join(ROOT, 'index.html')].filter((p) => /\.(tsx|css|html)$/.test(p));
+const files = [...walk(join(ROOT, 'src', 'ui')), ...walk(join(ROOT, 'src', 'showcase')), join(ROOT, 'index.html')].filter((p) => /\.(tsx|css|html)$/.test(p));
 
 // Tailwind class tokens for physical sides
 const PHYSICAL_CLASS =

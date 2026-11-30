@@ -85,3 +85,6 @@ Built: allergen picker (9 allergens, rules from EU 1169/2011 Annex II), medicine
 ## Phase 8: After the hackathon
 
 Specialist review of every rule through the reviewer page; real authentication for reviewers; owner interviews per PRD §8; real medicine rules from a pharmacist; Omani data-protection and device-regulation checks; provider data-retention review; native Arabic review; update the PRD; cost per scan from `api_usage`.
+
+## Showcase (30 Nov 2026, built; see TRD section 4g and docs/ASSETS.md)
+A fully Arabic `/showcase` route: a phone frame with the clickable app (local-simulation registration, product scan, medicine scan, results history, limits) and an explanation page that follows the app. Saved results only, no network call, no key. Original logo (`npm run make:icons`) and SVG illustrations. Acceptance met by tests: forbidden-word scan of every new Arabic string, registration stores only the localStorage key, no fetch/XHR/beacon/WebSocket, offline check includes the new assets, badge on every screen. Not built: live scanning in the showcase, a real account, using the medicines list in checks.

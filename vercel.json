@@ -2,5 +2,6 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
     "api/read-label.ts": { "maxDuration": 30 }
-  }
+  },
+  "rewrites": [{ "source": "/showcase", "destination": "/index.html" }]
 }

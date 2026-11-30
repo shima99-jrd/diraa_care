@@ -127,3 +127,6 @@ flowchart TD
 - Outcome C: "No concern found in our rules; this is not approval" (two agreeing reads AND a table entry with no concern; the shipped table has none, so it does not occur yet). Always with "This is not approval to take this medicine."
 - A missing or unreadable second read: Retake.
 - No other medicine outcome exists. Never "OK", "fine" or "allowed".
+
+## Showcase flow (`/showcase`, Arabic, RTL, saved results, no network)
+Registration ("تسجيل الملف الطبي", the first screen; a local simulation) -> product scan (pick a saved demo product or the unclear-photo example) -> "reading" step -> Alert / Uncertain / Nothing found / Retake -> medicine scan (saved samples; confirm what was read; the three allowed sentences) -> results history (this session) -> limits ("الحدود والتنبيهات"). A returning user with a saved file starts at the product scan and edits the file from the first tab. Bottom tabs: الملف الطبي، فحص منتج، فحص دواء، النتائج. The explanation panel (desktop) switches step with the phone screen: file, product, reading, result, double read, medicine, history, limits. On a phone-sized screen there is no frame and the steps stack below the app.

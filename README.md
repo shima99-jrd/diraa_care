@@ -129,3 +129,7 @@ No analytics and no third-party scripts are used.
 ## Status
 
 Phases 1 to 3 built, plus demo examples, health check, About screen and the demo runbook: rules and matching engine, label-reading endpoint with model fallbacks, mobile UI in English and Arabic. Rules are drafts pending specialist review. Arabic wording is a draft ([docs/ARABIC_REVIEW.md](docs/ARABIC_REVIEW.md)).
+
+## Showcase
+
+`/showcase` is a fully Arabic showcase (phone frame, explanation page) that works offline from saved demo results. It makes no network call and uses no key; its registration is a local simulation (localStorage only). See docs/TRD.md section 4g and docs/ASSETS.md.
