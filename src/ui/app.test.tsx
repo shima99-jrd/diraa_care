@@ -14,7 +14,7 @@ import type { ReadOutcome } from './lib/readLabelClient';
 const EN = 'Ingredients: sugar, cocoa butter, skimmed milk powder, emulsifier, vanilla extract, salt';
 
 function services(read: (blob: Blob, signal: AbortSignal) => Promise<ReadOutcome>): Services {
-  return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules };
+  return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules, demo: [] };
 }
 const ok = (text: string, legible = true): ReadOutcome => ({ ok: true, text, legible });
 const photo = () => new File([new Uint8Array([0xff, 0xd8, 0xff])], 'label.jpg', { type: 'image/jpeg' });

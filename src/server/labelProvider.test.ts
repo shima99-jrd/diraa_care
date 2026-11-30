@@ -29,11 +29,19 @@ describe('config', () => {
   });
   it('rejects a bad URL and bad numbers; defaults are 25 s total budget, 5 MB', () => {
     expect(() => loadConfig({ ...FAKE_ENV, LABEL_API_BASE: 'not a url' })).toThrow(ConfigError);
-    expect(() => loadConfig({ ...FAKE_ENV, LABEL_TIMEOUT_MS: 'abc' })).toThrow(ConfigError);
+    expect(() => loadConfig({ ...FAKE_ENV, LABEL_TIME_BUDGET_MS: 'abc' })).toThrow(ConfigError);
     const c = loadConfig(FAKE_ENV);
     expect(c.timeoutMs).toBe(25_000);
     expect(c.maxBytes).toBe(5 * 1024 * 1024);
     expect(c.apiBase).toBe('https://provider.test/v1');
+  });
+  it('time budget: LABEL_TIME_BUDGET_MS, the old name LABEL_TIMEOUT_MS, and the 25 s default', () => {
+    const base = { LABEL_API_KEY: 'k', LABEL_API_BASE: 'https://p.test/v1', LABEL_MODEL: 'm' };
+    expect(loadConfig(base).timeoutMs).toBe(25_000);
+    expect(loadConfig({ ...base, LABEL_TIME_BUDGET_MS: '8000' }).timeoutMs).toBe(8000);
+    expect(loadConfig({ ...base, LABEL_TIMEOUT_MS: '9000' }).timeoutMs).toBe(9000);
+    expect(loadConfig({ ...base, LABEL_TIME_BUDGET_MS: '8000', LABEL_TIMEOUT_MS: '9000' }).timeoutMs).toBe(8000);
+    expect(() => loadConfig({ ...base, LABEL_TIME_BUDGET_MS: '-5' })).toThrow(ConfigError);
   });
   it('fallbacks: default list, custom list, "none", duplicates and the primary removed', () => {
     const base = { LABEL_API_KEY: 'k', LABEL_API_BASE: 'https://p.test/v1', LABEL_MODEL: 'primary' };

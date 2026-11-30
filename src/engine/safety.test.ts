@@ -10,7 +10,11 @@ const ROOT = join(__dirname, '..', '..');
 /** Files allowed to contain the words: tests, the word list itself, and third-party test data
  *  (data/test-set holds Open Food Facts texts, which are never shown in the app). */
 const ALLOWED = (p: string) =>
-  /\.test\.(ts|tsx)$/.test(p) || p.endsWith(join('engine', 'safetyWords.ts')) || p.includes(join('data', 'test-set'));
+  /\.test\.(ts|tsx)$/.test(p) ||
+  p.endsWith(join('engine', 'safetyWords.ts')) ||
+  p.endsWith(join('scripts', 'arabic-strings.ts')) || // documents the forbidden-word list for the Arabic reviewer; never shown to users
+  p.includes(join('data', 'test-set')) ||
+  p.endsWith(join('data', 'demo-results.json')); // text read from real demo labels, shown only as "what we read"
 
 function walk(dir: string): string[] {
   try {

@@ -172,7 +172,7 @@ describe('configuration', () => {
 describe('provider failures fail closed (never a result)', () => {
   const noText = (b: any) => expect(b).not.toHaveProperty('text');
   it('timeout -> 504', async () => {
-    const { deps } = setup([hangUntilAborted], { ...FAKE_ENV, LABEL_TIMEOUT_MS: '60' });
+    const { deps } = setup([hangUntilAborted], { ...FAKE_ENV, LABEL_TIME_BUDGET_MS: '60' });
     const { res, body } = await call(imageRequest(JPEG), deps);
     expect(res.status).toBe(504);
     noText(body);

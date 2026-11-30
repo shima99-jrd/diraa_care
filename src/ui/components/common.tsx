@@ -1,4 +1,4 @@
-﻿// Small shared components. Every interactive element is at least 48 px tall (min-h-12), above the 44 px minimum.
+// Small shared components. Every interactive element is at least 48 px tall (min-h-12), above the 44 px minimum.
 import { useEffect, useRef, type ButtonHTMLAttributes, type ReactNode } from 'react';
 import { Icon, type IconName } from './Icon';
 import { useI18n } from '../i18n';
@@ -75,12 +75,24 @@ export function LanguageToggle({ onChange }: { onChange: (lang: Lang) => void })
   );
 }
 
-export function Header({ onLanguage }: { onLanguage: (lang: Lang) => void }) {
-  const { ui } = useI18n();
+export function Header({ onLanguage, onAbout }: { onLanguage: (lang: Lang) => void; onAbout: () => void }) {
+  const { ui, safety } = useI18n();
   return (
-    <header className="flex items-center justify-between gap-3 py-3">
-      <span className="text-lg font-semibold tracking-normal text-accent">{ui.appName}</span>
-      <LanguageToggle onChange={onLanguage} />
+    <header className="flex flex-wrap items-center justify-between gap-2 py-3">
+      <span className="text-base font-semibold tracking-normal text-accent">{ui.appName}</span>
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          data-touch=""
+          aria-label={safety.aboutTitle}
+          onClick={onAbout}
+          className="inline-flex min-h-12 min-w-12 items-center justify-center gap-1 rounded-xl border-2 border-edge bg-surface px-3 text-base font-semibold text-ink hover:bg-canvas"
+        >
+          <Icon name="info" className="text-xl" />
+          <span>{ui.about}</span>
+        </button>
+        <LanguageToggle onChange={onLanguage} />
+      </div>
     </header>
   );
 }

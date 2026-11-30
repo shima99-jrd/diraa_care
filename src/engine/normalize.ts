@@ -31,12 +31,13 @@ export interface Word {
 }
 
 /** Words a label may put before the list; dropped so they do not count as ingredients. */
-const HEADER_WORDS = new Set(['ingredients', 'ingredient', 'المكونات', 'مكونات']);
+export const HEADER_WORD_LIST = ['ingredients', 'ingredient', 'المكونات', 'مكونات'];
+const HEADER_WORDS = new Set(HEADER_WORD_LIST);
 
 /** DECISION: phrases that start a "may contain" statement (founder-approved English list; Arabic
  *  markers need native review). The marker and everything after it, to the end of the text, form
  *  the may-contain segment. */
-const MAY_CONTAIN_MARKERS = [
+export const MAY_CONTAIN_MARKER_TEXT = [
   'may also contain',
   'may contain',
   'contains traces of',
@@ -48,7 +49,8 @@ const MAY_CONTAIN_MARKERS = [
   'قد يحتوي',
   'قد تحتوي',
   'اثار من',
-].map((m) => m.split(' ').map(toMatchForm));
+];
+const MAY_CONTAIN_MARKERS = MAY_CONTAIN_MARKER_TEXT.map((m) => m.split(' ').map(toMatchForm));
 
 export interface SplitLabel {
   /** Ingredient items (each an array of words) before any may-contain marker. */
@@ -105,7 +107,7 @@ export function splitLabel(raw: string): SplitLabel {
 
 /** Arabic prefixes handled in the matching form: ال (the), ب (with), و (and), ل (for), and
  *  combinations. Longest first. DECISION: a prefix is stripped only if at least 2 letters remain. */
-const AR_PREFIXES = ['وبال', 'وال', 'بال', 'لل', 'ال', 'و', 'ب', 'ل'];
+export const AR_PREFIXES = ['وبال', 'وال', 'بال', 'لل', 'ال', 'و', 'ب', 'ل'];
 
 /** All forms a word may take: itself plus itself minus one Arabic prefix.
  *  Two words match if their form sets intersect, so "الفول", "بالفول", "للفول" and "فول" all meet. */

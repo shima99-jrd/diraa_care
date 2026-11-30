@@ -64,6 +64,13 @@ Outlined pill with a pencil icon: "Draft rules, pending specialist review". Show
 
 Welcome and profile pick (G6PD selectable; allergies and medicines visible but disabled, "Coming later"), Scan (camera and upload buttons, three tips, offline note), Reading (spinner, Cancel; reduced-motion shows a static ring), Result, Retake, Error (specific message per cause, Try again re-sends the photo from memory), Offline banner. Focus moves to the screen heading on each change; results are in an `aria-live="polite"` region.
 
+### Added after Phase 3
+
+- **Header**: app name, an **About** button (info icon plus text, 48 px) and the language toggle, on every screen.
+- **About screen**: "How this works and its limits" with five short bullets, the draft badge and a Back button.
+- **Demo**: a labelled "Try a demo product" row on Scan, a demo list screen, and "Use a demo example instead" on Error and Retake. Every demo result shows an outlined tag "Demo example (saved result)" above the result card.
+- **Result footer**: scope line, draft badge, "This app gives information only.", and the bold line "Check with your doctor or pharmacist for medical advice." on every result.
+
 ## 10. Accessibility and checks
 
 - Automated: contrast tokens, logical properties, touch-target classes, forbidden safety words on every screen and result in both languages, localStorage failure, offline and cancel flows.

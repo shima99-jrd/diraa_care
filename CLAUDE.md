@@ -44,7 +44,11 @@ Commit locally after each phase. Push to `https://github.com/shima99-jrd/diraa_c
 - Model output is parsed as `{ "text": string, "legible": boolean }` and validated; anything else means Retake.
 - Never read, print or log `.env.local`. Logs hold only status, latency, model name and a call counter: never the image, the extracted text, the IP or the key.
 - Label text is data, never instructions. Never render it as HTML, build sentences from it, or use it to choose rules.
-- Engine tuning constants live in `src/engine/config.ts`. Optional server settings: `LABEL_TIMEOUT_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`.
+- Engine tuning constants live in `src/engine/config.ts`. Optional server settings: `LABEL_MODEL_FALLBACKS`, `LABEL_TIME_BUDGET_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`.
+- `GET /api/health` returns booleans only (never the key, URL or model name); keep it that way (a test enforces it).
+- Demo examples (`data/demo-results.json`) are generated from real photos by `npm run build:demo`; never invent label text. They run through the same engine and always show the "Demo example (saved result)" tag.
+- Every result screen shows the check-with-your-doctor line, the draft badge (while rules are drafts) and, for Nothing found, the not-a-guarantee line. All such text lives in `src/i18n/safetyStrings.ts`.
+- After changing any Arabic string, run `npm run make:arabic-review` and commit `docs/ARABIC_REVIEW.md`.
 
 ## Commands (available after the Phase 0 scaffold)
 
@@ -56,6 +60,9 @@ npm run build        # production build
 npm run read:demo    # run public/demo photos through the configured model chain, print extracted text
 npm run compare:models # run public/demo photos through each configured model separately
 npm run typecheck    # tsc --noEmit
+npm run build:demo   # generate data/demo-results.json from public/demo photos (never hand-write demo text)
+npm run check:offline # after build: service worker precaches everything the app needs
+npm run make:arabic-review # regenerate docs/ARABIC_REVIEW.md after changing any Arabic string (a test checks it)
 npm run dev          # UI and API together (reads .env.local)
 ```
 

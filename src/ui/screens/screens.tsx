@@ -6,15 +6,15 @@ import { useI18n } from '../i18n';
 import type { ReadFailure } from '../lib/readLabelClient';
 import type { Lang } from '../../i18n/safetyStrings';
 
-type Common = { onLanguage: (l: Lang) => void; online: boolean };
+type Common = { onLanguage: (l: Lang) => void; onAbout: () => void; online: boolean };
 
-export function WelcomeScreen({ onLanguage, online, onContinue }: Common & { onContinue: () => void }) {
+export function WelcomeScreen({ onLanguage, onAbout, online, onContinue }: Common & { onContinue: () => void }) {
   const { ui, safety } = useI18n();
   const heading = useFocusOnMount<HTMLHeadingElement>();
   const [choice] = useState<'g6pd'>('g6pd'); // allergies and medicines come later
   return (
     <Screen>
-      <Header onLanguage={onLanguage} />
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
       {!online && <OfflineBanner />}
       <main className="flex flex-1 flex-col">
         <p className="text-base text-ink-muted">{ui.tagline}</p>
@@ -56,12 +56,12 @@ export function WelcomeScreen({ onLanguage, online, onContinue }: Common & { onC
   );
 }
 
-export function ScanScreen({ onLanguage, online, onFile, onChangeProfile }: Common & { onFile: (f: File) => void; onChangeProfile: () => void }) {
+export function ScanScreen({ onLanguage, onAbout, online, onFile, onChangeProfile, onDemo }: Common & { onFile: (f: File) => void; onChangeProfile: () => void; onDemo: (() => void) | null }) {
   const { ui, safety } = useI18n();
   const heading = useFocusOnMount<HTMLHeadingElement>();
   return (
     <Screen>
-      <Header onLanguage={onLanguage} />
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
       {!online && <OfflineBanner />}
       <main className="flex flex-1 flex-col">
         <h1 ref={heading} tabIndex={-1} className="text-3xl font-semibold outline-none">
@@ -78,6 +78,16 @@ export function ScanScreen({ onLanguage, online, onFile, onChangeProfile }: Comm
           <FileButton label={ui.uploadPhoto} icon="upload" variant="secondary" onFile={onFile} disabled={!online} />
           {!online && <p className="text-base font-semibold">{ui.offlineScanNote}</p>}
         </div>
+        {onDemo && (
+          <div className="mt-6 rounded-xl border-2 border-line bg-surface p-4" data-testid="demo-row">
+            <p className="text-base text-ink-muted">{ui.tryDemoHint}</p>
+            <div className="mt-3">
+              <Button variant="secondary" onClick={onDemo}>
+                {ui.tryDemo}
+              </Button>
+            </div>
+          </div>
+        )}
         <div className="mt-6">
           <DraftBadge />
         </div>
@@ -93,12 +103,12 @@ export function ScanScreen({ onLanguage, online, onFile, onChangeProfile }: Comm
   );
 }
 
-export function ReadingScreen({ onLanguage, online, onCancel }: Common & { onCancel: () => void }) {
+export function ReadingScreen({ onLanguage, onAbout, online, onCancel }: Common & { onCancel: () => void }) {
   const { ui } = useI18n();
   const heading = useFocusOnMount<HTMLHeadingElement>();
   return (
     <Screen>
-      <Header onLanguage={onLanguage} />
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
       {!online && <OfflineBanner />}
       <main className="flex flex-1 flex-col items-center justify-center gap-5 text-center" role="status" aria-live="polite" aria-busy="true">
         <div className="diraa-spinner" aria-hidden="true" />
@@ -117,12 +127,12 @@ export function ReadingScreen({ onLanguage, online, onCancel }: Common & { onCan
 }
 
 /** Shown when the engine returns Retake or the photo was not legible: no result, no guess. */
-export function RetakeScreen({ onLanguage, online, onFile }: Common & { onFile: (f: File) => void }) {
+export function RetakeScreen({ onLanguage, onAbout, online, onFile, onDemo }: Common & { onFile: (f: File) => void; onDemo: (() => void) | null }) {
   const { ui, safety } = useI18n();
   const heading = useFocusOnMount<HTMLHeadingElement>();
   return (
     <Screen>
-      <Header onLanguage={onLanguage} />
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
       {!online && <OfflineBanner />}
       <main className="flex flex-1 flex-col" data-testid="retake">
         <div className="rounded-2xl border-2 border-clear-edge bg-clear-bg p-5 text-clear-ink">
@@ -142,6 +152,11 @@ export function RetakeScreen({ onLanguage, online, onFile }: Common & { onFile: 
         <div className="mt-6 flex flex-col gap-3">
           <FileButton label={ui.retakePhoto} icon="camera" capture onFile={onFile} disabled={!online} />
           <FileButton label={ui.uploadDifferent} icon="upload" variant="secondary" onFile={onFile} disabled={!online} />
+          {onDemo && (
+            <Button variant="secondary" onClick={onDemo}>
+              {ui.useDemoInstead}
+            </Button>
+          )}
         </div>
         <Footer />
       </main>
@@ -152,12 +167,12 @@ export function RetakeScreen({ onLanguage, online, onFile }: Common & { onFile: 
 const errorText = (ui: ReturnType<typeof useI18n>['ui'], kind: ReadFailure) =>
   kind === 'rate_limited' ? ui.errorRateLimited : kind === 'too_large' ? ui.errorTooLarge : kind === 'bad_type' ? ui.errorBadType : kind === 'config' ? ui.errorConfig : ui.errorBody;
 
-export function ErrorScreen({ onLanguage, online, kind, onRetry, onNew }: Common & { kind: ReadFailure; onRetry: (() => void) | null; onNew: () => void }) {
+export function ErrorScreen({ onLanguage, onAbout, online, kind, onRetry, onNew, onDemo }: Common & { kind: ReadFailure; onRetry: (() => void) | null; onNew: () => void; onDemo: (() => void) | null }) {
   const { ui } = useI18n();
   const heading = useFocusOnMount<HTMLHeadingElement>();
   return (
     <Screen>
-      <Header onLanguage={onLanguage} />
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
       {!online && <OfflineBanner />}
       <main className="flex flex-1 flex-col" data-testid="error">
         <div className="rounded-2xl border-2 border-clear-edge bg-clear-bg p-5 text-clear-ink">
@@ -180,6 +195,71 @@ export function ErrorScreen({ onLanguage, online, kind, onRetry, onNew }: Common
           <Button variant="secondary" icon="camera" onClick={onNew}>
             {ui.scanAnother}
           </Button>
+          {onDemo && (
+            <Button variant="secondary" onClick={onDemo}>
+              {ui.useDemoInstead}
+            </Button>
+          )}
+        </div>
+        <Footer />
+      </main>
+    </Screen>
+  );
+}
+
+/** Saved examples: they use the same engine as a real scan and need no network. */
+export function DemoScreen({ onLanguage, onAbout, online, count, onPick, onBack }: Common & { count: number; onPick: (index: number) => void; onBack: () => void }) {
+  const { ui } = useI18n();
+  const heading = useFocusOnMount<HTMLHeadingElement>();
+  return (
+    <Screen>
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
+      {!online && <OfflineBanner />}
+      <main className="flex flex-1 flex-col" data-testid="demo-list">
+        <h1 ref={heading} tabIndex={-1} className="text-3xl font-semibold outline-none">
+          {ui.demoTitle}
+        </h1>
+        <p className="mt-2 text-base text-ink-muted">{ui.demoIntro}</p>
+        <div className="mt-5 flex flex-col gap-3">
+          {Array.from({ length: count }, (_, i) => (
+            <Button key={i} variant="secondary" onClick={() => onPick(i)}>
+              {`${ui.demoProduct} ${i + 1}`}
+            </Button>
+          ))}
+        </div>
+        <div className="mt-6">
+          <Button variant="quiet" onClick={onBack}>
+            {ui.back}
+          </Button>
+        </div>
+        <Footer />
+      </main>
+    </Screen>
+  );
+}
+
+/** "How this works and its limits": reachable from every screen. Text lives in safetyStrings. */
+export function AboutScreen({ onLanguage, onAbout, online, onBack }: Common & { onBack: () => void }) {
+  const { ui, safety } = useI18n();
+  const heading = useFocusOnMount<HTMLHeadingElement>();
+  return (
+    <Screen>
+      <Header onLanguage={onLanguage} onAbout={onAbout} />
+      {!online && <OfflineBanner />}
+      <main className="flex flex-1 flex-col" data-testid="about">
+        <h1 ref={heading} tabIndex={-1} className="text-3xl font-semibold outline-none">
+          {safety.aboutTitle}
+        </h1>
+        <ul className="mt-4 list-disc space-y-3 ps-6 text-lg">
+          {safety.aboutPoints.map((p) => (
+            <li key={p}>{p}</li>
+          ))}
+        </ul>
+        <div className="mt-6">
+          <DraftBadge />
+        </div>
+        <div className="mt-6">
+          <Button onClick={onBack}>{ui.back}</Button>
         </div>
         <Footer />
       </main>

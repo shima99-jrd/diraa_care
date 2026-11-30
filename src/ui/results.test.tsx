@@ -47,6 +47,15 @@ for (const lang of ['en', 'ar'] as Lang[]) {
       }
     });
 
+    it('every result shows the short "check with your doctor or pharmacist" line', () => {
+      expect(s.checkDoctor).toBe(lang === 'en' ? 'Check with your doctor or pharmacist for medical advice.' : 'راجع طبيبك أو الصيدلي للحصول على نصيحة طبية.');
+      for (const key of Object.keys(CASES[lang])) {
+        const { getByTestId } = show(CASES[lang][key], lang);
+        expect(getByTestId('check-doctor').textContent).toBe(s.checkDoctor);
+        cleanup();
+      }
+    });
+
     it('every result shows the draft badge, with the exact wording', () => {
       for (const key of Object.keys(CASES[lang])) {
         const { getByTestId } = show(CASES[lang][key], lang);

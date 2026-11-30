@@ -1,7 +1,8 @@
 // App shell: profile, language, and the scan flow
-//   Welcome -> Scan -> Reading -> Result | Retake | Error
+//   Welcome -> Scan -> Reading -> Result | Retake | Error      (+ Demo list, About)
 // The photo is downscaled in the browser, sent ONLY to /api/read-label, and never stored. The returned text is
 // matched against the bundled rules IN THE BROWSER. The profile never leaves the device.
+// Demo examples (Plan B) use the same engine on saved text and need no network.
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { matchIngredients, type MatchResult } from '../engine/match';
 import type { Rule } from '../engine/schema';
@@ -9,28 +10,32 @@ import type { Lang } from '../i18n/safetyStrings';
 import { ResultPanel } from './components/ResultPanel';
 import { Screen, Header, Footer, OfflineBanner } from './components/common';
 import { I18nProvider, dirOf } from './i18n';
+import { bundledDemo, type DemoExample } from './lib/demo';
 import { downscaleImage } from './lib/image';
 import { defaultLanguage, loadProfile, newProfile, saveProfile, type Profile } from './lib/profile';
 import { readLabelRequest, type ReadFailure, type ReadOutcome } from './lib/readLabelClient';
 import { buildResultView } from './lib/resultView';
 import { bundledRules } from './lib/rules';
-import { ErrorScreen, ReadingScreen, RetakeScreen, ScanScreen, WelcomeScreen } from './screens/screens';
+import { AboutScreen, DemoScreen, ErrorScreen, ReadingScreen, RetakeScreen, ScanScreen, WelcomeScreen } from './screens/screens';
 import { useOnline } from './useOnline';
 
 export interface Services {
   downscale: (file: File) => Promise<Blob>;
   readLabel: (blob: Blob, signal: AbortSignal) => Promise<ReadOutcome>;
   rules: Rule[];
+  demo: DemoExample[];
 }
-const defaultServices: Services = { downscale: downscaleImage, readLabel: (b, s) => readLabelRequest(b, s), rules: bundledRules };
+const defaultServices: Services = { downscale: downscaleImage, readLabel: (b, s) => readLabelRequest(b, s), rules: bundledRules, demo: bundledDemo };
 
-type View =
+type MainView =
   | { name: 'welcome' }
   | { name: 'scan' }
   | { name: 'reading' }
-  | { name: 'result'; match: MatchResult; text: string }
+  | { name: 'demo' }
+  | { name: 'result'; match: MatchResult; text: string; demo: boolean }
   | { name: 'retake' }
   | { name: 'error'; kind: ReadFailure };
+type View = MainView | { name: 'about'; back: MainView };
 
 export default function App({ services = {} }: { services?: Partial<Services> }) {
   const svc: Services = { ...defaultServices, ...services };
@@ -40,6 +45,10 @@ export default function App({ services = {} }: { services?: Partial<Services> })
   const online = useOnline();
   const abort = useRef<AbortController | null>(null);
   const lastBlob = useRef<Blob | null>(null); // kept in memory only so "Try again" works; never stored
+
+  /** Show a screen. If the user is reading About meanwhile (a scan finishing in the background),
+   *  the new screen waits behind it instead of replacing it. */
+  const show = useCallback((next: MainView) => setView((v) => (v.name === 'about' ? { name: 'about', back: next } : next)), []);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -61,7 +70,7 @@ export default function App({ services = {} }: { services?: Partial<Services> })
     async (blob: Blob, controller: AbortController = new AbortController()) => {
       lastBlob.current = blob;
       abort.current = controller;
-      setView({ name: 'reading' });
+      show({ name: 'reading' });
       let out: ReadOutcome;
       try {
         out = await svc.readLabel(blob, controller.signal);
@@ -70,14 +79,13 @@ export default function App({ services = {} }: { services?: Partial<Services> })
         out = { ok: false, kind: 'network' };
       }
       if (controller.signal.aborted) return;
-      if (!out.ok) return setView({ name: 'error', kind: out.kind });
+      if (!out.ok) return show({ name: 'error', kind: out.kind });
       // The rules decide. Not legible, or the engine says Retake: no result, no guess.
       const match = matchIngredients(out.text, svc.rules, { legible: out.legible });
       lastBlob.current = null;
-      setView(match.outcome === 'retake' ? { name: 'retake' } : { name: 'result', match, text: out.text });
+      show(match.outcome === 'retake' ? { name: 'retake' } : { name: 'result', match, text: out.text, demo: false });
     },
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [svc.readLabel, svc.rules],
+    [svc.readLabel, svc.rules, show],
   );
 
   const handleFile = useCallback(
@@ -85,72 +93,84 @@ export default function App({ services = {} }: { services?: Partial<Services> })
       lastBlob.current = null;
       const controller = new AbortController();
       abort.current = controller;
-      setView({ name: 'reading' });
+      show({ name: 'reading' });
       let blob: Blob;
       try {
         blob = await svc.downscale(file);
       } catch {
         if (controller.signal.aborted) return;
-        return setView({ name: 'error', kind: 'bad_type' });
+        return show({ name: 'error', kind: 'bad_type' });
       }
       if (controller.signal.aborted) return; // cancelled while resizing
       await runBlob(blob, controller);
     },
-    [svc.downscale, runBlob],
+    [svc.downscale, runBlob, show],
   );
 
   const cancel = () => {
     abort.current?.abort();
     lastBlob.current = null;
-    setView({ name: 'scan' });
+    show({ name: 'scan' });
   };
   const toScan = () => {
     lastBlob.current = null;
-    setView({ name: 'scan' });
+    show({ name: 'scan' });
   };
 
-  const common = { onLanguage: changeLanguage, online };
-  let screen;
-  switch (view.name) {
-    case 'welcome':
-      screen = (
-        <WelcomeScreen
-          {...common}
-          onContinue={() => {
-            const p = newProfile(lang);
-            setProfile(p);
-            saveProfile(p); // saved on this device only; failure is ignored (the app keeps working)
-            setView({ name: 'scan' });
-          }}
-        />
-      );
-      break;
-    case 'scan':
-      screen = <ScanScreen {...common} onFile={handleFile} onChangeProfile={() => setView({ name: 'welcome' })} />;
-      break;
-    case 'reading':
-      screen = <ReadingScreen {...common} onCancel={cancel} />;
-      break;
-    case 'retake':
-      screen = <RetakeScreen {...common} onFile={handleFile} />;
-      break;
-    case 'error':
-      screen = <ErrorScreen {...common} kind={view.kind} onRetry={lastBlob.current ? () => runBlob(lastBlob.current as Blob) : null} onNew={toScan} />;
-      break;
-    case 'result': {
-      const rv = buildResultView(view.match, svc.rules, lang);
-      screen = (
-        <Screen>
-          <Header onLanguage={changeLanguage} />
-          {!online && <OfflineBanner />}
-          <main className="flex-1">
-            {rv && <ResultPanel view={rv} readText={view.text} onScanAnother={toScan} />}
-            <Footer />
-          </main>
-        </Screen>
-      );
-      break;
+  /** Open a saved example: same engine, no network. */
+  const openDemo = (index: number) => {
+    const ex = svc.demo[index];
+    if (!ex) return;
+    lastBlob.current = null;
+    const match = matchIngredients(ex.text, svc.rules, { legible: true });
+    show(match.outcome === 'retake' ? { name: 'retake' } : { name: 'result', match, text: ex.text, demo: true });
+  };
+  const hasDemo = svc.demo.length > 0;
+  const toDemo = hasDemo ? () => show({ name: 'demo' }) : null;
+
+  const openAbout = () => setView((v) => (v.name === 'about' ? v : { name: 'about', back: v }));
+  const common = { onLanguage: changeLanguage, onAbout: openAbout, online };
+
+  const renderMain = (v: MainView) => {
+    switch (v.name) {
+      case 'welcome':
+        return (
+          <WelcomeScreen
+            {...common}
+            onContinue={() => {
+              const p = newProfile(lang);
+              setProfile(p);
+              saveProfile(p); // saved on this device only; failure is ignored (the app keeps working)
+              show({ name: 'scan' });
+            }}
+          />
+        );
+      case 'scan':
+        return <ScanScreen {...common} onFile={handleFile} onChangeProfile={() => show({ name: 'welcome' })} onDemo={toDemo} />;
+      case 'reading':
+        return <ReadingScreen {...common} onCancel={cancel} />;
+      case 'demo':
+        return <DemoScreen {...common} count={svc.demo.length} onPick={openDemo} onBack={toScan} />;
+      case 'retake':
+        return <RetakeScreen {...common} onFile={handleFile} onDemo={toDemo} />;
+      case 'error':
+        return <ErrorScreen {...common} kind={v.kind} onRetry={lastBlob.current ? () => runBlob(lastBlob.current as Blob) : null} onNew={toScan} onDemo={toDemo} />;
+      case 'result': {
+        const rv = buildResultView(v.match, svc.rules, lang);
+        return (
+          <Screen>
+            <Header onLanguage={changeLanguage} onAbout={openAbout} />
+            {!online && <OfflineBanner />}
+            <main className="flex-1">
+              {rv && <ResultPanel view={rv} readText={v.text} onScanAnother={toScan} demo={v.demo} />}
+              <Footer />
+            </main>
+          </Screen>
+        );
+      }
     }
-  }
+  };
+
+  const screen = view.name === 'about' ? <AboutScreen {...common} onBack={() => setView(view.back)} /> : renderMain(view);
   return <I18nProvider lang={lang}>{screen}</I18nProvider>;
 }

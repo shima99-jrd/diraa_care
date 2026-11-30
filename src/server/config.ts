@@ -1,7 +1,8 @@
 // Server configuration from environment variables only. Nothing is hardcoded.
 // Required: LABEL_API_KEY, LABEL_API_BASE, LABEL_MODEL.
 // Optional: LABEL_MODEL_FALLBACKS (default "gemini-3.8-flash,gemini-3.6-flash"; "none" disables),
-//           LABEL_TIMEOUT_MS (TOTAL budget per read, default 25000), LABEL_MAX_IMAGE_BYTES (default 5 MB),
+//           LABEL_TIME_BUDGET_MS (TOTAL time budget per read, default 25000; LABEL_TIMEOUT_MS is accepted as an old name),
+//           LABEL_MAX_IMAGE_BYTES (default 5 MB),
 //           RATE_LIMIT_PER_MINUTE (default 10).
 // Error messages name variables but never include their values.
 
@@ -62,7 +63,7 @@ export function loadConfig(env: Env): ServerConfig {
     apiBase: apiBase.replace(/\/+$/, ''),
     model,
     fallbacks,
-    timeoutMs: positiveInt(env, 'LABEL_TIMEOUT_MS', 25_000),
+    timeoutMs: env.LABEL_TIME_BUDGET_MS?.trim() ? positiveInt(env, 'LABEL_TIME_BUDGET_MS', 25_000) : positiveInt(env, 'LABEL_TIMEOUT_MS', 25_000),
     maxBytes: positiveInt(env, 'LABEL_MAX_IMAGE_BYTES', 5 * 1024 * 1024),
     ratePerMinute: positiveInt(env, 'RATE_LIMIT_PER_MINUTE', 10),
   };

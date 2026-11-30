@@ -8,7 +8,7 @@ const EN = /\b(?:un)?safe(?:ly|r|st)?\b/i;
 /** Arabic equivalents (matched after normalisation, with optional prefixes ال ب و ل).
  *  Draft list, needs native review: آمن/آمنة (safe, secure), مأمون (trusted/safe), أمان (safety),
  *  سالم/سالمة (sound, safe), سليم (sound). */
-const AR_WORDS = ['امن', 'امنه', 'امنة', 'امنين', 'امنون', 'مامون', 'مامونه', 'امان', 'سالم', 'سالمه', 'سليم'];
+export const AR_WORDS = ['امن', 'امنه', 'امنة', 'امنين', 'امنون', 'مامون', 'مامونه', 'امان', 'سالم', 'سالمه', 'سليم'];
 const AR = new RegExp(`(?:^|[^\\u0600-\\u06FF])(?:وبال|وال|بال|لل|ال|و|ب|ل)?(?:${AR_WORDS.join('|')})(?=[^\\u0600-\\u06FF]|$)`);
 
 export function findForbiddenWord(s: string): string | null {

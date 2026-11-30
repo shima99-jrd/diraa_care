@@ -1,0 +1,7 @@
+{
+  "status": "not generated: put hit.jpg, ambiguous.jpg and nothing.jpg in public/demo/ and run npm run build:demo",
+  "generated_on": null,
+  "model": null,
+  "rules_version": null,
+  "examples": []
+}

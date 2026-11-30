@@ -77,7 +77,7 @@ function RuleCard({ rule }: { rule: RuleView }) {
   );
 }
 
-export function ResultPanel({ view, readText, onScanAnother }: { view: ResultView; readText: string; onScanAnother: () => void }) {
+export function ResultPanel({ view, readText, onScanAnother, demo = false }: { view: ResultView; readText: string; onScanAnother: () => void; demo?: boolean }) {
   const { safety, ui } = useI18n();
   const heading = useFocusOnMount<HTMLHeadingElement>();
   const [showText, setShowText] = useState(false);
@@ -86,6 +86,13 @@ export function ResultPanel({ view, readText, onScanAnother }: { view: ResultVie
 
   return (
     <section aria-live="polite" data-testid={`result-${view.outcome}`} data-outcome={view.outcome}>
+      {/* A saved example is always labelled as such, so it is never mistaken for a live scan. */}
+      {demo && (
+        <p data-testid="demo-tag" role="note" className="mb-3 inline-flex items-center gap-2 rounded-full border-2 border-edge bg-surface px-4 py-2 text-sm font-semibold text-ink">
+          <Icon name="info" className="text-lg" />
+          <span>{safety.demoTag}</span>
+        </p>
+      )}
       <div className={`rounded-2xl p-5 ${l.card}`}>
         <div className="flex items-center gap-3">
           <Icon name={l.icon} className={`text-5xl ${l.iconColor}`} />
@@ -110,6 +117,9 @@ export function ResultPanel({ view, readText, onScanAnother }: { view: ResultVie
       {view.outcome === 'uncertain' && <p className="mt-2 text-base font-semibold">{safety.checkAdvice}</p>}
       <div className="mt-4">{view.draft && <DraftBadge />}</div>
       <p className="mt-4 text-base text-ink-muted">{safety.medicalNote}</p>
+      <p className="mt-2 text-base font-semibold" data-testid="check-doctor">
+        {safety.checkDoctor}
+      </p>
 
       <div className="mt-6 flex flex-col gap-3">
         <Button icon="camera" onClick={onScanAnother}>

@@ -1,5 +1,5 @@
-// Vite config: React + Tailwind + PWA, plus a DEV-ONLY middleware that serves /api/read-label from the same
-// handler the Vercel function uses, so `npm run dev` runs the UI and the API together.
+// Vite config: React + Tailwind + PWA, plus a DEV-ONLY middleware that serves /api/read-label and /api/health
+// from the same handlers the Vercel functions use, so `npm run dev` runs the UI and the API together.
 // Environment variables for the dev API come from .env.local (loaded by Vite's loadEnv at dev-server start).
 import { Readable } from 'node:stream';
 import tailwindcss from '@tailwindcss/vite';
@@ -13,30 +13,42 @@ function devApi(): Plugin {
     apply: 'serve',
     configureServer(server) {
       const env = loadEnv(server.config.mode, process.cwd(), '');
-      server.middlewares.use('/api/read-label', async (req, res) => {
-        try {
+      const routes: Record<string, (request: Request) => Promise<Response>> = {
+        '/api/read-label': async (request) => {
           const { handleReadLabel } = (await server.ssrLoadModule('/src/server/readLabelHandler.ts')) as typeof import('./src/server/readLabelHandler');
           const { defaultLimiter } = (await server.ssrLoadModule('/src/server/rateLimit.ts')) as typeof import('./src/server/rateLimit');
-          const headers = new Headers();
-          for (const [k, v] of Object.entries(req.headers)) if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
-          const method = req.method ?? 'GET';
-          const request = new Request(`http://${req.headers.host}${req.originalUrl ?? req.url}`, {
-            method,
-            headers,
-            body: method === 'GET' || method === 'HEAD' ? undefined : (Readable.toWeb(req) as unknown as ReadableStream),
-            // @ts-expect-error duplex is required for stream bodies in Node
-            duplex: 'half',
-          });
-          const response = await handleReadLabel(request, { env, limiter: defaultLimiter });
-          res.statusCode = response.status;
-          response.headers.forEach((value, key) => res.setHeader(key, value));
-          res.end(Buffer.from(await response.arrayBuffer()));
-        } catch {
-          res.statusCode = 500;
-          res.setHeader('content-type', 'application/json');
-          res.end(JSON.stringify({ error: 'internal_error' }));
-        }
-      });
+          return handleReadLabel(request, { env, limiter: defaultLimiter });
+        },
+        '/api/health': async (request) => {
+          const { handleHealth } = (await server.ssrLoadModule('/src/server/healthHandler.ts')) as typeof import('./src/server/healthHandler');
+          const { defaultLimiter } = (await server.ssrLoadModule('/src/server/rateLimit.ts')) as typeof import('./src/server/rateLimit');
+          return handleHealth(request, { env, limiter: defaultLimiter });
+        },
+      };
+      for (const [path, handler] of Object.entries(routes)) {
+        server.middlewares.use(path, async (req, res) => {
+          try {
+            const headers = new Headers();
+            for (const [k, v] of Object.entries(req.headers)) if (v !== undefined) headers.set(k, Array.isArray(v) ? v.join(', ') : v);
+            const method = req.method ?? 'GET';
+            const request = new Request(`http://${req.headers.host}${req.originalUrl ?? req.url}`, {
+              method,
+              headers,
+              body: method === 'GET' || method === 'HEAD' ? undefined : (Readable.toWeb(req) as unknown as ReadableStream),
+              // @ts-expect-error duplex is required for stream bodies in Node
+              duplex: 'half',
+            });
+            const response = await handler(request);
+            res.statusCode = response.status;
+            response.headers.forEach((value, key) => res.setHeader(key, value));
+            res.end(Buffer.from(await response.arrayBuffer()));
+          } catch {
+            res.statusCode = 500;
+            res.setHeader('content-type', 'application/json');
+            res.end(JSON.stringify({ error: 'internal_error' }));
+          }
+        });
+      }
     },
   };
 }

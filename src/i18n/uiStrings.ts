@@ -42,6 +42,14 @@ export interface UiStrings {
   offlineScanNote: string;
   feedbackPlaceholder: string;
   footerInfoOnly: string;
+  about: string;
+  back: string;
+  tryDemo: string;
+  tryDemoHint: string;
+  demoTitle: string;
+  demoIntro: string;
+  demoProduct: string;
+  useDemoInstead: string;
 }
 
 export const uiStrings: Record<Lang, UiStrings> = {
@@ -85,6 +93,14 @@ export const uiStrings: Record<Lang, UiStrings> = {
     offlineScanNote: 'Connect to the internet to scan a label.',
     feedbackPlaceholder: 'Phase 4 placeholder: optional feedback button',
     footerInfoOnly: 'Information only. Not medical advice.',
+    about: 'About',
+    back: 'Back',
+    tryDemo: 'Try a demo product',
+    tryDemoHint: 'Saved examples. They work without internet.',
+    demoTitle: 'Demo products',
+    demoIntro: 'These are saved examples. They work without internet and use the same rules as a real scan.',
+    demoProduct: 'Demo product',
+    useDemoInstead: 'Use a demo example instead',
   },
   ar: {
     appName: 'DIRAA CARE',
@@ -126,5 +142,13 @@ export const uiStrings: Record<Lang, UiStrings> = {
     offlineScanNote: 'اتصل بالإنترنت لفحص ملصق.',
     feedbackPlaceholder: 'عنصر مؤقت للمرحلة 4: زر الملاحظات الاختياري',
     footerInfoOnly: 'للمعلومات فقط. ليس نصيحة طبية.',
+    about: 'حول التطبيق',
+    back: 'رجوع',
+    tryDemo: 'جرّب منتجًا تجريبيًا',
+    tryDemoHint: 'أمثلة محفوظة تعمل بدون إنترنت.',
+    demoTitle: 'منتجات تجريبية',
+    demoIntro: 'هذه أمثلة محفوظة. تعمل بدون اتصال وتستخدم القواعد نفسها المستخدمة في الفحص الفعلي.',
+    demoProduct: 'منتج تجريبي',
+    useDemoInstead: 'استخدم مثالًا تجريبيًا بدلًا من ذلك',
   },
 };

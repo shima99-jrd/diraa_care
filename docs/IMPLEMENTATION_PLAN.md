@@ -68,7 +68,10 @@ Tasks: central `src/i18n/safetyStrings.ts`; test failing on "safe" (and Arabic e
 Files: `src/i18n/safetyStrings.ts`, `src/i18n/safety.test.ts`.
 Acceptance: adding "safe" anywhere in user-facing strings fails `npm test`; each of the 7 safety rules maps to a test or a documented check.
 
-## Phase 6: Demo hardening and offline test (1:15)
+## Phase 6: Demo hardening and offline test (1:15) (mostly built; see TRD §4d and DEMO_RUNBOOK.md)
+
+Built: demo-example generator and UI, demo offers on Error and Retake, service-worker precache check, `/api/health`, Vercel instructions, runbook, Arabic review sheet, About screen. Remaining for the owner: put the 3 photos in `public/demo/` and run `npm run build:demo`; live offline test on a real browser; hand-check of 10+ real labels; screenshots (Plan C); real-phone check.
+Original plan (kept for reference):
 
 Tasks: 3 real products (one Alert, one Uncertain, one Nothing found) with cached results in `data/demo-results.json`; test that the engine reproduces each cached result; service worker precache; offline banner; **test running the full demo flow with the network blocked and the backend and provider unreachable**; screenshots (Plan C); hand-check 10+ labels for missed fava variants.
 Files: `data/demo-results.json`, `public/demo/*`, `src/screens/DemoList.tsx`, `tests/offline-demo.test.ts` (or Playwright), `screenshots/`.

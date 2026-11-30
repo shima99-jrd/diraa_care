@@ -17,6 +17,12 @@ export interface SafetyStrings {
   /** Mandatory on every result (safety rule 4, while rules are drafts). */
   draftBadge: string;
   medicalNote: string;
+  /** Short line on every result screen. */
+  checkDoctor: string;
+  /** Tag shown on every demo result (a saved example, not a live scan). */
+  demoTag: string;
+  aboutTitle: string;
+  aboutPoints: string[];
   checkAdvice: string;
   onLabel: string;
   mayContainNote: string;
@@ -44,7 +50,17 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     notGuarantee: 'This is not a guarantee. We only check a small list of ingredients, and some text may not have been read.',
     scope: 'Based on the text we could read.',
     draftBadge: 'Draft rules, pending specialist review',
-    medicalNote: 'This app gives information only. For medical questions, ask a doctor or pharmacist.',
+    medicalNote: 'This app gives information only.',
+    checkDoctor: 'Check with your doctor or pharmacist for medical advice.',
+    demoTag: 'Demo example (saved result)',
+    aboutTitle: 'How this works and its limits',
+    aboutPoints: [
+      'An AI reads the ingredient text from your photo. It only reads; it does not decide.',
+      'Fixed rules decide what to flag. The rules are drafts, pending specialist review.',
+      'Results are not a guarantee. We only check a small list of ingredients, and some text may not be read.',
+      'We do not keep your photo, and your profile stays on this phone.',
+      'Check with your doctor or pharmacist for medical advice.',
+    ],
     checkAdvice: 'If you are unsure, check with the maker or ask a doctor or pharmacist.',
     onLabel: 'On the label',
     mayContainNote: 'Found in a “may contain” line, so traces may be present.',
@@ -70,7 +86,17 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     notGuarantee: 'هذا ليس ضمانًا. نحن نتحقق من قائمة صغيرة من المكوّنات فقط، وقد لا يكون كل النص قد قُرئ.',
     scope: 'بناءً على النص الذي أمكن قراءته.',
     draftBadge: 'قواعد أولية بانتظار مراجعة المختصين',
-    medicalNote: 'هذا التطبيق للمعلومات فقط. للأسئلة الطبية اسأل الطبيب أو الصيدلي.',
+    medicalNote: 'هذا التطبيق للمعلومات فقط.',
+    checkDoctor: 'راجع طبيبك أو الصيدلي للحصول على نصيحة طبية.',
+    demoTag: 'مثال توضيحي (نتيجة محفوظة)',
+    aboutTitle: 'كيف يعمل هذا التطبيق وحدوده',
+    aboutPoints: [
+      'يقرأ الذكاء الاصطناعي نص المكوّنات من صورتك. هو يقرأ فقط ولا يقرر.',
+      'قواعد ثابتة هي التي تحدد ما يُنبَّه إليه. هذه القواعد أولية وبانتظار مراجعة المختصين.',
+      'النتائج ليست ضمانًا. نحن نتحقق من قائمة صغيرة من المكوّنات فقط، وقد لا يُقرأ كل النص.',
+      'لا نحتفظ بصورتك، ويبقى ملفك على هذا الهاتف.',
+      'راجع طبيبك أو الصيدلي للحصول على نصيحة طبية.',
+    ],
     checkAdvice: 'إذا كنت غير متأكد، اسأل الشركة المصنّعة أو الطبيب أو الصيدلي.',
     onLabel: 'كما ظهر على الملصق',
     mayContainNote: 'ورد في سطر «قد يحتوي»، لذلك قد توجد آثار منه.',
