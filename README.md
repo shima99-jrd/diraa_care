@@ -94,6 +94,10 @@ Until that is run the demo row is hidden. Commit `data/demo-results.json` afterw
 
 The app is a PWA: after **one visit online** the browser stores the app, so it opens with the network off and the saved demo examples still work. **Open the app once online on the demo phone before the demo**, then test it in airplane mode. Scanning a new label always needs internet. A new deployment is picked up on the next online visit (reload once). `npm run check:offline` (after `npm run build`) checks that the generated service worker precaches every file the app needs; the live check is DevTools, Network, Offline, reload.
 
+## Live deployment
+
+**Production (public): https://diraa-care.vercel.app** (Vercel project `alshaima/diraa-care`). Health check: https://diraa-care.vercel.app/api/health. Deployed with `vercel deploy --prod`. The long `diraa-care-xxxx-alshaima1.vercel.app` links are protected by Vercel login and are not for phones. Check `LABEL_MODEL` and `LABEL_MODEL_FALLBACKS` in the Vercel project settings (see below): values there override the code defaults.
+
 ## Deploy on Vercel (step by step)
 
 1. Push the repository to GitHub (already at `shima99-jrd/diraa_care`).

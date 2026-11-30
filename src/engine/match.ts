@@ -15,9 +15,9 @@
 //  5. A wording flagged unknown_follower (bare "فول") followed by another unclaimed word becomes Uncertain.
 //  6. A match found after "may contain" is never Alert: it is Uncertain with mayContain = true.
 //  7. Precedence: Alert > Uncertain > NothingFound. Fail closed: Retake unless the text is a real read.
-import { MIN_LETTER_RATIO, MIN_LETTERS, MIN_WORDS } from './config';
-import { hasArabic, readStats, splitLabel, wordForms, type Word } from './normalize';
-import type { Rule } from './schema';
+import { MIN_LETTER_RATIO, MIN_LETTERS, MIN_WORDS } from './config.js';
+import { hasArabic, readStats, splitLabel, wordForms, type Word } from './normalize.js';
+import type { Rule } from './schema.js';
 
 export type Outcome = 'alert' | 'uncertain' | 'nothing_found' | 'retake';
 export type RetakeReason =

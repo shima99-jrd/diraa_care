@@ -1,6 +1,6 @@
 // Vercel serverless function: GET /api/health. Booleans only. Logic is in src/server/healthHandler.ts.
-import { handleHealth } from '../src/server/healthHandler';
-import { defaultLimiter } from '../src/server/rateLimit';
+import { handleHealth } from '../src/server/healthHandler.js';
+import { defaultLimiter } from '../src/server/rateLimit.js';
 
 export async function GET(request: Request): Promise<Response> {
   return handleHealth(request, { env: process.env, limiter: defaultLimiter });

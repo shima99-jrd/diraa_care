@@ -11,10 +11,10 @@
 //   4. A missing, failed or unreadable second read is Retake (fail closed).
 // Pure function: no network, no AI. The browser applies it to what the server returns; the server only
 // decides whether a second read is needed.
-import { READ_AGREEMENT_MIN_SIMILARITY } from './config';
-import { matchIngredients, type MatchResult } from './match';
-import type { Rule } from './schema';
-import { similarity } from './similarity';
+import { READ_AGREEMENT_MIN_SIMILARITY } from './config.js';
+import { matchIngredients, type MatchResult } from './match.js';
+import type { Rule } from './schema.js';
+import { similarity } from './similarity.js';
 
 export interface Read {
   text: string;

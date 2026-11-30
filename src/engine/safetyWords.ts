@@ -1,6 +1,6 @@
 // Words that must never appear in user-facing strings (CLAUDE.md safety rule 1).
 // This file and *.test.ts files are the only places allowed to contain them.
-import { normalizeArabic } from './normalize';
+import { normalizeArabic } from './normalize.js';
 
 /** English: "safe", "unsafe", "safely", "safer", "safest" as whole words. ("safety" is not matched.) */
 const EN = /\b(?:un)?safe(?:ly|r|st)?\b/i;

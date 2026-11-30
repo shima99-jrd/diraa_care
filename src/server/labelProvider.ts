@@ -5,7 +5,7 @@
 // (the Gemini docs list an OpenAI-compatible base URL that accepts this shape; it is labelled beta).
 // The model only transcribes text. It never classifies risk and never writes explanations.
 import { z } from 'zod';
-import type { ServerConfig } from './config';
+import type { ServerConfig } from './config.js';
 
 export type ImageMime = 'image/jpeg' | 'image/png' | 'image/webp';
 

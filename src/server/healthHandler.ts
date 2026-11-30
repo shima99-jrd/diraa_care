@@ -3,8 +3,8 @@
 //   provider : does the provider answer an authenticated request (GET {base}/models)?
 // It NEVER returns the key, the URL, the model name, an error message or any other detail.
 // The provider check is cached for 30 s and rate limited, so reloading the page cannot hammer the provider.
-import { loadConfig, type ServerConfig } from './config';
-import { RateLimiter } from './rateLimit';
+import { loadConfig, type ServerConfig } from './config.js';
+import { RateLimiter } from './rateLimit.js';
 
 export interface HealthDeps {
   env: Record<string, string | undefined>;

@@ -2,6 +2,9 @@
 
 For the Omantel AI Hackathon assessment, 1 Dec 2026. Plan A is a live scan, Plan B is the saved demo examples, Plan C is screenshots.
 
+**Live app (production, public, no Vercel login needed): https://diraa-care.vercel.app**
+Health check: https://diraa-care.vercel.app/api/health (expect `{"ok":true,"config":true,"provider":true}`). Vercel project: `alshaima/diraa-care`. Do not use the long `diraa-care-xxxx-alshaima1.vercel.app` deployment links on a phone: they are protected by Vercel login.
+
 ## 1. Before the demo (do these the night before and again an hour before)
 
 | # | Check | How | Done |
@@ -10,8 +13,8 @@ For the Omantel AI Hackathon assessment, 1 Dec 2026. Plan A is a live scan, Plan
 | 2 | API key is valid | `npm run read:demo` prints text for each photo (or `/api/health` below) | ☐ |
 | 3 | Provider quota is not used up | Check the usage page of your Google AI Studio project. A live scan that ends in Nothing found makes two calls (double read); Alert and Uncertain make one. A busy model adds fallback calls. Plan for about 40 calls. | ☐ |
 | 4 | Models are answering with the default chain: primary `gemini-3.5-flash-lite`, fallbacks `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` | `npm run read:demo`: Alert and Uncertain photos show **1 read** (about 1 to 2.5 s); the Nothing found photo shows **2 reads** and about 2.5 s in total (not 20+ s). `npm run compare:models` compares the models. | ☐ |
-| 4b | **Check `LABEL_MODEL` and `LABEL_MODEL_FALLBACKS` in Vercel.** | Vercel project, Settings, Environment Variables. Values set there **override the code defaults**. Either delete both variables (the code defaults apply) or set exactly: `LABEL_MODEL=gemini-3.5-flash-lite` and `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash`. An old value left there (for example `gemini-3.8-flash`) makes the deployed app slower than your local one. Redeploy after changing them. | ☐ |
-| 5 | Deployed URL loads over HTTPS | Open the Vercel production URL on the phone. HTTPS is required for the camera. | ☐ |
+| 4b | **Check `LABEL_MODEL` and `LABEL_MODEL_FALLBACKS` in Vercel.** | Vercel project, Settings, Environment Variables. Values set there **override the code defaults**. Either delete both variables (the code defaults apply) or set exactly: `LABEL_MODEL=gemini-3.5-flash-lite` and `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash`. An old value left there (for example `gemini-3.8-flash`) makes the deployed app slower than your local one. Redeploy after changing them. **Seen on 30 Nov:** the project had `LABEL_MODEL=gemini-3.8-flash` (the function log showed it as the primary); a live Nothing found scan then took 26 s and its second read failed, so it would have shown Retake. Delete `LABEL_MODEL` in Vercel (or set it to `gemini-3.5-flash-lite`), redeploy, and a live scan of the sample "nothing" label should take a few seconds with 2 reads. | ☐ |
+| 5 | Deployed URL loads over HTTPS | Open https://diraa-care.vercel.app on the phone. HTTPS is required for the camera. | ☐ |
 | 6 | Health check | Open `<your-url>/api/health`. Expect `{"ok":true,"config":true,"provider":true}`. `config:false` = environment variables missing on Vercel. `provider:false` = key, quota or provider problem. | ☐ |
 | 7 | App opened once online on the demo phone | Open the URL, wait for the Scan screen, close and reopen. This stores the app for offline use (the first visit caches it). Then turn on airplane mode and reopen to check it opens. | ☐ |
 | 8 | Profile picked and language set | Welcome → G6PD → Continue, once, on the demo phone | ☐ |

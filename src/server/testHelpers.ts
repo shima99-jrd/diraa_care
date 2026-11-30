@@ -1,5 +1,5 @@
 // Test helpers: a mocked provider (no network) and request builders. Not imported by app code.
-import type { ServerConfig } from './config';
+import type { ServerConfig } from './config.js';
 
 /** Fallbacks are switched off here so single-model tests stay simple; chain tests set them explicitly. */
 export const FAKE_ENV = {

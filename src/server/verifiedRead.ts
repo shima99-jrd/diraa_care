@@ -6,11 +6,11 @@
 // The second read is best effort: any provider failure gives `verify: null`, and the browser then shows Retake.
 // A first read that finds an Alert or Uncertain, or cannot read the label, needs no second read.
 // Time: LABEL_TIME_BUDGET_MS is the TOTAL for the whole scan (both reads). The second read gets what is left.
-import { matchIngredients } from '../engine/match';
-import type { Rule } from '../engine/schema';
-import type { ServerConfig } from './config';
-import { ProviderError, readLabel, readLabelChain, SECOND_PASS_PROMPT, type ImageMime, type ReadResult } from './labelProvider';
-import { stats } from './rateLimit';
+import { matchIngredients } from '../engine/match.js';
+import type { Rule } from '../engine/schema.js';
+import type { ServerConfig } from './config.js';
+import { ProviderError, readLabel, readLabelChain, SECOND_PASS_PROMPT, type ImageMime, type ReadResult } from './labelProvider.js';
+import { stats } from './rateLimit.js';
 
 /** Below this much remaining time the second read is not attempted (it would only time out). */
 export const MIN_SECOND_READ_MS = 2000;

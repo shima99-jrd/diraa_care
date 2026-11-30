@@ -5,12 +5,12 @@
 // latency, model name and a call counter. The user's profile is never part of any request.
 // The output is plain data: it is returned as JSON, never rendered as HTML, never used to build
 // sentences or to choose rules (the matching engine does that from the rules table).
-import { ConfigError, loadConfig, type ServerConfig } from './config';
-import { ProviderError, type ImageMime } from './labelProvider';
-import { RateLimiter, stats } from './rateLimit';
-import { serverRules } from './rules';
-import { readLabelVerified } from './verifiedRead';
-import type { Rule } from '../engine/schema';
+import { ConfigError, loadConfig, type ServerConfig } from './config.js';
+import { ProviderError, type ImageMime } from './labelProvider.js';
+import { RateLimiter, stats } from './rateLimit.js';
+import { serverRules } from './rules.js';
+import { readLabelVerified } from './verifiedRead.js';
+import type { Rule } from '../engine/schema.js';
 
 export interface Deps {
   env: Record<string, string | undefined>;

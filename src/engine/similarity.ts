@@ -2,7 +2,7 @@
 // Score = Dice coefficient on character bigrams after normalisation, as a percentage (0 to 100).
 // Normalisation: matching form per word (case, Arabic diacritics and letter unification), punctuation and
 // spacing ignored, so line breaks, commas and diacritics never lower the score.
-import { toMatchForm } from './normalize';
+import { toMatchForm } from './normalize.js';
 
 function prep(s: string): string {
   return s
