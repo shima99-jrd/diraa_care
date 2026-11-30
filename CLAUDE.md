@@ -1,0 +1,86 @@
+# CLAUDE.md: DIRAA CARE
+
+**Read the docs in `/docs` before changing code.** The PRD (`DIRAA CARE – Omantel AI Hackathon PRD.md`) is the source of truth, with two owner-approved overrides recorded in the docs: (1) there IS a backend (the PRD still says "no backend" and needs updating; do not edit the PRD); (2) the AI never writes medical explanations, each rule stores reviewed explanation text in Arabic and English. If anything else conflicts with the PRD, stop and tell the owner.
+
+## Summary
+
+Hackathon prototype (Omantel AI Hackathon assessment, 1 Dec 2026). People in Oman with G6PD deficiency (allergies later) photograph a food label. A vision model transcribes the ingredient text (English and Arabic). A fixed, sourced rules table decides. The app shows **Alert**, **Uncertain** or **Nothing found**, each with a plain-language reason, evidence level and source link. **AI reads; verified rules decide. The AI never decides health risk and never explains it.**
+
+## Non-negotiable safety rules (enforced by tests)
+
+1. The word "safe" (and Arabic equivalents) never appears in any user-facing string.
+2. "Nothing found" always says it is not a guarantee.
+3. Unreadable photos produce a "please retake" state, never a guess.
+4. Every rule has a named source, an evidence level and a review status. Unreviewed (draft) rules show "Draft rules, pending specialist review" on screen.
+5. Medicine checks (if built) never say a medicine is OK to take. Only: "Known concern, ask a pharmacist or doctor" or "No concern found in our rules; this is not approval."
+6. Do not invent medical content. Rules data comes from the owner or named sources the owner provides. If a rule needs a source you don't have, write "source to be supplied".
+7. Health data stays on the device. No user accounts, no photo storage, no health profile on any server.
+
+## Resilience rule
+
+The app must work with the backend and the AI provider down. The client bundles `data/rules.json` and cached demo results. Backend features (Phase 4) are additive and must never be able to break the demo path. Keep a test that runs the full demo flow with the network off.
+
+## Vocabulary
+
+Evidence level: `Established` | `Limited or conflicting` | `Not reviewed` | `Not applicable`. `Not applicable` is allowed only when `basis = label_ambiguity` (schema test). Basis: `medical_evidence` | `label_ambiguity`. Review status (separate field): `draft` | `reviewed`. Grade: `alert` | `uncertain`.
+
+## Rules data
+
+`docs/RULES_SOURCE.md` is the ONLY source for `data/rules.json` (fava, unspecified legume, chickpea). Do not add rules for pea protein, lentil, soy lecithin, peanut or henna. Explanation text stays "to be supplied by founder"; never write explanations or sources yourself. All Arabic variants need native review.
+
+## Git workflow
+
+Commit locally after each phase. Push to `https://github.com/shima99-jrd/diraa_care.git` after each phase, but first run `git status` and confirm no `.env` file, no API key and no personal photo is staged. If the remote has commits, pull and merge; never force-push; ask the owner on any conflict.
+
+## Model
+
+`LABEL_MODEL=gemini-3.8-flash`, fallback `gemini-3.6-flash`. Never `gemini-2.5-*` (deprecated, re-routed 1 Dec 2026). Model names are unconfirmed until a real call works; `npm run read:demo` must report clearly if the model name is rejected.
+
+## Secrets and environment
+
+- Variables: `LABEL_API_KEY`, `LABEL_API_BASE`, `LABEL_MODEL`, `DATABASE_URL`, `REVIEWER_PASSWORD`, `SESSION_SECRET`.
+- Never hardcode, never commit, never print, never paste into chat or docs. `.env*` is git-ignored except `.env.example` (empty values).
+- All provider-specific code lives in `api/_lib/labelProvider.ts`. Do not call the provider from anywhere else.
+- Model output is parsed as `{ "text": string, "legible": boolean }` and validated; anything else means Retake.
+
+## Commands (available after the Phase 0 scaffold)
+
+```
+npm install          # install deps
+npm run dev          # local dev
+npm test             # vitest: engine, schema, safety strings, offline demo
+npm run build        # production build
+npm run read:demo    # run demo-photos/ through the configured model, print extracted text
+```
+
+## Folder structure (planned)
+
+```
+docs/                    TRD, BACKEND_SCHEMA, IMPLEMENTATION_PLAN, APP_FLOW, UI_UX_BRIEF
+data/rules.json          bundled fallback rules (validated by Zod)
+data/demo-results.json   cached demo results
+api/read-label.ts        label-reading endpoint
+api/rules.ts             GET /api/rules (versioned)
+api/feedback.ts          opt-in feedback
+api/reviewer/            password-protected reviewer routes
+api/_lib/                labelProvider.ts (adapter), rateLimit.ts, db.ts
+db/                      migrations and seed
+scripts/                 read-demo-labels.ts
+demo-photos/             owner-supplied demo label photos
+src/engine/              normalize, match, schema (pure, no network, no AI)
+src/i18n/                en.ts, ar.ts, safetyStrings.ts
+src/screens/ src/components/ src/lib/
+```
+
+## Conventions
+
+- TypeScript strict. No AI call inside `src/engine/`.
+- All safety-relevant sentences live in `src/i18n/safetyStrings.ts`; never inline them.
+- CSS logical properties only; no hard-coded left/right.
+- Result text is built from rule fields and the strings file, never from model output.
+- Fail closed: invalid AI output, `legible: false`, timeouts lead to Retake or Error.
+- Every rule change through the reviewer page writes to `rule_review_log`.
+- Feedback stores only rule id, result type, timestamp and optional opt-in text.
+- No new dependencies, analytics or third-party scripts without owner approval.
+- Mark uncertain facts UNVERIFIED. Do not invent statistics, sources or medical claims. Arabic wording needs native review.
+- Use the ui-ux-pro-max skill for UI/UX decisions once the owner has installed it.

@@ -1,0 +1,90 @@
+{
+  "schema_version": 4,
+  "rules_version": 1,
+  "rules": [
+    {
+      "id": "g6pd-fava",
+      "condition": "g6pd",
+      "ingredient_en": "Fava / broad bean",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        { "text": "fava", "lang": "en" },
+        { "text": "faba bean", "lang": "en" },
+        { "text": "broad bean", "lang": "en" },
+        { "text": "Vicia faba", "lang": "en" },
+        { "text": "fava flour", "lang": "en" },
+        { "text": "fava protein", "lang": "en" },
+        { "text": "فول", "lang": "ar", "needs_native_review": true, "unknown_follower": "uncertain" },
+        { "text": "فول عريض", "lang": "ar", "needs_native_review": true },
+        { "text": "باقلاء", "lang": "ar", "needs_native_review": true }
+      ],
+      "exclusions": [
+        { "text": "فول سوداني", "lang": "ar", "needs_native_review": true },
+        { "text": "فول الصويا", "lang": "ar", "needs_native_review": true },
+        { "text": "فول صويا", "lang": "ar", "needs_native_review": true }
+      ],
+      "evidence_level": "Established",
+      "explanation_en": "to be supplied by founder",
+      "explanation_ar": "to be supplied by founder",
+      "uncertain_reason_en": "to be supplied by founder",
+      "uncertain_reason_ar": "to be supplied by founder",
+      "source_name": "MedlinePlus, G6PD deficiency (exact link to be confirmed by founder)",
+      "source_url": null,
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-legume-unspecified",
+      "condition": "g6pd",
+      "ingredient_en": "Unspecified legume ingredient",
+      "ingredient_ar": null,
+      "grade": "uncertain",
+      "basis": "label_ambiguity",
+      "variants": [
+        { "text": "legume flour", "lang": "en" },
+        { "text": "legume protein", "lang": "en" },
+        { "text": "pulse flour", "lang": "en" },
+        { "text": "vegetable protein", "lang": "en" },
+        { "text": "دقيق البقوليات", "lang": "ar", "needs_native_review": true }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not applicable",
+      "explanation_en": "to be supplied by founder",
+      "explanation_ar": "to be supplied by founder",
+      "uncertain_reason_en": "The label doesn't say which legume this is, so we can't tell whether it contains fava.",
+      "uncertain_reason_ar": "لا تذكر العبوة نوع البقوليات، لذلك لا نستطيع معرفة ما إذا كانت تحتوي على الفول.",
+      "source_name": "None (a limit of the label, not a medical claim)",
+      "source_url": null,
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-chickpea",
+      "condition": "g6pd",
+      "ingredient_en": "Chickpea",
+      "ingredient_ar": null,
+      "grade": "uncertain",
+      "basis": "medical_evidence",
+      "variants": [
+        { "text": "chickpea", "lang": "en" },
+        { "text": "garbanzo", "lang": "en" },
+        { "text": "حمص", "lang": "ar", "needs_native_review": true }
+      ],
+      "exclusions": [],
+      "evidence_level": "Limited or conflicting",
+      "explanation_en": "to be supplied by founder",
+      "explanation_ar": "to be supplied by founder",
+      "uncertain_reason_en": "to be supplied by founder",
+      "uncertain_reason_ar": "to be supplied by founder",
+      "source_name": "source to be supplied",
+      "source_url": null,
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    }
+  ]
+}
