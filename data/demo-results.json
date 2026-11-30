@@ -6,7 +6,7 @@
     {
       "id": "hit",
       "photo": "hit.jpg",
-      "text": "Wheat flour, sugar, fava bean flour, palm oil,\nsalt, raising agent, vanilla flavouring.\n\n:اتانوكملا\nةدام،حلم،ليخنلا تيز،لوفلا قيقد،يركس،حمقلا قيقد\nايلينا فلا قهكز،ةعفار.",
+      "text": "Wheat flour, sugar, fava bean flour, palm oil, salt, raising agent, vanilla flavouring.\n\nالمكونات:\nدقيق القمح، سكر، دقيق الفول، زيت النخيل، ملح، مادة رافعة، نكهة الفانيليا.",
       "engine_outcome": "alert"
     },
     {
@@ -18,7 +18,7 @@
     {
       "id": "nothing",
       "photo": "nothing.jpg",
-      "text": "Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.\n\nالمكونات:\nدقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص الشعير، نكهة طبيعية.",
+      "text": "Wheat flour, vegetable oil, sugar, salt, yeast,\nmalt extract, natural flavouring.\n\nالمكونات:\nدقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص\nالشعير، نكهة طبيعية.",
       "engine_outcome": "nothing_found"
     }
   ]
