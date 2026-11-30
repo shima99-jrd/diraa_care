@@ -3,8 +3,8 @@
 // typed text. No network call, no key; the health file and history stay in localStorage on this device.
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Logo } from '../showcase/art';
-import { Ctx, type ProtoCtx } from './ctx';
-import { AboutPage, AnalyzePage, DashboardPage, DemoPage, HistoryPage, HomePage, ProfilePage, ResultPage } from './pages';
+import { Ctx, type Draft, type ProtoCtx } from './ctx';
+import { AboutPage, AnalyzePage, DashboardPage, DemoPage, HistoryPage, HomePage, ProfilePage, ResultPage, ReviewPage } from './pages';
 import { loadHistory, loadProfile, type HistoryEntry, type Profile } from './store';
 import { pr } from './strings';
 import './prototype.css';
@@ -40,7 +40,7 @@ const NAV = [
 function activeNav(route: string): string {
   if (route === '/') return 'home';
   if (/^\/(profile|register|dashboard)/.test(route)) return 'profile';
-  if (/^\/(analyze|result|demo)/.test(route)) return 'analyze';
+  if (/^\/(analyze|review|result|demo)/.test(route)) return 'analyze';
   if (route.startsWith('/history')) return 'history';
   if (route.startsWith('/about')) return 'about';
   return '';
@@ -50,6 +50,7 @@ export default function Prototype() {
   const [route, go] = useRoute();
   const [profile, setProfile] = useState<Profile | null>(() => loadProfile());
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory());
+  const [draft, setDraft] = useState<Draft | null>(null);
   const [menu, setMenu] = useState(false);
 
   useEffect(() => {
@@ -71,7 +72,7 @@ export default function Prototype() {
     window.scrollTo?.({ top: 0 });
   }, [route]);
 
-  const ctx: ProtoCtx = useMemo(() => ({ profile, setProfile, history, setHistory, go }), [profile, history, go]);
+  const ctx: ProtoCtx = useMemo(() => ({ profile, setProfile, history, setHistory, draft, setDraft, go }), [profile, history, draft, go]);
 
   const navTo = (id: string, to: string) => (id === 'profile' ? (profile ? '/dashboard' : '/register') : to);
   const active = activeNav(route);
@@ -84,6 +85,7 @@ export default function Prototype() {
   else if (route === '/profile/edit') page = profile ? <ProfilePage key="edit" editing /> : <ProfilePage key="register" editing={false} />;
   else if (route === '/dashboard') page = <DashboardPage />;
   else if (route === '/analyze') page = <AnalyzePage />;
+  else if (route === '/review') page = <ReviewPage />;
   else if (result) page = <ResultPage id={result[1]} />;
   else if (route === '/demo') page = <DemoPage />;
   else if (route === '/history') page = <HistoryPage />;

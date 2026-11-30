@@ -820,3 +820,201 @@
 .dc-demo-card .dc-sub {
   color: var(--dc-green-700);
 }
+
+/* ---------- journey bar, review, evidence card ---------- */
+.dc-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.6rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+.dc-flow li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.25rem;
+  padding: 0.1rem 0.8rem 0.1rem 0.6rem;
+  border: 2px solid var(--dc-border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--dc-muted);
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.dc-flow-n {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--dc-green-100);
+  color: var(--dc-green-900);
+  font-size: 0.8rem;
+}
+.dc-flow-on {
+  border-color: var(--dc-green-700) !important;
+  background: var(--dc-green-700) !important;
+  color: #fff !important;
+}
+.dc-flow-on .dc-flow-n {
+  background: #fff;
+}
+.dc-flow-done {
+  color: var(--dc-green-900) !important;
+  background: var(--dc-green-100) !important;
+}
+.dc-tag-source {
+  margin-block-end: 0.3rem;
+  border-style: dashed;
+}
+.dc-testdata {
+  border-style: dashed;
+  background: #fffdf3;
+}
+.dc-product-img {
+  margin: 0;
+  text-align: center;
+}
+.dc-product-img img {
+  max-width: 100%;
+  max-height: 16rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--dc-border);
+}
+.dc-result-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-block-start: 1rem;
+  align-items: start;
+}
+@media (min-width: 700px) {
+  .dc-result-cols {
+    grid-template-columns: 220px 1fr;
+  }
+}
+.dc-result-cols .dc-facts {
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px) {
+  .dc-result-cols .dc-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.dc-tag-hit {
+  border: 2px solid var(--color-alert-edge) !important;
+  background: var(--color-alert-bg) !important;
+  color: var(--color-alert-ink) !important;
+}
+.dc-h3-gap {
+  margin-block-start: 1.6rem;
+}
+.dc-flag-note {
+  margin-block-start: 0.6rem;
+  padding: 0.7rem 0.9rem;
+  border: 2px solid var(--color-clear-edge);
+  border-radius: 0.8rem;
+  background: var(--color-clear-bg);
+  color: var(--color-clear-ink);
+  font-weight: 600;
+}
+.dc-evidence {
+  margin-block-start: 0.8rem;
+  border-width: 2px;
+}
+.dc-evidence-alert {
+  border-color: var(--color-alert-edge);
+}
+.dc-evidence-uncertain {
+  border-color: var(--color-unsure-edge);
+  border-style: dashed;
+}
+.dc-ev-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.dc-ev-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--dc-green-900);
+}
+.dc-state {
+  margin: 0;
+  padding: 0 0.8rem;
+  border: 2px solid currentColor;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.dc-state-documented {
+  color: var(--color-alert-ink);
+  background: var(--color-alert-bg);
+}
+.dc-state-needs_review {
+  color: var(--color-unsure-ink);
+  background: var(--color-unsure-bg);
+}
+.dc-state-insufficient {
+  color: var(--color-clear-ink);
+  background: var(--color-clear-bg);
+}
+.dc-ev-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.4rem 1.2rem;
+  margin: 0.8rem 0 0;
+}
+@media (min-width: 700px) {
+  .dc-ev-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.dc-ev-grid dt {
+  font-size: 0.88rem;
+  color: var(--dc-muted);
+  font-weight: 600;
+}
+.dc-ev-grid dd {
+  margin: 0;
+  font-weight: 700;
+}
+.dc-ev-sub {
+  margin: 0.9rem 0 0.15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--dc-green-700);
+}
+.dc-quote {
+  margin: 0.4rem 0;
+  padding: 0.5rem 0.9rem;
+  border-inline-start: 4px solid var(--dc-green-700);
+  background: var(--dc-green-50);
+  border-radius: 0.5rem;
+}
+.dc-quote .dc-ev-sub {
+  margin-block-start: 0;
+}
+.dc-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--dc-green-900);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.dc-ev-note {
+  margin: 0.6rem 0 0;
+  font-size: 0.92rem;
+  color: var(--dc-muted);
+}
+.dc-demo-cards {
+  text-align: start;
+  margin-block-start: 0.8rem;
+}

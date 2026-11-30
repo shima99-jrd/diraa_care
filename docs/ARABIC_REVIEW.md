@@ -65,9 +65,9 @@ Notes for the reviewer:
 | 49 | showcase.notBuilt[6] | قراءة الصور بالذكاء الاصطناعي قد تفشل مع الإضاءة السيئة أو العبوات المنحنية. | Reading photos with AI can fail in poor light or on curved packs. | Showcase (/showcase): badge, simulation label, consent, saved-sample tag, limits list |  |  |
 | 50 | showcase.notBuilt[7] | هذا العرض لا يقرأ صورًا: نتائجه محفوظة مسبقًا وليست فحصًا حيًّا. | This showcase reads no photos: its results are saved samples, not live scans. | Showcase (/showcase): badge, simulation label, consent, saved-sample tag, limits list |  |  |
 | 51 | showcase.notBuilt[8] | الأدوية التي تسجلها تبقى على جهازك فقط ولا تُستخدم في الفحص بعد. | The medicines you list are kept on your device only and are not used in checks yet. | Showcase (/showcase): badge, simulation label, consent, saved-sample tag, limits list |  |  |
-| 52 | prototype.alertStatus | تنبيه صحي: مكون يحتاج إلى مراجعة. | Health alert: an ingredient needs review. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
-| 53 | prototype.noMatchStatus | لم يتم العثور على تطابق ضمن قواعد المعلومات المتاحة. | No match was found in the available information rules. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
-| 54 | prototype.unsureStatus | تعذر التأكد من بعض المكونات. | Some ingredients could not be confirmed. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
+| 52 | prototype.alertStatus | تنبيه صحي يستدعي الانتباه. | A health alert that needs your attention. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
+| 53 | prototype.noMatchStatus | لم يتم العثور على تطابق ضمن القواعد المتاحة. | No match was found in the available rules. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
+| 54 | prototype.unsureStatus | معلومات تحتاج إلى مراجعة. | Information that needs review. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
 | 55 | prototype.noChecks | ملفك الصحي لا يتضمن حالة محددة، لذلك لم يُفحص شيء. | Your file has no specific condition, so nothing was checked. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
 | 56 | prototype.disclaimer | نموذج تجريبي وليس تقييمًا طبيًا حقيقيًا. للمعلومات فقط: اسأل طبيبك أو الصيدلي. | Demo prototype, not a real medical assessment. Information only: ask a doctor or pharmacist. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
 | 57 | prototype.purpose | يُستخدم الملف الصحي لتخصيص تحليل المنتجات فقط، ويبقى على هذا الجهاز. | The health file is used only to personalise product analysis, and it stays on this device. | Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note |  |  |
@@ -391,301 +391,371 @@ Notes for the reviewer:
 | 360 | needProfile | أنشئ ملفك الصحي أولًا ليُخصَّص التحليل. | Create your health file first so the analysis can be personalised. | Prototype (/prototype) page or button |  |  |
 | 361 | createProfile | إنشاء الملف الصحي | Create the health file | Prototype (/prototype) page or button |  |  |
 | 362 | analyzeTitle | تحليل المنتج | Product analysis | Prototype (/prototype) page or button |  |  |
-| 363 | analyzeLead | ارفع صورة قائمة المكونات أو اختر عينة محفوظة، أو اكتب المكونات بنفسك. | Upload a photo of the ingredient list, pick a saved sample, or type the ingredients yourself. | Prototype (/prototype) page or button |  |  |
-| 364 | uploadBox | اضغط لرفع صورة المنتج | Tap to upload a photo of the product | Prototype (/prototype) page or button |  |  |
-| 365 | takePhoto | تصوير | Take a photo | Prototype (/prototype) page or button |  |  |
-| 366 | uploadPhoto | رفع صورة | Upload a photo | Prototype (/prototype) page or button |  |  |
-| 367 | photoChosen | الصورة المختارة | The chosen photo | Prototype (/prototype) page or button |  |  |
-| 368 | removePhoto | إزالة الصورة | Remove the photo | Prototype (/prototype) page or button |  |  |
-| 369 | productName | اسم المنتج (إن توفر) | Product name (if known) | Prototype (/prototype) page or button |  |  |
-| 370 | productNamePlaceholder | مثال: بسكويت (اسم تجريبي) | Example: biscuits (a sample name) | Prototype (/prototype) page or button |  |  |
-| 371 | samplesTitle | أو اختر عينة محفوظة | Or pick a saved sample | Prototype (/prototype) page or button |  |  |
-| 372 | samplesNote | العينات ملصقات مولّدة للتجربة وليست منتجات حقيقية، ونصها محفوظ من قراءة سابقة. | The samples are generated demo labels, not real products, and their text was saved from an earlier reading. | Prototype (/prototype) page or button |  |  |
-| 373 | sampleName | عينة منتج | Product sample | Prototype (/prototype) page or button |  |  |
-| 374 | manualTitle | إدخال المكونات يدويًا | Enter the ingredients manually | Prototype (/prototype) page or button |  |  |
-| 375 | manualHint | استخدمه إذا تعذرت قراءة الصورة. افصل بين المكونات بفاصلة. | Use it if the photo cannot be read. Separate the ingredients with commas. | Prototype (/prototype) page or button |  |  |
-| 376 | manualPlaceholder | مثال: دقيق القمح، سكر، حليب، ملح | Example: wheat flour, sugar, milk, salt | Prototype (/prototype) page or button |  |  |
-| 377 | analyzeButton | تحليل المكونات | Analyse the ingredients | Prototype (/prototype) page or button |  |  |
-| 378 | readingTitle | جارٍ تحليل المكونات… | Analysing the ingredients… | Prototype (/prototype) page or button |  |  |
-| 379 | readingNote | محاكاة: لا يُرسل شيء إلى أي خدمة، والتحليل يجري على هذا الجهاز. | Simulation: nothing is sent to any service and the analysis runs on this device. | Prototype (/prototype) page or button |  |  |
-| 380 | photoNotRead | هذا النموذج لا يقرأ الصور (لا اتصال بالذكاء الاصطناعي). اختر عينة محفوظة أو اكتب المكونات بنفسك. | This prototype does not read photos (no AI connection). Pick a saved sample or type the ingredients yourself. | Prototype (/prototype) page or button |  |  |
-| 381 | nothingToAnalyze | اختر عينة أو اكتب المكونات أولًا. | Pick a sample or type the ingredients first. | Prototype (/prototype) page or button |  |  |
-| 382 | resultTitle | نتيجة التحليل | Analysis result | Prototype (/prototype) page or button |  |  |
-| 383 | resProduct | اسم المنتج | Product name | Prototype (/prototype) page or button |  |  |
-| 384 | resNameUnknown | غير متوفر | Not available | Prototype (/prototype) page or button |  |  |
-| 385 | resIngredients | المكونات المستخرجة | Extracted ingredients | Prototype (/prototype) page or button |  |  |
-| 386 | resIngredientsManual | المكونات التي أدخلتها | The ingredients you entered | Prototype (/prototype) page or button |  |  |
-| 387 | resMayContain | قد يحتوي على | May contain | Prototype (/prototype) page or button |  |  |
-| 388 | resAlerts | التنبيهات المرتبطة بملفك الصحي | Alerts linked to your health file | Prototype (/prototype) page or button |  |  |
-| 389 | resFlagged | المكون الذي يستدعي الانتباه | The ingredient that needs attention | Prototype (/prototype) page or button |  |  |
-| 390 | resWhy | لماذا ظهر هذا التنبيه؟ | Why did this alert appear? | Prototype (/prototype) page or button |  |  |
-| 391 | resWhyBecause | لأن ملفك الصحي يتضمن: | Because your health file includes: | Prototype (/prototype) page or button |  |  |
-| 392 | resSimple | شرح بسيط | Simple explanation | Prototype (/prototype) page or button |  |  |
-| 393 | resSource | مصدر المعلومات الصحية | Source of the health information | Prototype (/prototype) page or button |  |  |
-| 394 | resClarity | وضوح البيانات المستخرجة | Clarity of the extracted data | Prototype (/prototype) page or button |  |  |
-| 395 | clarityHigh | عالٍ: قراءتان محفوظتان متفقتان | High: two saved readings agree | Prototype (/prototype) page or button |  |  |
-| 396 | clarityMedium | متوسط: قراءة واحدة محفوظة | Medium: one saved reading | Prototype (/prototype) page or button |  |  |
-| 397 | clarityManual | أدخلتها بنفسك | Entered by you | Prototype (/prototype) page or button |  |  |
-| 398 | resCheckedFor | فُحص حسب | Checked for | Prototype (/prototype) page or button |  |  |
-| 399 | resUserDemo | مستخدم تجريبي | Demo user | Prototype (/prototype) page or button |  |  |
-| 400 | resNoSecondRead | لهذه العينة قراءة محفوظة واحدة فقط، ولا يظهر «لا يوجد تطابق» دون قراءتين متفقتين؛ لذلك لا نستطيع التأكيد. | This sample has only one saved reading, and "no match" is never shown without two agreeing readings, so we cannot confirm. | Prototype (/prototype) page or button |  |  |
-| 401 | resUnclearInput | النص قصير أو غير واضح، يرجى إدخال قائمة المكونات كاملة. | The text is short or unclear; please enter the whole ingredient list. | Prototype (/prototype) page or button |  |  |
-| 402 | resAnother | تحليل منتج آخر | Analyse another product | Prototype (/prototype) page or button |  |  |
-| 403 | resHistory | فتح سجل التحليلات | Open the analysis history | Prototype (/prototype) page or button |  |  |
-| 404 | resNotFound | هذه النتيجة غير موجودة في سجلك. | This result is not in your history. | Prototype (/prototype) page or button |  |  |
-| 405 | demoTitle | نفس المنتج، تحليل مختلف | The same product, a different analysis | Prototype (/prototype) page or button |  |  |
-| 406 | demoLead | اختر منتجًا ثم قارن نتيجته لمستخدمين لهما ملفان صحيان مختلفان. النتيجة تأتي من قواعد محددة مسبقًا وليست عشوائية. | Pick a product, then compare its result for two users with different health files. The result comes from pre-defined rules and is not random. | Prototype (/prototype) page or button |  |  |
-| 407 | demoDisclaimer | هذا نموذج تجريبي وليس تقييمًا طبيًا حقيقيًا. | This is a demo prototype and not a real medical assessment. | Prototype (/prototype) page or button |  |  |
-| 408 | demoUserG6pd | مستخدم لديه نقص إنزيم G6PD | A user with G6PD deficiency | Prototype (/prototype) page or button |  |  |
-| 409 | demoUserWheat | مستخدم لديه حساسية من القمح | A user with a wheat allergy | Prototype (/prototype) page or button |  |  |
-| 410 | demoPickProduct | اختر المنتج | Pick the product | Prototype (/prototype) page or button |  |  |
-| 411 | demoFlagged | المكونات المنبَّه عليها | Flagged ingredients | Prototype (/prototype) page or button |  |  |
-| 412 | demoNone | لا شيء | None | Prototype (/prototype) page or button |  |  |
-| 413 | historyTitle | سجل التحليلات | Analysis history | Prototype (/prototype) page or button |  |  |
-| 414 | historyEmpty | لا توجد تحليلات بعد. حلل منتجًا ليظهر هنا. | No analyses yet. Analyse a product and it will appear here. | Prototype (/prototype) page or button |  |  |
-| 415 | historySample | عينة محفوظة | Saved sample | Prototype (/prototype) page or button |  |  |
-| 416 | historyManual | مكونات مكتوبة | Typed ingredients | Prototype (/prototype) page or button |  |  |
-| 417 | historyClear | مسح السجل من هذا الجهاز | Clear the history from this device | Prototype (/prototype) page or button |  |  |
-| 418 | historyNote | السجل محفوظ على هذا الجهاز فقط. | The history is kept on this device only. | Prototype (/prototype) page or button |  |  |
-| 419 | aboutTitle | عن درع كير | About DIRAA CARE | Prototype (/prototype) page or button |  |  |
-| 420 | aboutProblemTitle | المشكلة التي يعالجها المشروع | The problem the project addresses | Prototype (/prototype) page or button |  |  |
-| 421 | aboutProblem | يصعب على من لديه نقص إنزيم G6PD أو حساسية غذائية أن يعرف وهو أمام الرف ما إذا كان في المنتج مكوّن يهمه. فالملصقات تستخدم صياغات غامضة مثل «دقيق البقوليات»، وتتعدد أسماء المكوّن الواحد، وتختلط التوصيات القوية بتوصيات أضعف دليلًا. | Someone with G6PD deficiency or a food allergy finds it hard to know at the shelf whether a product has an ingredient that matters to them. Labels use vague wording such as "legume flour", one ingredient has many names, and strong advice is mixed with advice with weaker evidence. | Prototype (/prototype) page or button |  |  |
-| 422 | aboutHowTitle | كيف يعمل | How it works | Prototype (/prototype) page or button |  |  |
-| 423 | aboutHow | تُقرأ قائمة المكونات من الصورة نصًّا، ثم يطابق محرك ثابت الكلمات مع جدول قواعد موثقة وفق ملفك الصحي، فيعرض تنبيهًا أو «غير مؤكد» أو «لا يوجد تطابق»، مع السبب ومستوى الدليل والمصدر. | The ingredient list is read from the photo as text, then a fixed engine matches the words against a table of documented rules for your health file, and shows an alert, "unconfirmed" or "no match", with the reason, the evidence level and the source. | Prototype (/prototype) page or button |  |  |
-| 424 | aboutPersonalTitle | لماذا يختلف التحليل الشخصي عن العام؟ | Why does a personal analysis differ from a general one? | Prototype (/prototype) page or button |  |  |
-| 425 | aboutPersonal | المكوّن نفسه قد يهمّ شخصًا ولا يهمّ آخر. القمح مثلًا يعني شيئًا لمن لديه حساسية منه، ولا يعني شيئًا لمن لديه نقص G6PD فقط. لذلك نفحص ما سجّلته في ملفك دون سواه. | The same ingredient may matter to one person and not to another. Wheat, for example, means something to someone allergic to it and nothing to someone with G6PD deficiency only. So we check only what you recorded in your file. | Prototype (/prototype) page or button |  |  |
-| 426 | aboutSourcesTitle | أهمية المصادر الصحية الموثوقة | Why reliable health sources matter | Prototype (/prototype) page or button |  |  |
-| 427 | aboutSources | لكل قاعدة مصدر مسمّى (مثل MedlinePlus ولائحة الاتحاد الأوروبي 1169/2011) ومستوى دليل وحالة مراجعة. القواعد الحالية مسودة وتنتظر مراجعة مختص، ولا نكتب أي معلومة صحية من عندنا. | Every rule has a named source (such as MedlinePlus and EU Regulation 1169/2011), an evidence level and a review status. The current rules are drafts waiting for a specialist, and we write no health information of our own. | Prototype (/prototype) page or button |  |  |
-| 428 | aboutToolTitle | أداة مساعدة للتوعية | An awareness aid | Prototype (/prototype) page or button |  |  |
-| 429 | aboutTool | درع كير أداة مساعدة للتوعية، وليست بديلًا عن الطبيب أو المختص. النتيجة ليست ضمانًا، ولا تُغني عن قراءة الملصق ومراجعة الطبيب أو الصيدلي. | DIRAA CARE is an awareness aid, not a substitute for a doctor or specialist. A result is not a guarantee and does not replace reading the label and asking a doctor or pharmacist. | Prototype (/prototype) page or button |  |  |
-| 430 | aboutLimitsTitle | ما لم يُبنَ بعد | What is not built yet | Prototype (/prototype) page or button |  |  |
-| 431 | nb1 | القواعد مسودة ولم يراجعها مختص بعد. | The rules are drafts and no specialist has reviewed them. | Prototype (/prototype) page or button |  |  |
-| 432 | nb2 | مجموعة القواعد صغيرة: تغطي G6PD وتسعة أنواع من الحساسية الغذائية فقط، ولا تغطي كل المكونات. | The rule set is small: it covers G6PD and nine food allergy types only, not every ingredient. | Prototype (/prototype) page or button |  |  |
-| 433 | nb3 | النموذج لا يقرأ الصور: نتائج العينات محفوظة مسبقًا، والمكونات المكتوبة تُحلل على هذا الجهاز. | The prototype reads no photos: sample results are saved in advance and typed ingredients are analysed on this device. | Prototype (/prototype) page or button |  |  |
-| 434 | nb4 | الحساسية التي تكتبها بنفسك لا تُفحص لأنه لا توجد قواعد لها. | An allergy you type yourself is not checked because there are no rules for it. | Prototype (/prototype) page or button |  |  |
-| 435 | nb5 | النص العربي مسودة ويحتاج إلى مراجعة ناطق أصلي. | The Arabic text is a draft and needs a native reader. | Prototype (/prototype) page or button |  |  |
-| 436 | nb6 | لم يُجرَ أي اختبار مع أشخاص من خارج الفريق، ولم يُختبر التطبيق على هاتف حقيقي. | No testing with people outside the team has been done, and the app has not been tested on a real phone. | Prototype (/prototype) page or button |  |  |
-| 437 | back | رجوع | Back | Prototype (/prototype) page or button |  |  |
-| 438 | save | حفظ | Save | Prototype (/prototype) page or button |  |  |
-| 439 | cancel | إلغاء | Cancel | Prototype (/prototype) page or button |  |  |
-| 440 | footerNote | درع كير: نموذج أولي لأغراض العرض. | DIRAA CARE: a prototype for demonstration. | Prototype (/prototype) page or button |  |  |
-| 441 | statusLabelAlert | تنبيه | Alert | Prototype (/prototype) page or button |  |  |
-| 442 | statusLabelUnsure | غير مؤكد | Unconfirmed | Prototype (/prototype) page or button |  |  |
-| 443 | statusLabelNoMatch | لا يوجد تطابق | No match | Prototype (/prototype) page or button |  |  |
-| 444 | statusLabelNoChecks | لم يُفحص | Not checked | Prototype (/prototype) page or button |  |  |
-| 445 | mayContainTag | ورد في سطر «قد يحتوي» | Found in a "may contain" line | Prototype (/prototype) page or button |  |  |
-| 446 | altHome | شعار درع كير ورسم لقائمة مكونات داخل إطار مسح | The DIRAA CARE logo and a drawing of an ingredient list in a scan frame | Prototype (/prototype) page or button |  |  |
+| 363 | analyzeLead | صوّر قائمة المكونات أو ارفع صورتها، وسنقرأها بخدمة OCR ثم تراجع النص وتصححه قبل التحليل. يمكنك أيضًا إدخال المكونات يدويًا. | Photograph the ingredient list or upload its photo; we read it with an OCR service, then you review and correct the text before the analysis. You can also enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 364 | useSample | استخدام العينة | Use the sample | Prototype (/prototype) page or button |  |  |
+| 365 | uploadBox | اضغط لرفع صورة المنتج | Tap to upload a photo of the product | Prototype (/prototype) page or button |  |  |
+| 366 | takePhoto | تصوير | Take a photo | Prototype (/prototype) page or button |  |  |
+| 367 | uploadPhoto | رفع صورة | Upload a photo | Prototype (/prototype) page or button |  |  |
+| 368 | photoChosen | الصورة المختارة | The chosen photo | Prototype (/prototype) page or button |  |  |
+| 369 | removePhoto | إزالة الصورة | Remove the photo | Prototype (/prototype) page or button |  |  |
+| 370 | productName | اسم المنتج (إن توفر) | Product name (if known) | Prototype (/prototype) page or button |  |  |
+| 371 | productNamePlaceholder | مثال: بسكويت (اسم تجريبي) | Example: biscuits (a sample name) | Prototype (/prototype) page or button |  |  |
+| 372 | samplesTitle | أو اختر عينة محفوظة | Or pick a saved sample | Prototype (/prototype) page or button |  |  |
+| 373 | samplesNote | العينات ملصقات مولّدة للتجربة وليست منتجات حقيقية، ونصها محفوظ من قراءة سابقة. | The samples are generated demo labels, not real products, and their text was saved from an earlier reading. | Prototype (/prototype) page or button |  |  |
+| 374 | sampleName | عينة منتج | Product sample | Prototype (/prototype) page or button |  |  |
+| 375 | manualTitle | إدخال المكونات يدويًا | Enter the ingredients manually | Prototype (/prototype) page or button |  |  |
+| 376 | manualHint | استخدمه إذا تعذرت قراءة الصورة. افصل بين المكونات بفاصلة. | Use it if the photo cannot be read. Separate the ingredients with commas. | Prototype (/prototype) page or button |  |  |
+| 377 | manualPlaceholder | مثال: دقيق القمح، سكر، حليب، ملح | Example: wheat flour, sugar, milk, salt | Prototype (/prototype) page or button |  |  |
+| 378 | analyzeButton | تحليل المكونات | Analyse the ingredients | Prototype (/prototype) page or button |  |  |
+| 379 | readingTitle | جارٍ تحليل المكونات… | Analysing the ingredients… | Prototype (/prototype) page or button |  |  |
+| 380 | readingNote | محاكاة: لا يُرسل شيء إلى أي خدمة، والتحليل يجري على هذا الجهاز. | Simulation: nothing is sent to any service and the analysis runs on this device. | Prototype (/prototype) page or button |  |  |
+| 381 | photoNotRead | هذا النموذج لا يقرأ الصور (لا اتصال بالذكاء الاصطناعي). اختر عينة محفوظة أو اكتب المكونات بنفسك. | This prototype does not read photos (no AI connection). Pick a saved sample or type the ingredients yourself. | Prototype (/prototype) page or button |  |  |
+| 382 | nothingToAnalyze | اختر عينة أو اكتب المكونات أولًا. | Pick a sample or type the ingredients first. | Prototype (/prototype) page or button |  |  |
+| 383 | resultTitle | نتيجة التحليل | Analysis result | Prototype (/prototype) page or button |  |  |
+| 384 | resProduct | اسم المنتج | Product name | Prototype (/prototype) page or button |  |  |
+| 385 | resNameUnknown | غير متوفر | Not available | Prototype (/prototype) page or button |  |  |
+| 386 | resIngredients | المكونات المستخرجة | Extracted ingredients | Prototype (/prototype) page or button |  |  |
+| 387 | resIngredientsManual | المكونات التي أدخلتها | The ingredients you entered | Prototype (/prototype) page or button |  |  |
+| 388 | resMayContain | قد يحتوي على | May contain | Prototype (/prototype) page or button |  |  |
+| 389 | resAlerts | التنبيهات المرتبطة بملفك الصحي | Alerts linked to your health file | Prototype (/prototype) page or button |  |  |
+| 390 | resFlagged | المكون الذي يستدعي الانتباه | The ingredient that needs attention | Prototype (/prototype) page or button |  |  |
+| 391 | resWhy | لماذا ظهر هذا التنبيه؟ | Why did this alert appear? | Prototype (/prototype) page or button |  |  |
+| 392 | resWhyBecause | لأن ملفك الصحي يتضمن: | Because your health file includes: | Prototype (/prototype) page or button |  |  |
+| 393 | resSimple | شرح بسيط | Simple explanation | Prototype (/prototype) page or button |  |  |
+| 394 | resSource | مصدر المعلومات الصحية | Source of the health information | Prototype (/prototype) page or button |  |  |
+| 395 | resClarity | وضوح البيانات المستخرجة | Clarity of the extracted data | Prototype (/prototype) page or button |  |  |
+| 396 | clarityHigh | عالٍ: قراءتان متفقتان | High: two readings agree | Prototype (/prototype) page or button |  |  |
+| 397 | clarityMedium | متوسط: قراءة واحدة | Medium: one reading | Prototype (/prototype) page or button |  |  |
+| 398 | clarityManual | أدخلتها بنفسك | Entered by you | Prototype (/prototype) page or button |  |  |
+| 399 | resCheckedFor | فُحص حسب | Checked for | Prototype (/prototype) page or button |  |  |
+| 400 | resUserDemo | مستخدم تجريبي | Demo user | Prototype (/prototype) page or button |  |  |
+| 401 | resNoSecondRead | لهذه العينة قراءة محفوظة واحدة فقط، ولا يظهر «لا يوجد تطابق» دون قراءتين متفقتين؛ لذلك لا نستطيع التأكيد. | This sample has only one saved reading, and "no match" is never shown without two agreeing readings, so we cannot confirm. | Prototype (/prototype) page or button |  |  |
+| 402 | resUnclearInput | النص قصير أو غير واضح، يرجى إدخال قائمة المكونات كاملة. | The text is short or unclear; please enter the whole ingredient list. | Prototype (/prototype) page or button |  |  |
+| 403 | resAnother | تحليل منتج آخر | Analyse another product | Prototype (/prototype) page or button |  |  |
+| 404 | resHistory | فتح سجل التحليلات | Open the analysis history | Prototype (/prototype) page or button |  |  |
+| 405 | resNotFound | هذه النتيجة غير موجودة في سجلك. | This result is not in your history. | Prototype (/prototype) page or button |  |  |
+| 406 | demoTitle | نفس المنتج، تحليل مختلف | The same product, a different analysis | Prototype (/prototype) page or button |  |  |
+| 407 | demoLead | اختر منتجًا ثم قارن نتيجته لمستخدمين لهما ملفان صحيان مختلفان. النتيجة تأتي من قواعد محددة مسبقًا وليست عشوائية. | Pick a product, then compare its result for two users with different health files. The result comes from pre-defined rules and is not random. | Prototype (/prototype) page or button |  |  |
+| 408 | demoDisclaimer | هذا نموذج تجريبي وليس تقييمًا طبيًا حقيقيًا. | This is a demo prototype and not a real medical assessment. | Prototype (/prototype) page or button |  |  |
+| 409 | demoUserG6pd | مستخدم لديه نقص إنزيم G6PD | A user with G6PD deficiency | Prototype (/prototype) page or button |  |  |
+| 410 | demoUserWheat | مستخدم لديه حساسية من القمح | A user with a wheat allergy | Prototype (/prototype) page or button |  |  |
+| 411 | demoPickProduct | اختر المنتج | Pick the product | Prototype (/prototype) page or button |  |  |
+| 412 | demoFlagged | المكونات المنبَّه عليها | Flagged ingredients | Prototype (/prototype) page or button |  |  |
+| 413 | demoNone | لا شيء | None | Prototype (/prototype) page or button |  |  |
+| 414 | historyTitle | سجل التحليلات | Analysis history | Prototype (/prototype) page or button |  |  |
+| 415 | historyEmpty | لا توجد تحليلات بعد. حلل منتجًا ليظهر هنا. | No analyses yet. Analyse a product and it will appear here. | Prototype (/prototype) page or button |  |  |
+| 416 | historySample | عينة محفوظة | Saved sample | Prototype (/prototype) page or button |  |  |
+| 417 | historyManual | مكونات مكتوبة | Typed ingredients | Prototype (/prototype) page or button |  |  |
+| 418 | historyClear | مسح السجل من هذا الجهاز | Clear the history from this device | Prototype (/prototype) page or button |  |  |
+| 419 | historyNote | السجل محفوظ على هذا الجهاز فقط. | The history is kept on this device only. | Prototype (/prototype) page or button |  |  |
+| 420 | aboutTitle | عن درع كير | About DIRAA CARE | Prototype (/prototype) page or button |  |  |
+| 421 | aboutProblemTitle | المشكلة التي يعالجها المشروع | The problem the project addresses | Prototype (/prototype) page or button |  |  |
+| 422 | aboutProblem | يصعب على من لديه نقص إنزيم G6PD أو حساسية غذائية أن يعرف وهو أمام الرف ما إذا كان في المنتج مكوّن يهمه. فالملصقات تستخدم صياغات غامضة مثل «دقيق البقوليات»، وتتعدد أسماء المكوّن الواحد، وتختلط التوصيات القوية بتوصيات أضعف دليلًا. | Someone with G6PD deficiency or a food allergy finds it hard to know at the shelf whether a product has an ingredient that matters to them. Labels use vague wording such as "legume flour", one ingredient has many names, and strong advice is mixed with advice with weaker evidence. | Prototype (/prototype) page or button |  |  |
+| 423 | aboutHowTitle | كيف يعمل | How it works | Prototype (/prototype) page or button |  |  |
+| 424 | aboutHow | تُقرأ قائمة المكونات من الصورة نصًّا، ثم يطابق محرك ثابت الكلمات مع جدول قواعد موثقة وفق ملفك الصحي، فيعرض تنبيهًا أو «غير مؤكد» أو «لا يوجد تطابق»، مع السبب ومستوى الدليل والمصدر. | The ingredient list is read from the photo as text, then a fixed engine matches the words against a table of documented rules for your health file, and shows an alert, "unconfirmed" or "no match", with the reason, the evidence level and the source. | Prototype (/prototype) page or button |  |  |
+| 425 | aboutPersonalTitle | لماذا يختلف التحليل الشخصي عن العام؟ | Why does a personal analysis differ from a general one? | Prototype (/prototype) page or button |  |  |
+| 426 | aboutPersonal | المكوّن نفسه قد يهمّ شخصًا ولا يهمّ آخر. القمح مثلًا يعني شيئًا لمن لديه حساسية منه، ولا يعني شيئًا لمن لديه نقص G6PD فقط. لذلك نفحص ما سجّلته في ملفك دون سواه. | The same ingredient may matter to one person and not to another. Wheat, for example, means something to someone allergic to it and nothing to someone with G6PD deficiency only. So we check only what you recorded in your file. | Prototype (/prototype) page or button |  |  |
+| 427 | aboutSourcesTitle | أهمية المصادر الصحية الموثوقة | Why reliable health sources matter | Prototype (/prototype) page or button |  |  |
+| 428 | aboutSources | لكل قاعدة مصدر مسمّى (مثل MedlinePlus ولائحة الاتحاد الأوروبي 1169/2011) ومستوى دليل وحالة مراجعة. القواعد الحالية مسودة وتنتظر مراجعة مختص، ولا نكتب أي معلومة صحية من عندنا. | Every rule has a named source (such as MedlinePlus and EU Regulation 1169/2011), an evidence level and a review status. The current rules are drafts waiting for a specialist, and we write no health information of our own. | Prototype (/prototype) page or button |  |  |
+| 429 | aboutToolTitle | أداة مساعدة للتوعية | An awareness aid | Prototype (/prototype) page or button |  |  |
+| 430 | aboutTool | درع كير أداة مساعدة للتوعية، وليست بديلًا عن الطبيب أو المختص. النتيجة ليست ضمانًا، ولا تُغني عن قراءة الملصق ومراجعة الطبيب أو الصيدلي. | DIRAA CARE is an awareness aid, not a substitute for a doctor or specialist. A result is not a guarantee and does not replace reading the label and asking a doctor or pharmacist. | Prototype (/prototype) page or button |  |  |
+| 431 | aboutLimitsTitle | ما لم يُبنَ بعد | What is not built yet | Prototype (/prototype) page or button |  |  |
+| 432 | nb1 | القواعد مسودة ولم يراجعها مختص بعد. | The rules are drafts and no specialist has reviewed them. | Prototype (/prototype) page or button |  |  |
+| 433 | nb2 | مجموعة القواعد صغيرة: تغطي G6PD وتسعة أنواع من الحساسية الغذائية فقط، ولا تغطي كل المكونات. | The rule set is small: it covers G6PD and nine food allergy types only, not every ingredient. | Prototype (/prototype) page or button |  |  |
+| 434 | nb3 | قراءة الصور تتم بخدمة قراءة على الخادم وقد تخطئ، لذلك تُراجع النتيجة قبل التحليل. لم نستخدم Google Cloud Vision (لا مفتاح له هنا)، والعينات المحفوظة بيانات اختبار. | Photos are read by a reading service on the server and it can be wrong, so you review the text before the analysis. We did not use Google Cloud Vision (there is no key for it here), and the saved samples are test data. | Prototype (/prototype) page or button |  |  |
+| 435 | nb4 | الحساسية التي تكتبها بنفسك لا تُفحص لأنه لا توجد قواعد لها. | An allergy you type yourself is not checked because there are no rules for it. | Prototype (/prototype) page or button |  |  |
+| 436 | nb5 | النص العربي مسودة ويحتاج إلى مراجعة ناطق أصلي. | The Arabic text is a draft and needs a native reader. | Prototype (/prototype) page or button |  |  |
+| 437 | nb6 | لم يُجرَ أي اختبار مع أشخاص من خارج الفريق، ولم يُختبر التطبيق على هاتف حقيقي. | No testing with people outside the team has been done, and the app has not been tested on a real phone. | Prototype (/prototype) page or button |  |  |
+| 438 | flowLabel | مراحل التحليل | Analysis stages | Prototype (/prototype) page or button |  |  |
+| 439 | flowCapture | تصوير | Photograph | Prototype (/prototype) page or button |  |  |
+| 440 | flowExtract | استخراج | Extract | Prototype (/prototype) page or button |  |  |
+| 441 | flowReview | مراجعة النص | Review the text | Prototype (/prototype) page or button |  |  |
+| 442 | flowAnalyze | تحليل | Analyse | Prototype (/prototype) page or button |  |  |
+| 443 | flowResults | النتائج | Results | Prototype (/prototype) page or button |  |  |
+| 444 | readPhoto | قراءة الصورة واستخراج المكونات | Read the photo and extract the ingredients | Prototype (/prototype) page or button |  |  |
+| 445 | readingPhotoTitle | جارٍ قراءة الصورة… | Reading the photo… | Prototype (/prototype) page or button |  |  |
+| 446 | readingPhotoNote | تُرسل الصورة وحدها إلى خدمة القراءة (OCR) ولا تُحفظ، ولا يُرسل ملفك الصحي. | Only the photo is sent to the reading (OCR) service and it is not kept; your health file is not sent. | Prototype (/prototype) page or button |  |  |
+| 447 | cancelRead | إلغاء | Cancel | Prototype (/prototype) page or button |  |  |
+| 448 | testDataTitle | بيانات اختبار (للتجربة فقط) | Test data (for trying only) | Prototype (/prototype) page or button |  |  |
+| 449 | testDataNote | هذه عينات محفوظة مسبقًا لأغراض الاختبار، وليست نتيجة قراءة حقيقية لصورة. | These are samples saved in advance for testing; they are not the result of really reading a photo. | Prototype (/prototype) page or button |  |  |
+| 450 | liveTag | قراءة حية من صورتك | Live reading of your photo | Prototype (/prototype) page or button |  |  |
+| 451 | sampleTag | عينة اختبار محفوظة (ليست قراءة حقيقية لصورتك) | Saved test sample (not a real reading of your photo) | Prototype (/prototype) page or button |  |  |
+| 452 | typedTag | مكونات كتبتها بنفسك | Ingredients you typed yourself | Prototype (/prototype) page or button |  |  |
+| 453 | errOffline | لا يوجد اتصال بالإنترنت. القراءة تحتاج إلى اتصال؛ يمكنك إدخال المكونات يدويًا. | There is no internet connection. Reading needs a connection; you can enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 454 | errNetwork | تعذر الاتصال بخدمة القراءة. تحقق من الاتصال ثم أعد المحاولة، أو أدخل المكونات يدويًا. | The reading service could not be reached. Check the connection and try again, or enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 455 | errTimeout | استغرقت القراءة وقتًا طويلًا. أعد المحاولة، أو أدخل المكونات يدويًا. | Reading took too long. Try again, or enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 456 | errBusy | خدمة القراءة مشغولة الآن. أعد المحاولة بعد قليل، أو أدخل المكونات يدويًا. | The reading service is busy. Try again in a moment, or enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 457 | errRate | محاولات كثيرة في وقت قصير. انتظر دقيقة ثم أعد المحاولة. | Too many attempts in a short time. Wait a minute and try again. | Prototype (/prototype) page or button |  |  |
+| 458 | errTooLarge | الصورة كبيرة جدًا. التقط صورة أصغر أو أعد التصوير. | The photo is too large. Take a smaller photo or retake it. | Prototype (/prototype) page or button |  |  |
+| 459 | errBadType | نوع الملف غير مدعوم. اختر صورة (JPEG أو PNG أو WebP). | The file type is not supported. Choose an image (JPEG, PNG or WebP). | Prototype (/prototype) page or button |  |  |
+| 460 | errConfig | خدمة قراءة الصور غير مهيأة على هذا الخادم، لذلك لا نستطيع قراءة الصورة. يمكنك إدخال المكونات يدويًا. | The photo-reading service is not set up on this server, so we cannot read the photo. You can enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 461 | errServer | حدث خطأ في خدمة القراءة. أعد المحاولة أو أدخل المكونات يدويًا. | The reading service had an error. Try again or enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 462 | errUnreadable | لم نتمكن من قراءة قائمة المكونات في الصورة. أعد التصوير بإضاءة أفضل، أو أدخل المكونات يدويًا. | We could not read the ingredient list in the photo. Retake it in better light, or enter the ingredients manually. | Prototype (/prototype) page or button |  |  |
+| 463 | noAnalysisDone | لم يُجرَ أي تحليل. | No analysis was done. | Prototype (/prototype) page or button |  |  |
+| 464 | retakePhoto | إعادة التصوير | Retake the photo | Prototype (/prototype) page or button |  |  |
+| 465 | goManual | إدخال يدوي | Enter manually | Prototype (/prototype) page or button |  |  |
+| 466 | reviewTitle | مراجعة النص المستخرج | Review the extracted text | Prototype (/prototype) page or button |  |  |
+| 467 | reviewLead | هذا ما قرأناه من الصورة. صحّح أي خطأ قبل التحليل، فقد تخطئ القراءة. | This is what we read from the photo. Correct any mistake before the analysis, because reading can be wrong. | Prototype (/prototype) page or button |  |  |
+| 468 | reviewTextLabel | النص المستخرج (يمكنك تعديله) | The extracted text (you can edit it) | Prototype (/prototype) page or button |  |  |
+| 469 | reviewTextLabelManual | المكونات | Ingredients | Prototype (/prototype) page or button |  |  |
+| 470 | reviewEmptyHint | اكتب المكونات هنا، مفصولة بفواصل أو في أسطر. | Type the ingredients here, separated by commas or on separate lines. | Prototype (/prototype) page or button |  |  |
+| 471 | reviewCleaned | المكونات بعد التنظيف | The ingredients after cleaning | Prototype (/prototype) page or button |  |  |
+| 472 | reviewEdited | عدّلت النص، لذلك سيُعامل كنص أدخلته بنفسك. | You edited the text, so it will be treated as text you entered yourself. | Prototype (/prototype) page or button |  |  |
+| 473 | reviewOneRead | أعادت الخدمة قراءة واحدة فقط لهذه الصورة، فراجع النص جيدًا. | The service returned only one reading of this photo, so check the text carefully. | Prototype (/prototype) page or button |  |  |
+| 474 | reviewNeedText | اكتب المكونات أو أعد التصوير أولًا. | Type the ingredients or retake the photo first. | Prototype (/prototype) page or button |  |  |
+| 475 | reviewImage | صورة المنتج | The product photo | Prototype (/prototype) page or button |  |  |
+| 476 | resInputSource | مصدر المكونات | Source of the ingredients | Prototype (/prototype) page or button |  |  |
+| 477 | resImage | صورة المنتج | Product photo | Prototype (/prototype) page or button |  |  |
+| 478 | resImageNote | لا تُحفظ الصور: تُعرض هنا خلال هذه الجلسة فقط. | Photos are not kept: it is shown here for this session only. | Prototype (/prototype) page or button |  |  |
+| 479 | resMatched | المكونات التي تطابقت مع قواعد صحية | Ingredients that matched health rules | Prototype (/prototype) page or button |  |  |
+| 480 | resEdit | تعديل المكونات وإعادة التحليل | Edit the ingredients and analyse again | Prototype (/prototype) page or button |  |  |
+| 481 | resUnverified | مكونات لم نتمكن من التحقق منها | Ingredients we could not verify | Prototype (/prototype) page or button |  |  |
+| 482 | resUnverifiedNone | لا توجد. | None. | Prototype (/prototype) page or button |  |  |
+| 483 | resOthers | باقي المكونات لا تغطيها القواعد الحالية، ولا يعني ذلك أنها بلا أثر. | The other ingredients are not covered by the current rules, which does not mean they have no effect. | Prototype (/prototype) page or button |  |  |
+| 484 | evTitle | بطاقة الدليل الصحي | Health evidence card | Prototype (/prototype) page or button |  |  |
+| 485 | evIngredient | المكوّن | Ingredient | Prototype (/prototype) page or button |  |  |
+| 486 | evCondition | الحالة الصحية المرتبطة | The linked health condition | Prototype (/prototype) page or button |  |  |
+| 487 | evWhy | سبب ظهور التنبيه | Why the alert appeared | Prototype (/prototype) page or button |  |  |
+| 488 | evSimple | شرح مبسط | Simple explanation | Prototype (/prototype) page or button |  |  |
+| 489 | evSource | المصدر الطبي | Medical source | Prototype (/prototype) page or button |  |  |
+| 490 | evQuote | اقتباس من المصدر | Quote from the source | Prototype (/prototype) page or button |  |  |
+| 491 | evOpenSource | فتح المصدر | Open the source | Prototype (/prototype) page or button |  |  |
+| 492 | evReliability | موثوقية استخراج المكوّن من الصورة | Reliability of extracting the ingredient from the photo | Prototype (/prototype) page or button |  |  |
+| 493 | relHigh | عالية: ظهر في القراءتين | High: it appeared in both readings | Prototype (/prototype) page or button |  |  |
+| 494 | relMedium | متوسطة: ظهر في قراءة واحدة | Medium: it appeared in one reading | Prototype (/prototype) page or button |  |  |
+| 495 | relUser | من نص أدخلته أو عدّلته أنت | From text you entered or edited | Prototype (/prototype) page or button |  |  |
+| 496 | evReview | حالة المراجعة | Review state | Prototype (/prototype) page or button |  |  |
+| 497 | stateDocumented | تنبيه موثق | Documented alert | Prototype (/prototype) page or button |  |  |
+| 498 | stateNeedsReview | يحتاج مراجعة | Needs review | Prototype (/prototype) page or button |  |  |
+| 499 | stateInsufficient | معلومات غير كافية | Insufficient information | Prototype (/prototype) page or button |  |  |
+| 500 | stateDraftNote | القاعدة مسودة بانتظار مراجعة مختص. | The rule is a draft waiting for a specialist. | Prototype (/prototype) page or button |  |  |
+| 501 | evNoSource | لا يوجد مصدر موثق لهذه القاعدة بعد، لذلك لا يُعرض تنبيه. | This rule has no documented source yet, so no alert is shown. | Prototype (/prototype) page or button |  |  |
+| 502 | regSection1 | ١. الحساب (محاكاة) | 1. The account (simulation) | Prototype (/prototype) page or button |  |  |
+| 503 | regSection2 | ٢. الملف الصحي | 2. The health file | Prototype (/prototype) page or button |  |  |
+| 504 | demoRulesNote | تختلف النتائج فقط حين تنطبق قاعدة موثقة على الحالة. لا نفترض أن كل المكسرات أو البقوليات تشكل خطرًا على كل من لديه نقص G6PD. | Results differ only when a documented rule applies to the condition. We do not assume that all nuts or legumes are a risk for everyone with G6PD deficiency. | Prototype (/prototype) page or button |  |  |
+| 505 | demoTestData | المنتج هنا عينة اختبار محفوظة، وليس قراءة حقيقية لصورة. | The product here is a saved test sample, not a real reading of a photo. | Prototype (/prototype) page or button |  |  |
+| 506 | historyPhoto | قراءة حية | Live reading | Prototype (/prototype) page or button |  |  |
+| 507 | back | رجوع | Back | Prototype (/prototype) page or button |  |  |
+| 508 | save | حفظ | Save | Prototype (/prototype) page or button |  |  |
+| 509 | cancel | إلغاء | Cancel | Prototype (/prototype) page or button |  |  |
+| 510 | footerNote | درع كير: نموذج أولي لأغراض العرض. | DIRAA CARE: a prototype for demonstration. | Prototype (/prototype) page or button |  |  |
+| 511 | statusLabelAlert | تنبيه | Alert | Prototype (/prototype) page or button |  |  |
+| 512 | statusLabelUnsure | غير مؤكد | Unconfirmed | Prototype (/prototype) page or button |  |  |
+| 513 | statusLabelNoMatch | لا يوجد تطابق | No match | Prototype (/prototype) page or button |  |  |
+| 514 | statusLabelNoChecks | لم يُفحص | Not checked | Prototype (/prototype) page or button |  |  |
+| 515 | mayContainTag | ورد في سطر «قد يحتوي» | Found in a "may contain" line | Prototype (/prototype) page or button |  |  |
+| 516 | altHome | شعار درع كير ورسم لقائمة مكونات داخل إطار مسح | The DIRAA CARE logo and a drawing of an ingredient list in a scan frame | Prototype (/prototype) page or button |  |  |
 
 ## Rules (data/rules.json): g6pd-fava
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 447 | explanation_ar | تقول MedlinePlus Genetics (ترجمة أولية بانتظار مراجعة ناطق أصلي): «قد يحدث فقر الدم الانحلالي أيضًا بعد تناول الفول العريض أو استنشاق غبار طلع نباتات الفول (وهو تفاعل يُسمّى الفوال).» | MedlinePlus Genetics says: “Hemolytic anemia can also occur after eating fava beans or inhaling pollen from fava plants (a reaction called favism).” | Result card: reason text |  |  |
-| 448 | variant (Uncertain if followed by an unknown word) | فول | fava / broad bean (also the general word for beans) | Matching: Arabic wording that triggers this rule |  |  |
-| 449 | variant | فول عريض | broad bean | Matching: Arabic wording that triggers this rule |  |  |
-| 450 | variant | باقلاء | broad bean (fava) | Matching: Arabic wording that triggers this rule |  |  |
-| 451 | exclusion | فول سوداني | peanut (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
-| 452 | exclusion | فول الصويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
-| 453 | exclusion | فول صويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
+| 517 | explanation_ar | تقول MedlinePlus Genetics (ترجمة أولية بانتظار مراجعة ناطق أصلي): «قد يحدث فقر الدم الانحلالي أيضًا بعد تناول الفول العريض أو استنشاق غبار طلع نباتات الفول (وهو تفاعل يُسمّى الفوال).» | MedlinePlus Genetics says: “Hemolytic anemia can also occur after eating fava beans or inhaling pollen from fava plants (a reaction called favism).” | Result card: reason text |  |  |
+| 518 | variant (Uncertain if followed by an unknown word) | فول | fava / broad bean (also the general word for beans) | Matching: Arabic wording that triggers this rule |  |  |
+| 519 | variant | فول عريض | broad bean | Matching: Arabic wording that triggers this rule |  |  |
+| 520 | variant | باقلاء | broad bean (fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 521 | exclusion | فول سوداني | peanut (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
+| 522 | exclusion | فول الصويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
+| 523 | exclusion | فول صويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
 
 ## Rules (data/rules.json): g6pd-legume-unspecified
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 454 | uncertain_reason_ar | لا تذكر العبوة نوع البقوليات، لذلك لا نستطيع معرفة ما إذا كانت تحتوي على الفول. | The label doesn't say which legume this is, so we can't tell whether it contains fava. | Result card: reason text for Uncertain |  |  |
-| 455 | variant | دقيق البقوليات | legume flour | Matching: Arabic wording that triggers this rule |  |  |
+| 524 | uncertain_reason_ar | لا تذكر العبوة نوع البقوليات، لذلك لا نستطيع معرفة ما إذا كانت تحتوي على الفول. | The label doesn't say which legume this is, so we can't tell whether it contains fava. | Result card: reason text for Uncertain |  |  |
+| 525 | variant | دقيق البقوليات | legume flour | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): g6pd-chickpea
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 456 | explanation_ar | تنصح بعض الإرشادات المحلية بالحذر من الحمص لدى المصابين بنقص إنزيم G6PD، لكن الأدلة محدودة أو متضاربة. | Some local advice suggests caution with chickpeas for G6PD deficiency, but the evidence is limited or conflicting. | Result card: reason text |  |  |
-| 457 | variant | حمص | chickpea | Matching: Arabic wording that triggers this rule |  |  |
+| 526 | explanation_ar | تنصح بعض الإرشادات المحلية بالحذر من الحمص لدى المصابين بنقص إنزيم G6PD، لكن الأدلة محدودة أو متضاربة. | Some local advice suggests caution with chickpeas for G6PD deficiency, but the evidence is limited or conflicting. | Result card: reason text |  |  |
+| 527 | variant | حمص | chickpea | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-milk
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 458 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحليب ومنتجاته (بما في ذلك اللاكتوز)». | EU Regulation (EU) No 1169/2011, Annex II lists “Milk and products thereof (including lactose)” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 459 | variant | حليب | milk | Matching: Arabic wording that triggers this rule |  |  |
-| 460 | variant | لاكتوز | lactose | Matching: Arabic wording that triggers this rule |  |  |
-| 461 | variant | مصل اللبن | whey | Matching: Arabic wording that triggers this rule |  |  |
-| 462 | variant | كازين | casein | Matching: Arabic wording that triggers this rule |  |  |
-| 463 | variant | كازينات | caseinate | Matching: Arabic wording that triggers this rule |  |  |
-| 464 | variant | زبدة | butter | Matching: Arabic wording that triggers this rule |  |  |
-| 465 | variant | كريمة | cream | Matching: Arabic wording that triggers this rule |  |  |
-| 466 | variant | قشدة | cream (clotted / dairy cream) | Matching: Arabic wording that triggers this rule |  |  |
+| 528 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحليب ومنتجاته (بما في ذلك اللاكتوز)». | EU Regulation (EU) No 1169/2011, Annex II lists “Milk and products thereof (including lactose)” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 529 | variant | حليب | milk | Matching: Arabic wording that triggers this rule |  |  |
+| 530 | variant | لاكتوز | lactose | Matching: Arabic wording that triggers this rule |  |  |
+| 531 | variant | مصل اللبن | whey | Matching: Arabic wording that triggers this rule |  |  |
+| 532 | variant | كازين | casein | Matching: Arabic wording that triggers this rule |  |  |
+| 533 | variant | كازينات | caseinate | Matching: Arabic wording that triggers this rule |  |  |
+| 534 | variant | زبدة | butter | Matching: Arabic wording that triggers this rule |  |  |
+| 535 | variant | كريمة | cream | Matching: Arabic wording that triggers this rule |  |  |
+| 536 | variant | قشدة | cream (clotted / dairy cream) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-egg
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 467 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «البيض ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Eggs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 468 | variant | بيض | egg | Matching: Arabic wording that triggers this rule |  |  |
+| 537 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «البيض ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Eggs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 538 | variant | بيض | egg | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-peanut
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 469 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الفول السوداني ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Peanuts and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 470 | variant | فول سوداني | peanut (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 539 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الفول السوداني ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Peanuts and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 540 | variant | فول سوداني | peanut (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-tree_nuts
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 471 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «المكسرات، وهي: اللوز والبندق والجوز والكاجو والبيكان وجوز البرازيل والفستق الحلبي والمكاديميا، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 472 | variant | مكسرات | nuts | Matching: Arabic wording that triggers this rule |  |  |
-| 473 | variant | لوز | almond | Matching: Arabic wording that triggers this rule |  |  |
-| 474 | variant | بندق | hazelnut | Matching: Arabic wording that triggers this rule |  |  |
-| 475 | variant | كاجو | cashew | Matching: Arabic wording that triggers this rule |  |  |
-| 476 | variant | بيكان | pecan | Matching: Arabic wording that triggers this rule |  |  |
-| 477 | variant | جوز البرازيل | Brazil nut | Matching: Arabic wording that triggers this rule |  |  |
-| 478 | variant | فستق حلبي | pistachio | Matching: Arabic wording that triggers this rule |  |  |
-| 479 | variant | مكاديميا | macadamia | Matching: Arabic wording that triggers this rule |  |  |
+| 541 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «المكسرات، وهي: اللوز والبندق والجوز والكاجو والبيكان وجوز البرازيل والفستق الحلبي والمكاديميا، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 542 | variant | مكسرات | nuts | Matching: Arabic wording that triggers this rule |  |  |
+| 543 | variant | لوز | almond | Matching: Arabic wording that triggers this rule |  |  |
+| 544 | variant | بندق | hazelnut | Matching: Arabic wording that triggers this rule |  |  |
+| 545 | variant | كاجو | cashew | Matching: Arabic wording that triggers this rule |  |  |
+| 546 | variant | بيكان | pecan | Matching: Arabic wording that triggers this rule |  |  |
+| 547 | variant | جوز البرازيل | Brazil nut | Matching: Arabic wording that triggers this rule |  |  |
+| 548 | variant | فستق حلبي | pistachio | Matching: Arabic wording that triggers this rule |  |  |
+| 549 | variant | مكاديميا | macadamia | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-wheat
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 480 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحبوب المحتوية على الغلوتين، وهي: القمح والجاودار والشعير والشوفان والسبلت والكاموت أو سلالاتها الهجينة، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 481 | variant | قمح | wheat | Matching: Arabic wording that triggers this rule |  |  |
+| 550 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحبوب المحتوية على الغلوتين، وهي: القمح والجاودار والشعير والشوفان والسبلت والكاموت أو سلالاتها الهجينة، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 551 | variant | قمح | wheat | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-soy
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 482 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «فول الصويا ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Soybeans and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 483 | variant | فول الصويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
-| 484 | variant | فول صويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
-| 485 | variant | صويا | soy | Matching: Arabic wording that triggers this rule |  |  |
-| 486 | variant | ليسيثين الصويا | soy lecithin | Matching: Arabic wording that triggers this rule |  |  |
-| 487 | variant | ليسيتين الصويا | soy lecithin (alternative spelling) | Matching: Arabic wording that triggers this rule |  |  |
+| 552 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «فول الصويا ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Soybeans and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 553 | variant | فول الصويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 554 | variant | فول صويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 555 | variant | صويا | soy | Matching: Arabic wording that triggers this rule |  |  |
+| 556 | variant | ليسيثين الصويا | soy lecithin | Matching: Arabic wording that triggers this rule |  |  |
+| 557 | variant | ليسيتين الصويا | soy lecithin (alternative spelling) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-fish
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 488 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «السمك ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Fish and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 489 | variant | سمك | fish | Matching: Arabic wording that triggers this rule |  |  |
-| 490 | variant | أسماك | fish (plural) | Matching: Arabic wording that triggers this rule |  |  |
+| 558 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «السمك ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Fish and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 559 | variant | سمك | fish | Matching: Arabic wording that triggers this rule |  |  |
+| 560 | variant | أسماك | fish (plural) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-shellfish
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 491 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «القشريات ومنتجاتها؛ الرخويات ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Crustaceans and products thereof; Molluscs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 492 | variant | قشريات | crustaceans | Matching: Arabic wording that triggers this rule |  |  |
-| 493 | variant | رخويات | molluscs | Matching: Arabic wording that triggers this rule |  |  |
-| 494 | variant | روبيان | shrimp / prawn | Matching: Arabic wording that triggers this rule |  |  |
-| 495 | variant | جمبري | shrimp / prawn | Matching: Arabic wording that triggers this rule |  |  |
-| 496 | variant | سلطعون | crab | Matching: Arabic wording that triggers this rule |  |  |
-| 497 | variant | كركند | lobster / crayfish | Matching: Arabic wording that triggers this rule |  |  |
+| 561 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «القشريات ومنتجاتها؛ الرخويات ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Crustaceans and products thereof; Molluscs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 562 | variant | قشريات | crustaceans | Matching: Arabic wording that triggers this rule |  |  |
+| 563 | variant | رخويات | molluscs | Matching: Arabic wording that triggers this rule |  |  |
+| 564 | variant | روبيان | shrimp / prawn | Matching: Arabic wording that triggers this rule |  |  |
+| 565 | variant | جمبري | shrimp / prawn | Matching: Arabic wording that triggers this rule |  |  |
+| 566 | variant | سلطعون | crab | Matching: Arabic wording that triggers this rule |  |  |
+| 567 | variant | كركند | lobster / crayfish | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-sesame
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 498 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «بذور السمسم ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Sesame seeds and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 499 | variant | سمسم | sesame | Matching: Arabic wording that triggers this rule |  |  |
+| 568 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «بذور السمسم ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Sesame seeds and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 569 | variant | سمسم | sesame | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-dapsone
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 500 | active_ingredient_ar | دابسون | dapsone | Not shown yet (the matched wording is shown instead) |  |  |
-| 501 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «دابسون وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “dapsone and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 502 | name | دابسون | dapsone | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 570 | active_ingredient_ar | دابسون | dapsone | Not shown yet (the matched wording is shown instead) |  |  |
+| 571 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «دابسون وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “dapsone and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 572 | name | دابسون | dapsone | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-methylene-blue
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 503 | active_ingredient_ar | أزرق الميثيلين | methylene blue | Not shown yet (the matched wording is shown instead) |  |  |
-| 504 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق الميثيلين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “methylene blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 505 | name | أزرق الميثيلين | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
-| 506 | name | ميثيلين بلو | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 573 | active_ingredient_ar | أزرق الميثيلين | methylene blue | Not shown yet (the matched wording is shown instead) |  |  |
+| 574 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق الميثيلين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “methylene blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 575 | name | أزرق الميثيلين | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 576 | name | ميثيلين بلو | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-nitrofurantoin
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 507 | active_ingredient_ar | نيتروفورانتوين | nitrofurantoin | Not shown yet (the matched wording is shown instead) |  |  |
-| 508 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «نيتروفورانتوين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “nitrofurantoin and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 509 | name | نيتروفورانتوين | nitrofurantoin | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 577 | active_ingredient_ar | نيتروفورانتوين | nitrofurantoin | Not shown yet (the matched wording is shown instead) |  |  |
+| 578 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «نيتروفورانتوين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “nitrofurantoin and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 579 | name | نيتروفورانتوين | nitrofurantoin | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-pegloticase
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 510 | active_ingredient_ar | بيغلوتيكاز | pegloticase | Not shown yet (the matched wording is shown instead) |  |  |
-| 511 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بيغلوتيكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “pegloticase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 512 | name | بيغلوتيكاز | pegloticase | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 580 | active_ingredient_ar | بيغلوتيكاز | pegloticase | Not shown yet (the matched wording is shown instead) |  |  |
+| 581 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بيغلوتيكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “pegloticase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 582 | name | بيغلوتيكاز | pegloticase | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-primaquine
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 513 | active_ingredient_ar | بريماكين | primaquine | Not shown yet (the matched wording is shown instead) |  |  |
-| 514 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بريماكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “primaquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 515 | name | بريماكين | primaquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 583 | active_ingredient_ar | بريماكين | primaquine | Not shown yet (the matched wording is shown instead) |  |  |
+| 584 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بريماكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “primaquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 585 | name | بريماكين | primaquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-rasburicase
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 516 | active_ingredient_ar | راسبوريكاز | rasburicase | Not shown yet (the matched wording is shown instead) |  |  |
-| 517 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «راسبوريكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “rasburicase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 518 | name | راسبوريكاز | rasburicase | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 586 | active_ingredient_ar | راسبوريكاز | rasburicase | Not shown yet (the matched wording is shown instead) |  |  |
+| 587 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «راسبوريكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “rasburicase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 588 | name | راسبوريكاز | rasburicase | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-tafenoquine
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 519 | active_ingredient_ar | تافينوكين | tafenoquine | Not shown yet (the matched wording is shown instead) |  |  |
-| 520 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «تافينوكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “tafenoquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 521 | name | تافينوكين | tafenoquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 589 | active_ingredient_ar | تافينوكين | tafenoquine | Not shown yet (the matched wording is shown instead) |  |  |
+| 590 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «تافينوكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “tafenoquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 591 | name | تافينوكين | tafenoquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-toluidine-blue
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 522 | active_ingredient_ar | أزرق التولويدين | toluidine blue | Not shown yet (the matched wording is shown instead) |  |  |
-| 523 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق التولويدين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “toluidine blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 524 | name | أزرق التولويدين | toluidine blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 592 | active_ingredient_ar | أزرق التولويدين | toluidine blue | Not shown yet (the matched wording is shown instead) |  |  |
+| 593 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق التولويدين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “toluidine blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 594 | name | أزرق التولويدين | toluidine blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Matching lists (src/engine/normalize.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 525 | may-contain marker | قد يحتوي | may contain | Matching: starts the "may contain" part of a label |  |  |
-| 526 | may-contain marker | قد تحتوي | may contain (feminine form) | Matching: starts the "may contain" part of a label |  |  |
-| 527 | may-contain marker | اثار من | traces of | Matching: starts the "may contain" part of a label |  |  |
-| 528 | heading word | المكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
-| 529 | heading word | مكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
-| 530 | prefix | وبال | and + with + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 531 | prefix | وال | and + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 532 | prefix | بال | with/in + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 533 | prefix | لل | for + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 534 | prefix | ال | the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 535 | prefix | و | and | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 536 | prefix | ب | with / in | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 537 | prefix | ل | for / to | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 595 | may-contain marker | قد يحتوي | may contain | Matching: starts the "may contain" part of a label |  |  |
+| 596 | may-contain marker | قد تحتوي | may contain (feminine form) | Matching: starts the "may contain" part of a label |  |  |
+| 597 | may-contain marker | اثار من | traces of | Matching: starts the "may contain" part of a label |  |  |
+| 598 | heading word | المكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
+| 599 | heading word | مكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
+| 600 | prefix | وبال | and + with + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 601 | prefix | وال | and + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 602 | prefix | بال | with/in + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 603 | prefix | لل | for + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 604 | prefix | ال | the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 605 | prefix | و | and | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 606 | prefix | ب | with / in | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 607 | prefix | ل | for / to | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
 
 ## Forbidden-word list (src/engine/safetyWords.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 538 | forbidden word | امن | safe / secure | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 539 | forbidden word | امنه | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 540 | forbidden word | امنة | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 541 | forbidden word | امنين | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 542 | forbidden word | امنون | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 543 | forbidden word | مامون | trusted / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 544 | forbidden word | مامونه | trusted / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 545 | forbidden word | امان | safety / security | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 546 | forbidden word | سالم | sound / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 547 | forbidden word | سالمه | sound / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 548 | forbidden word | سليم | sound / healthy | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 608 | forbidden word | امن | safe / secure | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 609 | forbidden word | امنه | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 610 | forbidden word | امنة | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 611 | forbidden word | امنين | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 612 | forbidden word | امنون | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 613 | forbidden word | مامون | trusted / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 614 | forbidden word | مامونه | trusted / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 615 | forbidden word | امان | safety / security | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 616 | forbidden word | سالم | sound / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 617 | forbidden word | سالمه | sound / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 618 | forbidden word | سليم | sound / healthy | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
 
-Total: 548 Arabic strings.
+Total: 618 Arabic strings.

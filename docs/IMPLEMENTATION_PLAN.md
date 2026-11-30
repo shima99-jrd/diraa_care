@@ -91,3 +91,6 @@ A fully Arabic `/showcase` route: a phone frame with the clickable app (local-si
 
 ## Prototype (30 Nov 2026, built; see TRD section 4h)
 An interactive Arabic `/prototype` of the whole journey: home, health-file registration (local simulation), dashboard, product analysis (saved samples and typed ingredients on the real engine), results with the three owner statuses, personalised demonstration, history and about. No wearables, sensors or environment features. Not built: reading uploaded photos (no AI in the prototype), a real account, a backend, medicines.
+
+## Prototype: real reading, review, Evidence Cards (30 Nov 2026, built; see TRD section 4i)
+Photo upload and camera wired to the existing OCR endpoint; review and correction of the extracted text; the documentation guard (no Alert without a source URL and quote); Evidence Cards with reliability and review state; the personalised demo with cards; result page with product image, matched and unverified ingredients and re-analysis. Not built: Google Cloud Vision (no key), a database, real accounts, the AI writing explanations (kept out on purpose).

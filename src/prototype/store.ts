@@ -34,7 +34,10 @@ export function draftProblem(d: ProfileDraft): 'chooseOne' | 'chooseAllergen' | 
 export const HistoryEntrySchema = z.object({
   id: z.string().min(1),
   at: z.string(),
-  kind: z.enum(['sample', 'manual']),
+  /** photo = read from the user's own photo by the OCR service; sample = saved TEST data; manual = typed. */
+  kind: z.enum(['photo', 'sample', 'manual']),
+  /** The user changed the text before analysing: it is then the user's own input, not a reading. */
+  edited: z.boolean().default(false),
   sampleId: z.string().nullable(),
   name: z.string().max(60),
   text: z.string().max(4000),
