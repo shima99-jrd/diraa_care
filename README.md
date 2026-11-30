@@ -38,6 +38,10 @@ Put three product photos at `public/demo/hit.jpg`, `public/demo/ambiguous.jpg` a
 
 Primary: `LABEL_MODEL=gemini-3.5-flash-lite` (set it in `.env.local`). If the primary returns 503 or 429, or times out, the server tries `LABEL_MODEL_FALLBACKS` in order (default `gemini-3.8-flash,gemini-3.6-flash`; write `none` to disable) inside one total budget of `LABEL_TIME_BUDGET_MS` (default 25000 ms; the old name `LABEL_TIMEOUT_MS` still works), shared equally between the models still to try. Model names can change; list the ones your key can use with the provider's models endpoint.
 
+### Double read before "Nothing found"
+
+When the first read of a photo finds nothing, the server reads the same image a second time with the next model in the chain (or a different prompt if only one model is set). "Nothing found" is shown only if both reads agree; a match from either read wins, and a disagreement or a failed second read shows Retake. This makes a Nothing found scan use **two provider calls**, so **put a fast model first in `LABEL_MODEL_FALLBACKS`** (for example `gemini-3.1-flash-lite`), because that model now answers most second reads. Details, threshold and measured latency: [docs/TRD.md](docs/TRD.md) section 4e.
+
 ### Model candidates read from the docs
 
 Vision-capable models listed in the Gemini docs on 30 Nov 2026 (read via a helper; re-check the live page): `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` (stable); `gemini-3-flash-preview` (preview); `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-argon` (Gemini 4, no stage label shown). Avoid `gemini-2.5-flash` and `gemini-2.5-pro`: the docs mark them deprecated and re-routed on 1 Dec 2026. No model is hardcoded in the code.

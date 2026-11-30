@@ -9,7 +9,9 @@ export const DemoExampleSchema = z.object({
   photo: z.string().min(1),
   /** Text extracted from the photo at generation time, exactly as returned by the reader. */
   text: z.string().min(1),
-  /** Outcome of the engine at generation time; tests check the engine still gives the same one. */
+  /** Second read of the same photo (saved only when the first read found nothing: Nothing found needs two agreeing reads). */
+  verify_text: z.string().nullable().optional(),
+  /** Outcome of the double-read rule at generation time; tests check it still gives the same one. */
   engine_outcome: z.enum(['alert', 'uncertain', 'nothing_found']),
 });
 

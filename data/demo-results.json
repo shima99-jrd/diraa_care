@@ -18,7 +18,8 @@
     {
       "id": "nothing",
       "photo": "nothing.jpg",
-      "text": "Wheat flour, vegetable oil, sugar, salt, yeast,\nmalt extract, natural flavouring.\n\nالمكونات:\nدقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص\nالشعير، نكهة طبيعية.",
+      "text": "Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.\n\nالمكونات:\nدقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص الشعير، نكهة طبيعية.",
+      "verify_text": "Ingredients:\nWheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.\n\nالمكونات:\nدقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص الشعير، نكهة طبيعية.",
       "engine_outcome": "nothing_found"
     }
   ]

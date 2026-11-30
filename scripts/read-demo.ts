@@ -1,13 +1,15 @@
-// npm run read:demo: runs the 3 demo photos through the configured label-reading model,
-// prints the extracted text, then runs the matching engine and prints the grade.
+// npm run read:demo: runs the 3 demo photos through the configured label-reading model chain (with the double read
+// before "Nothing found"), prints the extracted text, then the grade from the same rule the app uses.
 // Prints status only; never the key, the base URL value or the environment.
 // Config comes from LABEL_API_KEY / LABEL_API_BASE / LABEL_MODEL (loaded by tsx --env-file from .env.local).
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { matchIngredients } from '../src/engine/match';
+import { combineReads } from '../src/engine/doubleRead';
 import { parseRulesFile } from '../src/engine/schema';
+import { similarity } from '../src/engine/similarity';
 import { ConfigError, loadConfig } from '../src/server/config';
-import { ProviderError, readLabelChain, type ImageMime } from '../src/server/labelProvider';
+import { ProviderError, type ImageMime } from '../src/server/labelProvider';
+import { readLabelVerified } from '../src/server/verifiedRead';
 
 const PHOTOS = ['hit.jpg', 'ambiguous.jpg', 'nothing.jpg'];
 const MIME: Record<string, ImageMime> = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
@@ -40,11 +42,14 @@ async function main() {
     const ext = name.slice(name.lastIndexOf('.')).toLowerCase();
     const t0 = Date.now();
     try {
-      const { result: r, model } = await readLabelChain({ bytes: new Uint8Array(readFileSync(path)), mimeType: MIME[ext] }, cfg);
+      const r = await readLabelVerified({ bytes: new Uint8Array(readFileSync(path)), mimeType: MIME[ext] }, cfg, rules);
       const ms = Date.now() - t0;
-      console.log(`status: ok | model: ${model} | latency: ${ms} ms | legible: ${r.legible}`);
-      console.log('text:', r.text === '' ? '(empty)' : r.text);
-      const m = matchIngredients(r.text, rules, { legible: r.legible });
+      const reads = r.verify === undefined ? 1 : 2;
+      console.log(`status: ok | model: ${r.model} | ${reads} read(s) | latency: ${ms} ms | legible: ${r.result.legible}`);
+      console.log('text:', r.result.text === '' ? '(empty)' : r.result.text);
+      if (r.verify) console.log(`second read (${r.verifyModel}) agreement ${similarity(r.result.text, r.verify.text)}/100:\n${r.verify.text}`);
+      if (r.verify === null) console.log('second read: FAILED (a Nothing found result becomes Retake)');
+      const m = combineReads(r.result, r.verify, rules);
       console.log(`grade: ${m.outcome}${m.retakeReason ? ` (${m.retakeReason})` : ''}`);
       for (const x of m.matches) console.log(`  - ${x.ruleId}: "${x.matchedText}" [${x.grade}${x.mayContain ? ', may contain' : ''}, ${x.evidenceLevel}]`);
       for (const x of m.excluded) console.log(`  - excluded: ${x.exclusion}`);

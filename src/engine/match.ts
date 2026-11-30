@@ -20,7 +20,15 @@ import { hasArabic, readStats, splitLabel, wordForms, type Word } from './normal
 import type { Rule } from './schema';
 
 export type Outcome = 'alert' | 'uncertain' | 'nothing_found' | 'retake';
-export type RetakeReason = 'empty' | 'too_short' | 'garbage' | 'illegible';
+export type RetakeReason =
+  | 'empty'
+  | 'too_short'
+  | 'garbage'
+  | 'illegible'
+  // double read (see doubleRead.ts): Nothing found needs a second read that agrees
+  | 'second_read_missing' // no second read was made, or it failed
+  | 'second_read_unreadable' // the second read could not read the label
+  | 'reads_disagree'; // both reads found nothing, but their texts differ a lot
 
 export interface RuleMatch {
   ruleId: string;

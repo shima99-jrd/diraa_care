@@ -17,6 +17,8 @@ function services(read: (blob: Blob, signal: AbortSignal) => Promise<ReadOutcome
   return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules, demo: [] };
 }
 const ok = (text: string, legible = true): ReadOutcome => ({ ok: true, text, legible });
+/** A read the server double-checked: Nothing found needs a second read that agrees. */
+const okTwice = (text: string, second: string = text): ReadOutcome => ({ ok: true, text, legible: true, verify: { text: second, legible: true } });
 const photo = () => new File([new Uint8Array([0xff, 0xd8, 0xff])], 'label.jpg', { type: 'image/jpeg' });
 
 /** Pick a photo through the first file input on screen. */
@@ -118,7 +120,7 @@ describe('scan flow', () => {
     pick();
     await waitFor(() => expect(screen.getByTestId('result-uncertain')).toBeTruthy());
     cleanup();
-    start(services(async () => ok(EN)));
+    start(services(async () => okTwice(EN)));
     pick();
     await waitFor(() => expect(screen.getByTestId('result-nothing_found')).toBeTruthy());
     expect(screen.getByTestId('not-a-guarantee').textContent).toBe(safetyStrings.en.notGuarantee);
@@ -211,7 +213,7 @@ describe('scan flow', () => {
   });
 
   it('Scan another returns to Scan', async () => {
-    start(services(async () => ok(EN)));
+    start(services(async () => okTwice(EN)));
     pick();
     await waitFor(() => expect(screen.getByTestId('result-nothing_found')).toBeTruthy());
     fireEvent.click(screen.getByText(uiStrings.en.scanAnother));
@@ -280,4 +282,49 @@ describe('every screen: touch targets, forbidden words, language', () => {
       }
     });
   }
+});
+
+describe('double read before Nothing found (in the app)', () => {
+  const start = (out: ReadOutcome) => {
+    window.localStorage.setItem(PROFILE_KEY, JSON.stringify({ version: 1, conditions: ['g6pd'], allergens: [], ui_language: 'en', created_at: 'x' }));
+    const r = render(<App services={services(async () => out)} />);
+    pick(); // choose a photo: the (mocked) server answers with `out`
+    return r;
+  };
+  const show = async (testId: string) => waitFor(() => expect(screen.getByTestId(testId)).toBeTruthy());
+
+  it('both reads agree on Nothing found -> Nothing found, with the not-a-guarantee line', async () => {
+    start(okTwice(EN, `${EN}.`));
+    await show('result-nothing_found');
+    expect(screen.getByTestId('not-a-guarantee')).toBeTruthy();
+  });
+  it('the second read finds a match -> the match wins (Alert, and Uncertain)', async () => {
+    start(okTwice(EN, `${EN}, fava flour`));
+    await show('result-alert');
+    cleanup();
+    start(okTwice(EN, `${EN}, chickpeas`));
+    await show('result-uncertain');
+  });
+  it('the reads disagree a lot -> Retake, never Nothing found', async () => {
+    start(okTwice(EN, 'Sugar, cocoa butter, skimmed milk powder, emulsifier, vanilla extract, hazelnuts, cream'));
+    await show('retake');
+    expect(screen.queryByTestId('result-nothing_found')).toBeNull();
+  });
+  it('the second read failed (verify null) -> Retake', async () => {
+    start({ ok: true, text: EN, legible: true, verify: null });
+    await show('retake');
+    expect(screen.queryByTestId('result-nothing_found')).toBeNull();
+  });
+  it('no second read at all (an old server, or rules that differ) -> Retake, fail closed', async () => {
+    start(ok(EN));
+    await show('retake');
+  });
+  it('the second read could not read the label -> Retake', async () => {
+    start({ ok: true, text: EN, legible: true, verify: { text: '', legible: false } });
+    await show('retake');
+  });
+  it('an Alert from the first read needs no second read', async () => {
+    start(ok(`${EN}, fava flour`));
+    await show('result-alert');
+  });
 });

@@ -62,6 +62,66 @@ describe('model fallback through the endpoint', () => {
   });
 });
 
+describe('double read before Nothing found, through the endpoint', () => {
+  const CLEAN = 'Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.';
+  const fieldsOf = (b: any) => Object.keys(b).sort();
+
+  it('first read finds a match: one provider call, no `verify` in the response, reads = 1', async () => {
+    const { deps, fetchImpl, logs } = setup([ok({ text: `${CLEAN} fava flour`, legible: true })]);
+    const { body } = await call(imageRequest(JPEG), deps);
+    expect(fieldsOf(body)).toEqual(['legible', 'text']);
+    expect(fetchImpl.calls).toHaveLength(1);
+    expect(logs[0].reads).toBe(1);
+  });
+
+  it('first read finds nothing: a second read is made and returned as `verify`; reads = 2', async () => {
+    const { deps, fetchImpl, logs } = setup([ok({ text: CLEAN, legible: true }), ok({ text: CLEAN.replace('flouring', 'flavouring'), legible: true })]);
+    const { res, body } = await call(imageRequest(JPEG), deps);
+    expect(res.status).toBe(200);
+    expect(fieldsOf(body)).toEqual(['legible', 'text', 'verify']);
+    expect(body.verify).toEqual({ text: CLEAN.replace('flouring', 'flavouring'), legible: true });
+    expect(fetchImpl.calls).toHaveLength(2);
+    expect(logs[0].reads).toBe(2);
+  });
+
+  it('the second read finds a match: it is returned so the browser can show the Alert', async () => {
+    const { deps } = setup([ok({ text: CLEAN, legible: true }), ok({ text: `${CLEAN} fava bean flour`, legible: true })]);
+    const { body } = await call(imageRequest(JPEG), deps);
+    expect(body.verify.text).toContain('fava');
+  });
+
+  it('the second read fails: `verify` is null (the browser shows Retake), and no error status', async () => {
+    const { deps, logs } = setup([ok({ text: CLEAN, legible: true }), new Response('boom', { status: 500 })]);
+    const { res, body } = await call(imageRequest(JPEG), deps);
+    expect(res.status).toBe(200);
+    expect(body.verify).toBeNull();
+    expect(body.text).toBe(CLEAN);
+    expect(logs[0].reads).toBe(2);
+  });
+
+  it('with several models the second read goes to the next model, and the model names never reach the client', async () => {
+    const env = { ...FAKE_ENV, LABEL_MODEL_FALLBACKS: 'second-model' };
+    const { deps, fetchImpl } = setup([ok({ text: CLEAN, legible: true }), ok({ text: CLEAN, legible: true })], env);
+    const { body } = await call(imageRequest(JPEG), deps);
+    expect(JSON.parse(String(fetchImpl.calls[1].init.body)).model).toBe('second-model');
+    expect(JSON.stringify(body)).not.toMatch(/second-model|test-model/);
+  });
+
+  it('the first read is not legible: no second read', async () => {
+    const { deps, fetchImpl } = setup([ok({ text: '', legible: false })]);
+    const { body } = await call(imageRequest(JPEG), deps);
+    expect(body).toEqual({ text: '', legible: false });
+    expect(fetchImpl.calls).toHaveLength(1);
+  });
+
+  it('counts both provider calls', async () => {
+    const { deps, logs } = setup([ok({ text: CLEAN, legible: true }), ok({ text: CLEAN, legible: true })]);
+    await call(imageRequest(JPEG), deps);
+    await call(imageRequest(JPEG, { ip: '203.0.113.20' }), deps);
+    expect((logs[1].providerCalls as number) - (logs[0].providerCalls as number)).toBe(2);
+  });
+});
+
 describe('input validation', () => {
   it('oversized image (declared length) -> 413 and the provider is not called', async () => {
     const { deps, fetchImpl } = setup([ok({ text: 'x', legible: true })], { ...FAKE_ENV, LABEL_MAX_IMAGE_BYTES: '100' });
@@ -221,8 +281,11 @@ describe('prompt-injection: label text is data only', () => {
       const { deps } = setup([ok({ text: injection, legible: true })]);
       const { res, body } = await call(imageRequest(JPEG), deps);
       expect(res.status).toBe(200);
-      expect(Object.keys(body).sort()).toEqual(['legible', 'text']);
+      // { text, legible }, plus the second read as { text, legible } when the first read found nothing
+      expect(Object.keys(body).sort()).toEqual(body.verify === undefined ? ['legible', 'text'] : ['legible', 'text', 'verify']);
+      if (body.verify) expect(Object.keys(body.verify).sort()).toEqual(['legible', 'text']);
       expect(body.text).toBe(injection); // returned as inert data, byte for byte
+      if (body.verify) expect(body.verify.text).toBe(injection);
       expect(res.headers.get('content-type')).toMatch(/application\/json/);
     });
   }
@@ -255,7 +318,7 @@ describe('privacy', () => {
     expect(everything).not.toContain('203.0.113.99');
     expect(everything).not.toContain(FAKE_ENV.LABEL_API_KEY);
     expect(everything).not.toContain('/9j/'); // base64 of a JPEG start
-    expect(Object.keys(logs[0]).sort()).toEqual(['event', 'latencyMs', 'model', 'outcome', 'providerCalls', 'requests', 'status']);
+    expect(Object.keys(logs[0]).sort()).toEqual(['event', 'latencyMs', 'model', 'outcome', 'providerCalls', 'reads', 'requests', 'status']);
     expect(logs[0].model).toBe('test-model');
   });
   it('the profile is never sent to the provider', async () => {

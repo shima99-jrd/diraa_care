@@ -3,7 +3,7 @@
 // The fixture texts below are TEST FIXTURES, not the real demo data (that is generated from photos).
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { matchIngredients } from '../engine/match';
+import { combineReads } from '../engine/doubleRead';
 import { findForbiddenWord } from '../engine/safetyWords';
 import { safetyStrings } from '../i18n/safetyStrings';
 import { uiStrings } from '../i18n/uiStrings';
@@ -18,7 +18,8 @@ const EN = 'Ingredients: sugar, cocoa butter, skimmed milk powder, emulsifier, v
 const FIXTURES: DemoExample[] = [
   { id: 'f1', photo: 'f1.jpg', text: `${EN}, fava flour`, engine_outcome: 'alert' },
   { id: 'f2', photo: 'f2.jpg', text: `${EN}, legume flour`, engine_outcome: 'uncertain' },
-  { id: 'f3', photo: 'f3.jpg', text: EN, engine_outcome: 'nothing_found' },
+  // Nothing found carries its saved second read (it must agree with the first).
+  { id: 'f3', photo: 'f3.jpg', text: EN, verify_text: 'ingredients sugar cocoa butter skimmed milk powder emulsifier vanilla extract salt', engine_outcome: 'nothing_found' },
 ];
 
 const ok = (text: string, legible = true): ReadOutcome => ({ ok: true, text, legible });
@@ -64,7 +65,7 @@ for (const lang of ['en', 'ar'] as const) {
       const expected = ['alert', 'uncertain', 'nothing_found'];
       FIXTURES.forEach((ex, i) => {
         // what the engine says, independent of the UI
-        expect(matchIngredients(ex.text, bundledRules, { legible: true }).outcome).toBe(expected[i]);
+        expect(combineReads({ text: ex.text, legible: true }, ex.verify_text ? { text: ex.verify_text, legible: true } : undefined, bundledRules).outcome).toBe(expected[i]);
         const r = render(<App services={services(async () => ok(EN))} />);
         fireEvent.click(screen.getByText(ui.tryDemo));
         fireEvent.click(screen.getByText(`${ui.demoProduct} ${i + 1}`));
@@ -172,7 +173,14 @@ describe('generated demo data (data/demo-results.json)', () => {
     expect(bundledDemo.map((e) => e.engine_outcome).sort()).toEqual(['alert', 'nothing_found', 'uncertain']);
   });
   it.skipIf(!generated)('the engine reproduces every saved outcome from the saved text', () => {
-    for (const ex of bundledDemo) expect(matchIngredients(ex.text, bundledRules, { legible: true }).outcome, ex.id).toBe(ex.engine_outcome);
+    for (const ex of bundledDemo) {
+      const verify = ex.verify_text ? { text: ex.verify_text, legible: true } : undefined;
+      expect(combineReads({ text: ex.text, legible: true }, verify, bundledRules).outcome, ex.id).toBe(ex.engine_outcome);
+    }
+  });
+  it.skipIf(!generated)('the Nothing found example carries a saved second read that agrees with the first', () => {
+    const nothing = bundledDemo.find((e) => e.engine_outcome === 'nothing_found')!;
+    expect(nothing.verify_text, 'Nothing found needs a saved second read: run npm run build:demo').toBeTruthy();
   });
   it.skipIf(!generated)('saved texts are real reads (non-empty, from a named photo)', () => {
     for (const ex of bundledDemo) {

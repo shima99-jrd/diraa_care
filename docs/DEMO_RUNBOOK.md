@@ -8,8 +8,8 @@ For the Omantel AI Hackathon assessment, 1 Dec 2026. Plan A is a live scan, Plan
 | --- | --- | --- | --- |
 | 1 | The three demo photos exist and the saved examples are generated | `public/demo/hit.jpg`, `ambiguous.jpg`, `nothing.jpg`, then `npm run build:demo`; it must print `hit=alert, ambiguous=uncertain, nothing=nothing_found`. Commit `data/demo-results.json`. | ☐ |
 | 2 | API key is valid | `npm run read:demo` prints text for each photo (or `/api/health` below) | ☐ |
-| 3 | Provider quota is not used up | Check the usage page of your Google AI Studio project. Each live scan is one call (up to three if a model is busy). Plan for about 30 calls. | ☐ |
-| 4 | Models are answering | `npm run compare:models` shows latencies of a few seconds; pick the primary from it | ☐ |
+| 3 | Provider quota is not used up | Check the usage page of your Google AI Studio project. A live scan that ends in Nothing found makes two calls (double read); Alert and Uncertain make one. A busy model adds fallback calls. Plan for about 40 calls. | ☐ |
+| 4 | Models are answering, and a fast model is first in `LABEL_MODEL_FALLBACKS` | `npm run compare:models` shows latencies of a few seconds; `npm run read:demo` shows the Nothing found photo with 2 reads and a latency of a few seconds (not 20+) | ☐ |
 | 5 | Deployed URL loads over HTTPS | Open the Vercel production URL on the phone. HTTPS is required for the camera. | ☐ |
 | 6 | Health check | Open `<your-url>/api/health`. Expect `{"ok":true,"config":true,"provider":true}`. `config:false` = environment variables missing on Vercel. `provider:false` = key, quota or provider problem. | ☐ |
 | 7 | App opened once online on the demo phone | Open the URL, wait for the Scan screen, close and reopen. This stores the app for offline use (the first visit caches it). Then turn on airplane mode and reopen to check it opens. | ☐ |
@@ -51,6 +51,7 @@ Use when the live scan is slow, the Wi-Fi is bad, or the API fails. The saved te
 
 | What happens | Do | Say |
 | --- | --- | --- |
+| Nothing found scan takes a few seconds longer, or ends in "We couldn't read this clearly." although the photo is fine | The app reads a clean label twice and shows Nothing found only if both reads agree. If the second model is busy or the reads differ, it shows Retake. Tap **Retake photo**, or use Plan B. | "Before it says nothing was found, it checks twice. If the two reads disagree, it asks for a new photo instead of guessing." |
 | Photo is blurry or glare → "We couldn't read this clearly." (Retake) | Tap **Retake photo**, tilt away from the light | "When it cannot read, it asks for a new photo instead of guessing. That is deliberate." |
 | Error screen (network, busy) | Tap **Try again** once. If it fails again, **Use a demo example instead**. | "The live reading service is busy. Here is a saved example, read earlier from a sample label." |
 | Very slow reading (over 25 s) | Wait for the Error screen, switch to Plan B | "The model is busy; the app has a time limit and fallbacks." |

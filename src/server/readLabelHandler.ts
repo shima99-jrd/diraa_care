@@ -6,13 +6,18 @@
 // The output is plain data: it is returned as JSON, never rendered as HTML, never used to build
 // sentences or to choose rules (the matching engine does that from the rules table).
 import { ConfigError, loadConfig, type ServerConfig } from './config';
-import { ProviderError, readLabelChain, type ImageMime } from './labelProvider';
+import { ProviderError, type ImageMime } from './labelProvider';
 import { RateLimiter, stats } from './rateLimit';
+import { serverRules } from './rules';
+import { readLabelVerified } from './verifiedRead';
+import type { Rule } from '../engine/schema';
 
 export interface Deps {
   env: Record<string, string | undefined>;
   limiter: RateLimiter;
   fetchImpl?: typeof fetch;
+  /** Rules used to decide whether a second read is needed (default: the bundled rules). */
+  rules?: Rule[];
   /** Receives one log object per request. Default: console.log as JSON. */
   log?: (entry: Record<string, unknown>) => void;
 }
@@ -81,8 +86,9 @@ export async function handleReadLabel(req: Request, deps: Deps): Promise<Respons
   const started = Date.now();
   const log = deps.log ?? ((e) => console.log(JSON.stringify(e)));
   let model: string | null = null;
+  let reads = 0; // provider reads made for this scan (1, or 2 when Nothing found needed a second read)
   const done = (status: number, outcome: string, res: Response) => {
-    log({ event: 'read-label', status, outcome, latencyMs: Date.now() - started, model, requests: stats.requests, providerCalls: stats.providerCalls });
+    log({ event: 'read-label', status, outcome, latencyMs: Date.now() - started, model, reads, requests: stats.requests, providerCalls: stats.providerCalls });
     return res;
   };
 
@@ -117,10 +123,14 @@ export async function handleReadLabel(req: Request, deps: Deps): Promise<Respons
 
   try {
     stats.providerCalls += 1;
-    const { result, model: used } = await readLabelChain({ bytes, mimeType: real }, cfg, deps.fetchImpl);
+    const { result, model: used, verify } = await readLabelVerified({ bytes, mimeType: real }, cfg, deps.rules ?? serverRules, deps.fetchImpl);
     model = used; // log which model actually answered (never sent to the client)
-    // Response is exactly { text, legible }, whatever the label said.
-    return done(200, result.legible ? 'ok' : 'not_legible', json(200, { text: result.text, legible: result.legible }));
+    reads = verify === undefined ? 1 : 2;
+    // Response is { text, legible } whatever the label said, plus verify (the second read, or null if it
+    // failed) ONLY when the first read found nothing and a second read was required.
+    const body: { text: string; legible: boolean; verify?: { text: string; legible: boolean } | null } = { text: result.text, legible: result.legible };
+    if (verify !== undefined) body.verify = verify ? { text: verify.text, legible: verify.legible } : null;
+    return done(200, result.legible ? 'ok' : 'not_legible', json(200, body));
   } catch (e) {
     if (!(e instanceof ProviderError)) return done(500, 'internal_error', json(500, { error: 'internal_error' }));
     // Fail closed: nothing is read, so no result is produced.

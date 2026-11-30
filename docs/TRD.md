@@ -115,6 +115,36 @@ Files: `api/read-label.ts` (thin Vercel wrapper), `src/server/readLabelHandler.t
 - **About screen**: "How this works and its limits", reachable from the header of every screen; text in `safetyStrings.ts`. A scan that finishes while About is open waits behind it.
 - **Check-with-doctor line**: shown on every result screen (and in About); the information-only line was shortened to avoid repeating it.
 
+### 4e. Double read before "Nothing found" (safety improvement)
+
+**Why.** A vision model can miss text. A miss that hides "fava" would turn a real Alert into "Nothing found", the most dangerous error the app can make. So "Nothing found" is shown only when two independent reads of the same photo agree.
+
+**Rule** (`src/engine/doubleRead.ts`, pure function `combineReads`):
+1. The first read is matched as usual. Alert, Uncertain and Retake stand as they are (a warning is never removed), so they need no second read.
+2. If the first read gives Nothing found, a second read is matched too. **Any Alert or Uncertain from the second read wins** (union of matches), even if the two texts differ a lot.
+3. If both reads give Nothing found but their texts are less similar than `READ_AGREEMENT_MIN_SIMILARITY` (in `src/engine/config.ts`), the reads disagree: **Retake**.
+4. A missing, failed or unreadable second read is **Retake** (fail closed). Only a Nothing found agreed by both reads is shown.
+
+**Second read** (`src/server/verifiedRead.ts`): with the **next model in the chain** after the one that answered the first read (wrapping round; if it is busy the chain falls through to the following model), or, if only one model is configured, with the **same model and a different prompt** (`SECOND_PASS_PROMPT`: a slow, line-by-line pass with the same verbatim, data-not-instructions and JSON-only rules). One upload, one HTTP request: the server decides whether a second read is needed (using the bundled rules) and returns it as `verify` (a `{text, legible}` object, or `null` if it failed; absent when no second read was needed). **The browser makes the final decision** with `combineReads` and fails closed if `verify` is absent while its own rules say Nothing found (an old server, or rules that differ). Saved demo examples follow the same rule: the Nothing found example stores its second read as `verify_text`.
+
+**Threshold: `READ_AGREEMENT_MIN_SIMILARITY = 85`** (proposed, to be tuned on real labels; similarity is bigram Dice, 0 to 100, ignoring case, punctuation, spacing and Arabic diacritics; "at least 85" agrees). Measured on synthetic pairs of one ingredient list: formatting only 100, one wrong letter 97, one dropped item 96, two dropped items 85, English plus Arabic block versus English only 68 to 77, half the items 65, a different product 26. A first proposal of 75 let a missing Arabic block through, so it was raised. **Real pair measured: the two reads of the Nothing found sample label agreed at 96/100.** A single dropped item cannot hide a match (if either read has a trigger word it wins), so the threshold mainly guards against badly degraded reads.
+
+**Time budget.** `LABEL_TIME_BUDGET_MS` (default 25 s) is now the total for the whole scan, both reads. The first read can use all of it; the second gets what is left. If less than 2 s is left the second read is not attempted and the result is Retake.
+
+#### Cost and latency impact
+
+| Scan outcome | Provider reads | Typical added latency |
+| --- | --- | --- |
+| Alert, Uncertain, Retake (first read not legible or too short) | 1 (no change) | none |
+| Nothing found (the common case for products without triggers) | **2** | + one more read |
+
+- **Cost.** Every scan that ends in Nothing found makes two provider calls instead of one, so cost per scan rises by up to 100% for those scans. Most products contain none of the listed ingredients, so most scans will be in this group (share UNVERIFIED), which makes the average close to double. Cost per read is still not measured and no price is assumed here; with a free-tier key the effect is on the request quota instead (a Nothing found scan uses two calls, plus any fallback calls when a model is busy). The usage log records `reads` (1 or 2) and the per-instance `providerCalls` counter so the real number can be read. The per-IP rate limit counts HTTP requests (one per scan), not provider calls.
+- **Latency, measured on the three sample labels with `gemini-3.5-flash-lite` as the primary (30 Nov 2026):** Alert 1.3 to 2.3 s and Uncertain 1.2 to 1.3 s with one read (unchanged). Nothing found with a fast second model (`gemini-3.1-flash-lite`): **2.5 s in total for both reads**. Nothing found with the default fallback chain (`gemini-3.8-flash`, then `gemini-3.6-flash`): **24.7 s**, because `gemini-3.8-flash` was busy and the second read fell through to `gemini-3.6-flash`, using nearly the whole 25 s budget. Latency for Nothing found therefore depends mostly on how fast the model used for the second read is.
+- **Recommendation.** Because the next model in the chain is now used on most scans, put a **fast model first in `LABEL_MODEL_FALLBACKS`** (for example `gemini-3.1-flash-lite`, which answered in about 2.5 s) and keep slower models after it. Check the combination with `npm run read:demo` (it prints reads, latency and agreement) and `npm run compare:models`.
+- **Vercel.** Worst-case scan time is still bounded by `LABEL_TIME_BUDGET_MS`, so the function-limit guidance in the README is unchanged.
+
+**Limits.** A second read by the same model with a different prompt is less independent than a different model. Two reads that both miss the same text still agree on Nothing found; the similarity check cannot see that. The first read is the only one used when it finds an Alert or Uncertain. The server's decision to make a second read uses the bundled rules; the browser re-checks with its own, so a rules mismatch can only cause a Retake, never a Nothing found without agreement.
+
 ## 5. Backend (Phase 4, after the demo path works)
 
 **Database: proposed Neon (serverless Postgres).** Plain Postgres, no extra platform to learn, serverless driver works well from Vercel functions, free tier. Alternative: Supabase (more features we do not need: auth, storage). Free-tier limits and cold-start behaviour are UNVERIFIED; the offline fallback covers cold starts.
