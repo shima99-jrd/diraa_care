@@ -7,14 +7,14 @@ import { findForbiddenWord } from '../engine/safetyWords';
 import { safetyStrings } from '../i18n/safetyStrings';
 import { uiStrings } from '../i18n/uiStrings';
 import App, { type Services } from './App';
-import { bundledRules } from './lib/rules';
+import { bundledMedicineRules, bundledRules } from './lib/rules';
 import { PROFILE_KEY } from './lib/profile';
 import type { ReadOutcome } from './lib/readLabelClient';
 
 const EN = 'Ingredients: sugar, cocoa butter, skimmed milk powder, emulsifier, vanilla extract, salt';
 
 function services(read: (blob: Blob, signal: AbortSignal) => Promise<ReadOutcome>): Services {
-  return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules, demo: [] };
+  return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules, medicineRules: bundledMedicineRules, demo: [] };
 }
 const ok = (text: string, legible = true): ReadOutcome => ({ ok: true, text, legible });
 /** A read the server double-checked: Nothing found needs a second read that agrees. */
@@ -43,12 +43,12 @@ afterEach(() => {
 });
 
 describe('profile and language', () => {
-  it('first visit: Welcome with G6PD selected; later options are disabled; Continue saves the profile on this device', () => {
+  it('first visit: Welcome with G6PD ticked and allergens available; Continue saves the profile on this device', () => {
     render(<App services={services(async () => ok(EN))} />);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(uiStrings.en.welcomeTitle);
-    expect((screen.getByRole('radio', { name: /G6PD/ }) as HTMLInputElement).checked).toBe(true);
-    expect(screen.getByLabelText(/Food allergies/).hasAttribute('disabled')).toBe(true);
-    expect(screen.getByLabelText(/Medicines/).hasAttribute('disabled')).toBe(true);
+    expect((screen.getByRole('checkbox', { name: /G6PD/ }) as HTMLInputElement).checked).toBe(true);
+    expect((screen.getByRole('checkbox', { name: 'Peanut' }) as HTMLInputElement).checked).toBe(false);
+    expect(screen.getByRole('checkbox', { name: 'Peanut' }).hasAttribute('disabled')).toBe(false);
     fireEvent.click(screen.getByText(uiStrings.en.continue));
     const saved = JSON.parse(window.localStorage.getItem(PROFILE_KEY)!);
     expect(saved).toMatchObject({ version: 1, conditions: ['g6pd'], allergens: [], ui_language: 'en' });
@@ -109,7 +109,8 @@ describe('scan flow', () => {
     expect(screen.getByText(uiStrings.en.readingTitle)).toBeTruthy();
     await waitFor(() => expect(screen.getByTestId('result-alert')).toBeTruthy());
     const args = (svc.readLabel as ReturnType<typeof vi.fn>).mock.calls[0];
-    expect(args).toHaveLength(2);
+    expect(args).toHaveLength(3); // blob, signal and the scan kind (food)
+    expect(args[2]).toBe('food');
     expect(args[0]).toBeInstanceOf(Blob);
     expect(args[1]).toBeInstanceOf(AbortSignal);
     expect(screen.getByTestId('draft-badge').textContent).toBe(safetyStrings.en.draftBadge);

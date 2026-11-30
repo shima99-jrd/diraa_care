@@ -6,7 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { DEFAULT_FALLBACKS, DEFAULT_MODEL, loadConfig } from './config';
 
 const MODEL = 'gemini-3.5-flash-lite';
-const FALLBACKS = 'gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash';
+const FALLBACKS = 'gemini-3.1-flash-lite,gemini-3.6-flash';
 const ROOT = join(__dirname, '..', '..');
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
 const base = { LABEL_API_KEY: 'k', LABEL_API_BASE: 'https://p.test/v1' };
@@ -34,7 +34,7 @@ describe('defaults in the code', () => {
     expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: 'none' }).fallbacks).toEqual([]);
   });
   it('the primary model is never repeated in the fallbacks', () => {
-    expect(loadConfig({ ...base, LABEL_MODEL: 'gemini-3.1-flash-lite' }).fallbacks).toEqual(['gemini-3.6-flash', 'gemini-3.8-flash']);
+    expect(loadConfig({ ...base, LABEL_MODEL: 'gemini-3.1-flash-lite' }).fallbacks).toEqual(['gemini-3.6-flash']);
   });
   it('the model is no longer a required variable; the key and base URL still are', () => {
     expect(() => loadConfig({ LABEL_API_KEY: 'k' })).toThrow(/LABEL_API_BASE/);

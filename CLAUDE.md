@@ -26,7 +26,7 @@ Evidence level: `Established` | `Limited or conflicting` | `Not reviewed` | `Not
 
 ## Rules data
 
-`docs/RULES_SOURCE.md` is the ONLY source for `data/rules.json` (fava, unspecified legume, chickpea). Do not add rules for pea protein, lentil, soy lecithin, peanut or henna. Explanation text stays "to be supplied by founder"; never write explanations or sources yourself. All Arabic variants need native review.
+`docs/RULES_SOURCE.md` is the ONLY source for `data/rules.json` and `data/medicine-rules.json` (fava, unspecified legume, chickpea; since the owner authorisation of 30 Nov 2026 also the nine EU Annex II allergens and the CPIC medicine entries, each with its exact source URL and quote). Do not add rules beyond the approved sources (for example pea protein, lentil, soy lecithin or henna) without new written approval. Explanation text is either founder-supplied, or built from the rule's exact `source_quote` with attribution (never your own wording); a field with no source stays "to be supplied by founder" / "source to be supplied". Never take a name, URL, evidence level or concern level from your own knowledge. All Arabic variants need native review.
 
 ## Git workflow
 
@@ -34,7 +34,7 @@ Commit locally after each phase. Push to `https://github.com/shima99-jrd/diraa_c
 
 ## Model
 
-Code defaults (`src/server/config.ts`, pinned by a test together with `.env.example`, the README, the TRD and the runbook): `LABEL_MODEL=gemini-3.5-flash-lite`, `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash`. Values set in the environment (including the Vercel project settings) override them. A fast model is first in the fallbacks because it makes the second read of the double read. Never `gemini-2.5-*` (deprecated, re-routed 1 Dec 2026). Model names are unconfirmed until a real call works; `npm run read:demo` must report clearly if the model name is rejected.
+Code defaults (`src/server/config.ts`, pinned by a test together with `.env.example`, the README, the TRD and the runbook): `LABEL_MODEL=gemini-3.5-flash-lite`, `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash`. Values set in the environment (including the Vercel project settings) override them. A fast model is first in the fallbacks because it makes the second read of the double read. Never `gemini-2.5-*` (deprecated, re-routed 1 Dec 2026). Model names are unconfirmed until a real call works; `npm run read:demo` must report clearly if the model name is rejected.
 
 ## Secrets and environment
 

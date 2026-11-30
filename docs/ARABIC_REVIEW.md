@@ -52,119 +52,287 @@ Notes for the reviewer:
 | 36 | retakeTips[2] | اجعل الملصق مسطّحًا. | Keep the label flat. | Retake screen: tips list |  |  |
 | 37 | retakeTips[3] | اجعل قائمة المكوّنات تملأ الإطار. | Fill the frame with the ingredient list. | Retake screen: tips list |  |  |
 | 38 | privacyLine | ملفك يبقى على هذا الهاتف. لا ننشئ حسابات ولا نحتفظ بالصور. | Your profile stays on this phone. We don’t make accounts and we don’t keep photos. | Welcome and Scan: privacy sentence |  |  |
+| 39 | uncertainHeadlineGeneric | قد يحتوي هذا المنتج على شيء ذي صلة بملفك. | This may contain something relevant to your profile. | Result screens |  |  |
+| 40 | medicine.concernHeadline | مصدر قلق معروف، اسأل الصيدلي أو الطبيب | Known concern, ask a pharmacist or doctor | Result screens |  |  |
+| 41 | medicine.noMatchHeadline | لم نتمكن من مطابقة هذا الدواء مع قواعدنا. اسأل الصيدلي أو الطبيب. | We could not match this medicine to our rules. Ask a pharmacist or doctor. | Result screens |  |  |
+| 42 | medicine.noConcernHeadline | لم نجد ما يثير القلق في قواعدنا؛ هذا ليس موافقة | No concern found in our rules; this is not approval | Result screens |  |  |
+| 43 | medicine.notApproval | هذا ليس موافقة على تناول هذا الدواء. اسأل الصيدلي أو الطبيب. | This is not approval to take this medicine. Ask a pharmacist or doctor. | Result screens |  |  |
+| 44 | medicine.resultLabel.known_concern | مصدر قلق معروف | Known concern | Result screens |  |  |
+| 45 | medicine.resultLabel.no_match | لم تتم المطابقة | Not matched | Result screens |  |  |
+| 46 | medicine.resultLabel.no_concern_found | لا يوجد ما يثير القلق | No concern found | Result screens |  |  |
+| 47 | medicine.scope | بناءً على اسم الدواء والمادة الفعالة اللذين أمكن قراءتهما. | Based on the medicine name and active ingredient we could read. | Result screens |  |  |
 
 ## Interface strings (src/i18n/uiStrings.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 39 | appName | DIRAA CARE | DIRAA CARE | Every screen: app name (not translated) |  |  |
-| 40 | tagline | صوّر ملصق المنتج واحصل على إجابة واضحة ومدعومة بمصدر. | Photograph a food label. Get a clear, sourced answer. | Welcome |  |  |
-| 41 | langToggleLabel | اللغة | Language | Language button: accessible name (screen readers) |  |  |
-| 42 | langOther | English | العربية | Language button: shows the other language |  |  |
-| 43 | welcomeTitle | ما الذي نبحث عنه؟ | What should we look for? | Welcome: heading |  |  |
-| 44 | welcomeBody | اختر ملفك مرة واحدة. يبقى على هذا الهاتف. | Pick a profile once. It stays on this phone. | Welcome: sentence under the heading |  |  |
-| 45 | profileLegend | الملف | Profile | Welcome: hidden group label (screen readers) |  |  |
-| 46 | profileG6pd | نقص إنزيم G6PD | G6PD deficiency | Welcome: profile option |  |  |
-| 47 | profileG6pdHint | يفحص ملصقات الأغذية بحثًا عن مكوّنات مرتبطة بنقص G6PD. | Checks food labels for ingredients linked to G6PD. | Welcome: profile option description |  |  |
-| 48 | profileAllergies | الحساسية الغذائية | Food allergies | Welcome: profile option (disabled, later) |  |  |
-| 49 | profileMedicines | الأدوية | Medicines | Welcome: profile option (disabled, later) |  |  |
-| 50 | comingLater | قريبًا | Coming later | Welcome: tag on disabled options |  |  |
-| 51 | continue | متابعة | Continue | Welcome: button |  |  |
-| 52 | scanTitle | افحص قائمة المكوّنات | Scan an ingredient list | Scan: heading |  |  |
-| 53 | scanInstruction | صوّر قائمة المكوّنات على العبوة. | Photograph the ingredient list on the pack. | Scan: instruction |  |  |
-| 54 | takePhoto | التقاط صورة | Take photo | Scan: camera button |  |  |
-| 55 | uploadPhoto | رفع صورة | Upload a photo | Scan: upload button |  |  |
-| 56 | scanTips[1] | اجعل قائمة المكوّنات تملأ الإطار. | Fill the frame with the ingredient list. | Scan: tips list |  |  |
-| 57 | scanTips[2] | ثبّت الهاتف وتجنب الانعكاس. | Hold steady and avoid glare. | Scan: tips list |  |  |
-| 58 | scanTips[3] | الإضاءة الجيدة تساعد. | Good light helps. | Scan: tips list |  |  |
-| 59 | changeProfile | تغيير الملف | Change profile | Scan: link-style button |  |  |
-| 60 | readingTitle | جارٍ قراءة الملصق… | Reading the label… | Reading screen: heading |  |  |
-| 61 | readingHint | يستغرق ذلك عادةً بضع ثوانٍ. | This usually takes a few seconds. | Reading screen: sentence |  |  |
-| 62 | cancel | إلغاء | Cancel | Reading screen: button |  |  |
-| 63 | scanAnother | فحص منتج آخر | Scan another product | Result and Error: button |  |  |
-| 64 | showWhatWeRead | عرض ما قرأناه | Show what we read | Result: button that shows the text read from the photo |  |  |
-| 65 | hideWhatWeRead | إخفاء ما قرأناه | Hide what we read | Result: button that hides it |  |  |
-| 66 | whatWeReadNote | النص المقروء من صورتك (قد يحتوي على أخطاء): | Text read from your photo (it can contain mistakes): | Result: sentence above the text read from the photo |  |  |
-| 67 | retakePhoto | إعادة التقاط الصورة | Retake photo | Retake: camera button |  |  |
-| 68 | uploadDifferent | رفع صورة أخرى | Upload a different photo | Retake: upload button |  |  |
-| 69 | errorHeadline | حدث خطأ ما. | Something went wrong. | Error screen: heading |  |  |
-| 70 | errorBody | لم نتمكن من إنهاء قراءة هذه الصورة. تحقق من اتصالك وحاول مرة أخرى. | We couldn’t finish reading this photo. Check your connection and try again. | Error screen: general message |  |  |
-| 71 | errorRateLimited | عدد كبير من الفحوصات في وقت قصير. يرجى الانتظار دقيقة والمحاولة مرة أخرى. | Too many scans in a short time. Please wait a minute and try again. | Error screen: too many scans |  |  |
-| 72 | errorTooLarge | هذه الصورة كبيرة جدًا. جرّب صورة أصغر. | This photo is too large. Try a smaller one. | Error screen: photo too large |  |  |
-| 73 | errorBadType | هذا الملف ليس صورة مدعومة. استخدم صورة JPEG أو PNG أو WebP. | This file is not a supported photo. Use a JPEG, PNG or WebP image. | Error screen: unsupported file |  |  |
-| 74 | errorConfig | قراءة الملصقات لم تُعدّ بعد. | Label reading is not set up yet. | Error screen: label reading not set up |  |  |
-| 75 | tryAgain | حاول مرة أخرى | Try again | Error screen: button |  |  |
-| 76 | offlineBanner | أنت غير متصل. الفحص يحتاج إلى اتصال. | You’re offline. Scanning needs a connection. | All screens: banner when offline |  |  |
-| 77 | offlineScanNote | اتصل بالإنترنت لفحص ملصق. | Connect to the internet to scan a label. | Scan: note when offline |  |  |
-| 78 | feedbackPlaceholder | عنصر مؤقت للمرحلة 4: زر الملاحظات الاختياري | Phase 4 placeholder: optional feedback button | Not shown (Phase 4 placeholder) |  |  |
-| 79 | footerInfoOnly | للمعلومات فقط. ليس نصيحة طبية. | Information only. Not medical advice. | Bottom of every screen |  |  |
-| 80 | about | حول التطبيق | About | Header button on every screen |  |  |
-| 81 | back | رجوع | Back | About and demo list: button |  |  |
-| 82 | tryDemo | جرّب منتجًا تجريبيًا | Try a demo product | Scan: demo row button |  |  |
-| 83 | tryDemoHint | أمثلة محفوظة تعمل بدون إنترنت. | Saved examples. They work without internet. | Scan: demo row sentence |  |  |
-| 84 | demoTitle | منتجات تجريبية | Demo products | Demo list: heading |  |  |
-| 85 | demoIntro | هذه أمثلة محفوظة. تعمل بدون اتصال وتستخدم القواعد نفسها المستخدمة في الفحص الفعلي. | These are saved examples. They work without internet and use the same rules as a real scan. | Demo list: sentence |  |  |
-| 86 | demoProduct | منتج تجريبي | Demo product | Demo list: button text (followed by a number) |  |  |
-| 87 | useDemoInstead | استخدم مثالًا تجريبيًا بدلًا من ذلك | Use a demo example instead | Error and Retake screens: button |  |  |
+| 48 | appName | DIRAA CARE | DIRAA CARE | Every screen: app name (not translated) |  |  |
+| 49 | tagline | صوّر ملصق المنتج واحصل على إجابة واضحة ومدعومة بمصدر. | Photograph a food label. Get a clear, sourced answer. | Welcome |  |  |
+| 50 | langToggleLabel | اللغة | Language | Language button: accessible name (screen readers) |  |  |
+| 51 | langOther | English | العربية | Language button: shows the other language |  |  |
+| 52 | welcomeTitle | ما الذي نبحث عنه؟ | What should we look for? | Welcome: heading |  |  |
+| 53 | welcomeBody | اختر ملفك مرة واحدة. يبقى على هذا الهاتف. | Pick a profile once. It stays on this phone. | Welcome: sentence under the heading |  |  |
+| 54 | profileLegend | الملف | Profile | Welcome: hidden group label (screen readers) |  |  |
+| 55 | profileG6pd | نقص إنزيم G6PD | G6PD deficiency | Welcome: profile option |  |  |
+| 56 | profileG6pdHint | يفحص ملصقات الأغذية بحثًا عن مكوّنات مرتبطة بنقص G6PD. | Checks food labels for ingredients linked to G6PD. | Welcome: profile option description |  |  |
+| 57 | profileAllergies | الحساسية الغذائية | Food allergies | Welcome: profile option (disabled, later) |  |  |
+| 58 | profileMedicines | الأدوية | Medicines | Welcome: profile option (disabled, later) |  |  |
+| 59 | comingLater | قريبًا | Coming later | Welcome: tag on disabled options |  |  |
+| 60 | allergenNames.milk | الحليب | Milk | App screens |  |  |
+| 61 | allergenNames.egg | البيض | Egg | App screens |  |  |
+| 62 | allergenNames.peanut | الفول السوداني | Peanut | App screens |  |  |
+| 63 | allergenNames.tree_nuts | المكسرات | Tree nuts | App screens |  |  |
+| 64 | allergenNames.wheat | القمح | Wheat | App screens |  |  |
+| 65 | allergenNames.soy | الصويا | Soy | App screens |  |  |
+| 66 | allergenNames.fish | السمك | Fish | App screens |  |  |
+| 67 | allergenNames.shellfish | المحاريات والقشريات | Shellfish | App screens |  |  |
+| 68 | allergenNames.sesame | السمسم | Sesame | App screens |  |  |
+| 69 | allergensLegend | الحساسية الغذائية | Food allergies | App screens |  |  |
+| 70 | allergensHint | اختر ما ينطبق عليك. نفحص ما تختاره فقط. | Tick the ones that apply. We only check what you tick. | App screens |  |  |
+| 71 | profileNeedOne | اختر واحدًا على الأقل: نقص إنزيم G6PD أو حساسية غذائية. | Pick at least one: G6PD deficiency or a food allergy. | App screens |  |  |
+| 72 | scanMedicine | افحص دواءً | Check a medicine | App screens |  |  |
+| 73 | scanMedicineHint | صوّر اسم الدواء والمادة الفعالة على العلبة أو النشرة. | Photograph the name and active ingredient on the box or leaflet. | App screens |  |  |
+| 74 | medicineScanTitle | افحص دواءً | Check a medicine | App screens |  |  |
+| 75 | medicineConfirmTitle | هل هذا ما هو مكتوب على العبوة؟ | Is this what the pack says? | App screens |  |  |
+| 76 | medicineConfirmBody | هذا هو النص الذي قرأناه. قارنه بالعبوة قبل أن نراجع قواعدنا. | This is the text we read. Check it against the pack before we look at our rules. | App screens |  |  |
+| 77 | medicineConfirmYes | نعم، افحص قواعدنا | Yes, check our rules | App screens |  |  |
+| 78 | medicineNoG6pd | يستخدم فحص الأدوية قواعد G6PD. أضف نقص إنزيم G6PD إلى ملفك لاستخدامه. | Medicine checks use the G6PD rules. Add G6PD deficiency to your profile to use them. | App screens |  |  |
+| 79 | continue | متابعة | Continue | Welcome: button |  |  |
+| 80 | scanTitle | افحص قائمة المكوّنات | Scan an ingredient list | Scan: heading |  |  |
+| 81 | scanInstruction | صوّر قائمة المكوّنات على العبوة. | Photograph the ingredient list on the pack. | Scan: instruction |  |  |
+| 82 | takePhoto | التقاط صورة | Take photo | Scan: camera button |  |  |
+| 83 | uploadPhoto | رفع صورة | Upload a photo | Scan: upload button |  |  |
+| 84 | scanTips[1] | اجعل قائمة المكوّنات تملأ الإطار. | Fill the frame with the ingredient list. | Scan: tips list |  |  |
+| 85 | scanTips[2] | ثبّت الهاتف وتجنب الانعكاس. | Hold steady and avoid glare. | Scan: tips list |  |  |
+| 86 | scanTips[3] | الإضاءة الجيدة تساعد. | Good light helps. | Scan: tips list |  |  |
+| 87 | changeProfile | تغيير الملف | Change profile | Scan: link-style button |  |  |
+| 88 | readingTitle | جارٍ قراءة الملصق… | Reading the label… | Reading screen: heading |  |  |
+| 89 | readingHint | يستغرق ذلك عادةً بضع ثوانٍ. | This usually takes a few seconds. | Reading screen: sentence |  |  |
+| 90 | cancel | إلغاء | Cancel | Reading screen: button |  |  |
+| 91 | scanAnother | فحص منتج آخر | Scan another product | Result and Error: button |  |  |
+| 92 | showWhatWeRead | عرض ما قرأناه | Show what we read | Result: button that shows the text read from the photo |  |  |
+| 93 | hideWhatWeRead | إخفاء ما قرأناه | Hide what we read | Result: button that hides it |  |  |
+| 94 | whatWeReadNote | النص المقروء من صورتك (قد يحتوي على أخطاء): | Text read from your photo (it can contain mistakes): | Result: sentence above the text read from the photo |  |  |
+| 95 | retakePhoto | إعادة التقاط الصورة | Retake photo | Retake: camera button |  |  |
+| 96 | uploadDifferent | رفع صورة أخرى | Upload a different photo | Retake: upload button |  |  |
+| 97 | errorHeadline | حدث خطأ ما. | Something went wrong. | Error screen: heading |  |  |
+| 98 | errorBody | لم نتمكن من إنهاء قراءة هذه الصورة. تحقق من اتصالك وحاول مرة أخرى. | We couldn’t finish reading this photo. Check your connection and try again. | Error screen: general message |  |  |
+| 99 | errorRateLimited | عدد كبير من الفحوصات في وقت قصير. يرجى الانتظار دقيقة والمحاولة مرة أخرى. | Too many scans in a short time. Please wait a minute and try again. | Error screen: too many scans |  |  |
+| 100 | errorTooLarge | هذه الصورة كبيرة جدًا. جرّب صورة أصغر. | This photo is too large. Try a smaller one. | Error screen: photo too large |  |  |
+| 101 | errorBadType | هذا الملف ليس صورة مدعومة. استخدم صورة JPEG أو PNG أو WebP. | This file is not a supported photo. Use a JPEG, PNG or WebP image. | Error screen: unsupported file |  |  |
+| 102 | errorConfig | قراءة الملصقات لم تُعدّ بعد. | Label reading is not set up yet. | Error screen: label reading not set up |  |  |
+| 103 | tryAgain | حاول مرة أخرى | Try again | Error screen: button |  |  |
+| 104 | offlineBanner | أنت غير متصل. الفحص يحتاج إلى اتصال. | You’re offline. Scanning needs a connection. | All screens: banner when offline |  |  |
+| 105 | offlineScanNote | اتصل بالإنترنت لفحص ملصق. | Connect to the internet to scan a label. | Scan: note when offline |  |  |
+| 106 | feedbackPlaceholder | عنصر مؤقت للمرحلة 4: زر الملاحظات الاختياري | Phase 4 placeholder: optional feedback button | Not shown (Phase 4 placeholder) |  |  |
+| 107 | footerInfoOnly | للمعلومات فقط. ليس نصيحة طبية. | Information only. Not medical advice. | Bottom of every screen |  |  |
+| 108 | about | حول التطبيق | About | Header button on every screen |  |  |
+| 109 | back | رجوع | Back | About and demo list: button |  |  |
+| 110 | tryDemo | جرّب منتجًا تجريبيًا | Try a demo product | Scan: demo row button |  |  |
+| 111 | tryDemoHint | أمثلة محفوظة تعمل بدون إنترنت. | Saved examples. They work without internet. | Scan: demo row sentence |  |  |
+| 112 | demoTitle | منتجات تجريبية | Demo products | Demo list: heading |  |  |
+| 113 | demoIntro | هذه أمثلة محفوظة. تعمل بدون اتصال وتستخدم القواعد نفسها المستخدمة في الفحص الفعلي. | These are saved examples. They work without internet and use the same rules as a real scan. | Demo list: sentence |  |  |
+| 114 | demoProduct | منتج تجريبي | Demo product | Demo list: button text (followed by a number) |  |  |
+| 115 | useDemoInstead | استخدم مثالًا تجريبيًا بدلًا من ذلك | Use a demo example instead | Error and Retake screens: button |  |  |
 
 ## Rules (data/rules.json): g6pd-fava
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 88 | explanation_ar | يُعد الفول (الفول العريض والباقلاء) من المحفزات المعروفة لتكسّر خلايا الدم الحمراء لدى المصابين بنقص إنزيم G6PD. | Fava (broad) beans are a well-established trigger of red blood cell breakdown in people with G6PD deficiency. | Result card: reason text |  |  |
-| 89 | variant (Uncertain if followed by an unknown word) | فول | fava / broad bean (also the general word for beans) | Matching: Arabic wording that triggers this rule |  |  |
-| 90 | variant | فول عريض | broad bean | Matching: Arabic wording that triggers this rule |  |  |
-| 91 | variant | باقلاء | broad bean (fava) | Matching: Arabic wording that triggers this rule |  |  |
-| 92 | exclusion | فول سوداني | peanut (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
-| 93 | exclusion | فول الصويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
-| 94 | exclusion | فول صويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
+| 116 | explanation_ar | تقول MedlinePlus Genetics (ترجمة أولية بانتظار مراجعة ناطق أصلي): «قد يحدث فقر الدم الانحلالي أيضًا بعد تناول الفول العريض أو استنشاق غبار طلع نباتات الفول (وهو تفاعل يُسمّى الفوال).» | MedlinePlus Genetics says: “Hemolytic anemia can also occur after eating fava beans or inhaling pollen from fava plants (a reaction called favism).” | Result card: reason text |  |  |
+| 117 | variant (Uncertain if followed by an unknown word) | فول | fava / broad bean (also the general word for beans) | Matching: Arabic wording that triggers this rule |  |  |
+| 118 | variant | فول عريض | broad bean | Matching: Arabic wording that triggers this rule |  |  |
+| 119 | variant | باقلاء | broad bean (fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 120 | exclusion | فول سوداني | peanut (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
+| 121 | exclusion | فول الصويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
+| 122 | exclusion | فول صويا | soybean (excluded: not fava) | Matching: phrase that must NOT trigger the fava rule |  |  |
 
 ## Rules (data/rules.json): g6pd-legume-unspecified
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 95 | uncertain_reason_ar | لا تذكر العبوة نوع البقوليات، لذلك لا نستطيع معرفة ما إذا كانت تحتوي على الفول. | The label doesn't say which legume this is, so we can't tell whether it contains fava. | Result card: reason text for Uncertain |  |  |
-| 96 | variant | دقيق البقوليات | legume flour | Matching: Arabic wording that triggers this rule |  |  |
+| 123 | uncertain_reason_ar | لا تذكر العبوة نوع البقوليات، لذلك لا نستطيع معرفة ما إذا كانت تحتوي على الفول. | The label doesn't say which legume this is, so we can't tell whether it contains fava. | Result card: reason text for Uncertain |  |  |
+| 124 | variant | دقيق البقوليات | legume flour | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): g6pd-chickpea
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 97 | explanation_ar | تنصح بعض الإرشادات المحلية بالحذر من الحمص لدى المصابين بنقص إنزيم G6PD، لكن الأدلة محدودة أو متضاربة. | Some local advice suggests caution with chickpeas for G6PD deficiency, but the evidence is limited or conflicting. | Result card: reason text |  |  |
-| 98 | variant | حمص | chickpea | Matching: Arabic wording that triggers this rule |  |  |
+| 125 | explanation_ar | تنصح بعض الإرشادات المحلية بالحذر من الحمص لدى المصابين بنقص إنزيم G6PD، لكن الأدلة محدودة أو متضاربة. | Some local advice suggests caution with chickpeas for G6PD deficiency, but the evidence is limited or conflicting. | Result card: reason text |  |  |
+| 126 | variant | حمص | chickpea | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-milk
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 127 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحليب ومنتجاته (بما في ذلك اللاكتوز)». | EU Regulation (EU) No 1169/2011, Annex II lists “Milk and products thereof (including lactose)” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 128 | variant | حليب | milk | Matching: Arabic wording that triggers this rule |  |  |
+| 129 | variant | لاكتوز | lactose | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-egg
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 130 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «البيض ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Eggs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 131 | variant | بيض | egg | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-peanut
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 132 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الفول السوداني ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Peanuts and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 133 | variant | فول سوداني | peanut (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-tree_nuts
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 134 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «المكسرات، وهي: اللوز والبندق والجوز والكاجو والبيكان وجوز البرازيل والفستق الحلبي والمكاديميا، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 135 | variant | مكسرات | nuts | Matching: Arabic wording that triggers this rule |  |  |
+| 136 | variant | لوز | almond | Matching: Arabic wording that triggers this rule |  |  |
+| 137 | variant | بندق | hazelnut | Matching: Arabic wording that triggers this rule |  |  |
+| 138 | variant | كاجو | cashew | Matching: Arabic wording that triggers this rule |  |  |
+| 139 | variant | بيكان | pecan | Matching: Arabic wording that triggers this rule |  |  |
+| 140 | variant | جوز البرازيل | Brazil nut | Matching: Arabic wording that triggers this rule |  |  |
+| 141 | variant | فستق حلبي | pistachio | Matching: Arabic wording that triggers this rule |  |  |
+| 142 | variant | مكاديميا | macadamia | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-wheat
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 143 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحبوب المحتوية على الغلوتين، وهي: القمح والجاودار والشعير والشوفان والسبلت والكاموت أو سلالاتها الهجينة، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 144 | variant | قمح | wheat | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-soy
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 145 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «فول الصويا ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Soybeans and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 146 | variant | فول الصويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 147 | variant | فول صويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 148 | variant | صويا | soy | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-fish
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 149 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «السمك ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Fish and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 150 | variant | سمك | fish | Matching: Arabic wording that triggers this rule |  |  |
+| 151 | variant | أسماك | fish (plural) | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-shellfish
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 152 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «القشريات ومنتجاتها؛ الرخويات ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Crustaceans and products thereof; Molluscs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 153 | variant | قشريات | crustaceans | Matching: Arabic wording that triggers this rule |  |  |
+| 154 | variant | رخويات | molluscs | Matching: Arabic wording that triggers this rule |  |  |
+
+## Rules (data/rules.json): allergy-sesame
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 155 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «بذور السمسم ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Sesame seeds and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 156 | variant | سمسم | sesame | Matching: Arabic wording that triggers this rule |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-dapsone
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 157 | active_ingredient_ar | دابسون | dapsone | Not shown yet (the matched wording is shown instead) |  |  |
+| 158 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «دابسون وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “dapsone and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 159 | name | دابسون | dapsone | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-methylene-blue
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 160 | active_ingredient_ar | أزرق الميثيلين | methylene blue | Not shown yet (the matched wording is shown instead) |  |  |
+| 161 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق الميثيلين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “methylene blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 162 | name | أزرق الميثيلين | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 163 | name | ميثيلين بلو | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-nitrofurantoin
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 164 | active_ingredient_ar | نيتروفورانتوين | nitrofurantoin | Not shown yet (the matched wording is shown instead) |  |  |
+| 165 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «نيتروفورانتوين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “nitrofurantoin and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 166 | name | نيتروفورانتوين | nitrofurantoin | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-pegloticase
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 167 | active_ingredient_ar | بيغلوتيكاز | pegloticase | Not shown yet (the matched wording is shown instead) |  |  |
+| 168 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بيغلوتيكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “pegloticase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 169 | name | بيغلوتيكاز | pegloticase | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-primaquine
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 170 | active_ingredient_ar | بريماكين | primaquine | Not shown yet (the matched wording is shown instead) |  |  |
+| 171 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بريماكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “primaquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 172 | name | بريماكين | primaquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-rasburicase
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 173 | active_ingredient_ar | راسبوريكاز | rasburicase | Not shown yet (the matched wording is shown instead) |  |  |
+| 174 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «راسبوريكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “rasburicase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 175 | name | راسبوريكاز | rasburicase | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-tafenoquine
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 176 | active_ingredient_ar | تافينوكين | tafenoquine | Not shown yet (the matched wording is shown instead) |  |  |
+| 177 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «تافينوكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “tafenoquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 178 | name | تافينوكين | tafenoquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
+
+## Medicine rules (data/medicine-rules.json): g6pd-med-toluidine-blue
+
+| # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
+| --- | --- | --- | --- | --- | --- | --- |
+| 179 | active_ingredient_ar | أزرق التولويدين | toluidine blue | Not shown yet (the matched wording is shown instead) |  |  |
+| 180 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق التولويدين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “toluidine blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 181 | name | أزرق التولويدين | toluidine blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Matching lists (src/engine/normalize.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 99 | may-contain marker | قد يحتوي | may contain | Matching: starts the "may contain" part of a label |  |  |
-| 100 | may-contain marker | قد تحتوي | may contain (feminine form) | Matching: starts the "may contain" part of a label |  |  |
-| 101 | may-contain marker | اثار من | traces of | Matching: starts the "may contain" part of a label |  |  |
-| 102 | heading word | المكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
-| 103 | heading word | مكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
-| 104 | prefix | وبال | and + with + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 105 | prefix | وال | and + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 106 | prefix | بال | with/in + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 107 | prefix | لل | for + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 108 | prefix | ال | the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 109 | prefix | و | and | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 110 | prefix | ب | with / in | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 111 | prefix | ل | for / to | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 182 | may-contain marker | قد يحتوي | may contain | Matching: starts the "may contain" part of a label |  |  |
+| 183 | may-contain marker | قد تحتوي | may contain (feminine form) | Matching: starts the "may contain" part of a label |  |  |
+| 184 | may-contain marker | اثار من | traces of | Matching: starts the "may contain" part of a label |  |  |
+| 185 | heading word | المكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
+| 186 | heading word | مكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
+| 187 | prefix | وبال | and + with + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 188 | prefix | وال | and + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 189 | prefix | بال | with/in + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 190 | prefix | لل | for + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 191 | prefix | ال | the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 192 | prefix | و | and | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 193 | prefix | ب | with / in | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 194 | prefix | ل | for / to | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
 
 ## Forbidden-word list (src/engine/safetyWords.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 112 | forbidden word | امن | safe / secure | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 113 | forbidden word | امنه | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 114 | forbidden word | امنة | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 115 | forbidden word | امنين | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 116 | forbidden word | امنون | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 117 | forbidden word | مامون | trusted / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 118 | forbidden word | مامونه | trusted / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 119 | forbidden word | امان | safety / security | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 120 | forbidden word | سالم | sound / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 121 | forbidden word | سالمه | sound / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 122 | forbidden word | سليم | sound / healthy | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 195 | forbidden word | امن | safe / secure | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 196 | forbidden word | امنه | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 197 | forbidden word | امنة | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 198 | forbidden word | امنين | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 199 | forbidden word | امنون | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 200 | forbidden word | مامون | trusted / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 201 | forbidden word | مامونه | trusted / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 202 | forbidden word | امان | safety / security | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 203 | forbidden word | سالم | sound / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 204 | forbidden word | سالمه | sound / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 205 | forbidden word | سليم | sound / healthy | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
 
-Total: 122 Arabic strings.
+Total: 205 Arabic strings.

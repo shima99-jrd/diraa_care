@@ -16,7 +16,9 @@ const precached = new Set([...sw.matchAll(/\{url:"([^"]+)"/g)].map((m) => m[1]))
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const files = walk(DIST).map((f) => relative(DIST, f).replaceAll('\\', '/'));
 // Not needed offline: the worker itself, its runtime, and the legacy .woff copies (every current browser uses .woff2).
-const needed = files.filter((f) => f !== 'sw.js' && !/^workbox-.*\.js$/.test(f) && !f.endsWith('.woff'));
+// Also not needed: public/demo/*.jpg, the sample label photos. They are only inputs of `npm run build:demo`; the app
+// never loads them (the saved examples are text in data/demo-results.json, bundled in the JS).
+const needed = files.filter((f) => f !== 'sw.js' && !/^workbox-.*\.js$/.test(f) && !f.endsWith('.woff') && !f.startsWith('demo/'));
 
 let failed = 0;
 const check = (ok: boolean, what: string) => {

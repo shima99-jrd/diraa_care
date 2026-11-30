@@ -48,6 +48,8 @@ export const RuleSchema = z
     uncertain_reason_ar: z.string().min(1).nullable(),
     source_name: z.string().trim().min(1),
     source_url: z.string().url().nullable(),
+    /** A short exact quote from the source page (the explanation text is built from it). null = none yet. */
+    source_quote: z.string().min(1).nullable().default(null),
     review_status: z.enum(REVIEW_STATUSES),
     reviewer_name: z.string().min(1).nullable(),
     review_date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable(),
@@ -63,6 +65,9 @@ export const RuleSchema = z
     // The "None (...)" source is only allowed for label ambiguity.
     if (r.source_name === NO_SOURCE_LABEL && r.basis !== 'label_ambiguity')
       bad(`source_name "${NO_SOURCE_LABEL}" is allowed only when basis is label_ambiguity`, ['source_name']);
+
+    // A rule with a real source URL must carry the quote it was built from.
+    if (r.source_url && !r.source_quote) bad('a rule with a source_url needs a source_quote', ['source_quote']);
 
     // Review lifecycle.
     if (r.review_status === 'reviewed') {

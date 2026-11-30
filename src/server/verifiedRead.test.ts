@@ -7,7 +7,7 @@ import { ProviderError, SECOND_PASS_PROMPT, SYSTEM_PROMPT } from './labelProvide
 import { MIN_SECOND_READ_MS, readLabelVerified, type PassAttempt } from './verifiedRead';
 import { CFG, hangUntilAborted, JPEG, mockFetch, ok } from './testHelpers';
 
-const rules = parseRulesFile(rulesJson).rules;
+const rules = parseRulesFile(rulesJson).rules.filter((r) => r.condition === 'g6pd');
 const img = { bytes: JPEG, mimeType: 'image/jpeg' as const };
 const EN = 'Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.';
 const AR_ADDED = 'المكونات: دقيق القمح، زيت نباتي، سكر، ملح، خميرة';

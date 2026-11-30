@@ -14,7 +14,7 @@ import { I18nProvider } from './i18n';
 import { buildResultView } from './lib/resultView';
 
 afterEach(cleanup);
-const rules: Rule[] = parseRulesFile(rulesJson).rules;
+const rules: Rule[] = parseRulesFile(rulesJson).rules.filter((r) => r.condition === 'g6pd');
 const [fava, legume, chickpea] = rules;
 
 const EN = 'Ingredients: sugar, cocoa butter, skimmed milk powder, emulsifier, vanilla extract, salt';
@@ -73,14 +73,14 @@ for (const lang of ['en', 'ar'] as Lang[]) {
       expect(queryAllByTestId('rule-card')).toHaveLength(0);
     });
 
-    it('Alert: wording as printed, reason from the rule, evidence level and source (link to be confirmed)', () => {
+    it('Alert: wording as printed, reason from the rule (built from the source quote), evidence level and source', () => {
       const { getByTestId, match } = show(CASES[lang].alert, lang);
       expect(match.outcome).toBe('alert');
       expect(getByTestId('result-label').textContent).toBe(s.resultLabel.alert);
       expect(getByTestId('matched-wording').textContent).toContain(lang === 'ar' ? 'فول' : 'fava flour');
       expect(getByTestId('reason').textContent).toBe(lang === 'ar' ? fava.explanation_ar : fava.explanation_en);
       expect(getByTestId('evidence').textContent).toBe(`${s.evidenceLabel}: ${s.evidenceLevels.Established}`);
-      expect(getByTestId('source').textContent).toBe(`${s.sourceLabel}: MedlinePlus ${s.linkToBeConfirmed}`);
+      expect(getByTestId('source').textContent).toBe(`${s.sourceLabel}: ${fava.source_name}`);
     });
 
     it('Uncertain (chickpea): reason from the rule, limited evidence level, source to be supplied', () => {
@@ -119,8 +119,12 @@ describe('source link', () => {
     expect(a.getAttribute('rel')).toContain('noopener');
     expect(getByTestId('source').textContent).not.toContain('to be confirmed');
   });
-  it('has no link while the URL is missing', () => {
+  it('the fava source links to the exact MedlinePlus page that was opened', () => {
     const { getByTestId } = show(CASES.en.alert, 'en');
+    expect(within(getByTestId('source')).getByRole('link').getAttribute('href')).toBe('https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/');
+  });
+  it('has no link while the URL is missing', () => {
+    const { getByTestId } = show(CASES.en.alert, 'en', rules.map((r) => (r.id === 'g6pd-fava' ? { ...r, source_url: null, source_quote: null } : r)) as Rule[]);
     expect(within(getByTestId('source')).queryByRole('link')).toBeNull();
   });
 });

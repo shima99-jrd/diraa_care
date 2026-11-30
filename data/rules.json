@@ -1,5 +1,5 @@
 {
-  "schema_version": 4,
+  "schema_version": 5,
   "rules_version": 1,
   "rules": [
     {
@@ -10,31 +10,75 @@
       "grade": "alert",
       "basis": "medical_evidence",
       "variants": [
-        { "text": "fava", "lang": "en" },
-        { "text": "faba bean", "lang": "en" },
-        { "text": "broad bean", "lang": "en" },
-        { "text": "Vicia faba", "lang": "en" },
-        { "text": "fava flour", "lang": "en" },
-        { "text": "fava protein", "lang": "en" },
-        { "text": "فول", "lang": "ar", "needs_native_review": true, "unknown_follower": "uncertain" },
-        { "text": "فول عريض", "lang": "ar", "needs_native_review": true },
-        { "text": "باقلاء", "lang": "ar", "needs_native_review": true }
+        {
+          "text": "fava",
+          "lang": "en"
+        },
+        {
+          "text": "faba bean",
+          "lang": "en"
+        },
+        {
+          "text": "broad bean",
+          "lang": "en"
+        },
+        {
+          "text": "Vicia faba",
+          "lang": "en"
+        },
+        {
+          "text": "fava flour",
+          "lang": "en"
+        },
+        {
+          "text": "fava protein",
+          "lang": "en"
+        },
+        {
+          "text": "فول",
+          "lang": "ar",
+          "needs_native_review": true,
+          "unknown_follower": "uncertain"
+        },
+        {
+          "text": "فول عريض",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "باقلاء",
+          "lang": "ar",
+          "needs_native_review": true
+        }
       ],
       "exclusions": [
-        { "text": "فول سوداني", "lang": "ar", "needs_native_review": true },
-        { "text": "فول الصويا", "lang": "ar", "needs_native_review": true },
-        { "text": "فول صويا", "lang": "ar", "needs_native_review": true }
+        {
+          "text": "فول سوداني",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "فول الصويا",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "فول صويا",
+          "lang": "ar",
+          "needs_native_review": true
+        }
       ],
       "evidence_level": "Established",
-      "explanation_en": "Fava (broad) beans are a well-established trigger of red blood cell breakdown in people with G6PD deficiency.",
-      "explanation_ar": "يُعد الفول (الفول العريض والباقلاء) من المحفزات المعروفة لتكسّر خلايا الدم الحمراء لدى المصابين بنقص إنزيم G6PD.",
+      "explanation_en": "MedlinePlus Genetics says: “Hemolytic anemia can also occur after eating fava beans or inhaling pollen from fava plants (a reaction called favism).”",
+      "explanation_ar": "تقول MedlinePlus Genetics (ترجمة أولية بانتظار مراجعة ناطق أصلي): «قد يحدث فقر الدم الانحلالي أيضًا بعد تناول الفول العريض أو استنشاق غبار طلع نباتات الفول (وهو تفاعل يُسمّى الفوال).»",
       "uncertain_reason_en": "to be supplied by founder",
       "uncertain_reason_ar": "to be supplied by founder",
-      "source_name": "MedlinePlus",
-      "source_url": null,
+      "source_name": "MedlinePlus Genetics: Glucose-6-phosphate dehydrogenase deficiency",
+      "source_url": "https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/",
       "review_status": "draft",
       "reviewer_name": null,
-      "review_date": null
+      "review_date": null,
+      "source_quote": "Hemolytic anemia can also occur after eating fava beans or inhaling pollen from fava plants (a reaction called favism)."
     },
     {
       "id": "g6pd-legume-unspecified",
@@ -44,11 +88,27 @@
       "grade": "uncertain",
       "basis": "label_ambiguity",
       "variants": [
-        { "text": "legume flour", "lang": "en" },
-        { "text": "legume protein", "lang": "en" },
-        { "text": "pulse flour", "lang": "en" },
-        { "text": "vegetable protein", "lang": "en" },
-        { "text": "دقيق البقوليات", "lang": "ar", "needs_native_review": true }
+        {
+          "text": "legume flour",
+          "lang": "en"
+        },
+        {
+          "text": "legume protein",
+          "lang": "en"
+        },
+        {
+          "text": "pulse flour",
+          "lang": "en"
+        },
+        {
+          "text": "vegetable protein",
+          "lang": "en"
+        },
+        {
+          "text": "دقيق البقوليات",
+          "lang": "ar",
+          "needs_native_review": true
+        }
       ],
       "exclusions": [],
       "evidence_level": "Not applicable",
@@ -60,7 +120,8 @@
       "source_url": null,
       "review_status": "draft",
       "reviewer_name": null,
-      "review_date": null
+      "review_date": null,
+      "source_quote": null
     },
     {
       "id": "g6pd-chickpea",
@@ -70,9 +131,19 @@
       "grade": "uncertain",
       "basis": "medical_evidence",
       "variants": [
-        { "text": "chickpea", "lang": "en" },
-        { "text": "garbanzo", "lang": "en" },
-        { "text": "حمص", "lang": "ar", "needs_native_review": true }
+        {
+          "text": "chickpea",
+          "lang": "en"
+        },
+        {
+          "text": "garbanzo",
+          "lang": "en"
+        },
+        {
+          "text": "حمص",
+          "lang": "ar",
+          "needs_native_review": true
+        }
       ],
       "exclusions": [],
       "evidence_level": "Limited or conflicting",
@@ -82,6 +153,390 @@
       "uncertain_reason_ar": "to be supplied by founder",
       "source_name": "source to be supplied",
       "source_url": null,
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null,
+      "source_quote": null
+    },
+    {
+      "id": "allergy-milk",
+      "condition": "allergy:milk",
+      "ingredient_en": "Milk",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "milk",
+          "lang": "en"
+        },
+        {
+          "text": "lactose",
+          "lang": "en"
+        },
+        {
+          "text": "حليب",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "لاكتوز",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Milk and products thereof (including lactose)” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحليب ومنتجاته (بما في ذلك اللاكتوز)».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Milk and products thereof (including lactose)",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-egg",
+      "condition": "allergy:egg",
+      "ingredient_en": "Egg",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "egg",
+          "lang": "en"
+        },
+        {
+          "text": "بيض",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Eggs and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «البيض ومنتجاته».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Eggs and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-peanut",
+      "condition": "allergy:peanut",
+      "ingredient_en": "Peanut",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "peanut",
+          "lang": "en"
+        },
+        {
+          "text": "فول سوداني",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Peanuts and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الفول السوداني ومنتجاته».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Peanuts and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-tree_nuts",
+      "condition": "allergy:tree_nuts",
+      "ingredient_en": "Tree nuts",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "nuts",
+          "lang": "en"
+        },
+        {
+          "text": "almond",
+          "lang": "en"
+        },
+        {
+          "text": "hazelnut",
+          "lang": "en"
+        },
+        {
+          "text": "walnut",
+          "lang": "en"
+        },
+        {
+          "text": "cashew",
+          "lang": "en"
+        },
+        {
+          "text": "pecan",
+          "lang": "en"
+        },
+        {
+          "text": "Brazil nut",
+          "lang": "en"
+        },
+        {
+          "text": "pistachio",
+          "lang": "en"
+        },
+        {
+          "text": "macadamia",
+          "lang": "en"
+        },
+        {
+          "text": "Queensland nut",
+          "lang": "en"
+        },
+        {
+          "text": "مكسرات",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "لوز",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "بندق",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "كاجو",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "بيكان",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "جوز البرازيل",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "فستق حلبي",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "مكاديميا",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «المكسرات، وهي: اللوز والبندق والجوز والكاجو والبيكان وجوز البرازيل والفستق الحلبي والمكاديميا، ومنتجاتها».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-wheat",
+      "condition": "allergy:wheat",
+      "ingredient_en": "Wheat",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "wheat",
+          "lang": "en"
+        },
+        {
+          "text": "قمح",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحبوب المحتوية على الغلوتين، وهي: القمح والجاودار والشعير والشوفان والسبلت والكاموت أو سلالاتها الهجينة، ومنتجاتها».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-soy",
+      "condition": "allergy:soy",
+      "ingredient_en": "Soy",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "soybean",
+          "lang": "en"
+        },
+        {
+          "text": "فول الصويا",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "فول صويا",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "صويا",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Soybeans and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «فول الصويا ومنتجاته».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Soybeans and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-fish",
+      "condition": "allergy:fish",
+      "ingredient_en": "Fish",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "fish",
+          "lang": "en"
+        },
+        {
+          "text": "سمك",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "أسماك",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Fish and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «السمك ومنتجاته».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Fish and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-shellfish",
+      "condition": "allergy:shellfish",
+      "ingredient_en": "Shellfish (crustaceans, molluscs)",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "crustacean",
+          "lang": "en"
+        },
+        {
+          "text": "mollusc",
+          "lang": "en"
+        },
+        {
+          "text": "قشريات",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "رخويات",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Crustaceans and products thereof; Molluscs and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «القشريات ومنتجاتها؛ الرخويات ومنتجاتها».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Crustaceans and products thereof; Molluscs and products thereof",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "allergy-sesame",
+      "condition": "allergy:sesame",
+      "ingredient_en": "Sesame",
+      "ingredient_ar": null,
+      "grade": "alert",
+      "basis": "medical_evidence",
+      "variants": [
+        {
+          "text": "sesame",
+          "lang": "en"
+        },
+        {
+          "text": "سمسم",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "exclusions": [],
+      "evidence_level": "Not reviewed",
+      "explanation_en": "EU Regulation (EU) No 1169/2011, Annex II lists “Sesame seeds and products thereof” among the substances causing allergies or intolerances.",
+      "explanation_ar": "تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «بذور السمسم ومنتجاتها».",
+      "uncertain_reason_en": null,
+      "uncertain_reason_ar": null,
+      "source_name": "EU Regulation (EU) No 1169/2011, Annex II",
+      "source_url": "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32011R1169",
+      "source_quote": "Sesame seeds and products thereof",
       "review_status": "draft",
       "reviewer_name": null,
       "review_date": null

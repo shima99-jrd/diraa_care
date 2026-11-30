@@ -15,6 +15,18 @@ export interface UiStrings {
   profileAllergies: string;
   profileMedicines: string;
   comingLater: string;
+  /** Allergen names for the profile screen (ids: see src/engine/profileRules.ts). */
+  allergenNames: Record<string, string>;
+  allergensLegend: string;
+  allergensHint: string;
+  profileNeedOne: string;
+  scanMedicine: string;
+  scanMedicineHint: string;
+  medicineScanTitle: string;
+  medicineConfirmTitle: string;
+  medicineConfirmBody: string;
+  medicineConfirmYes: string;
+  medicineNoG6pd: string;
   continue: string;
   scanTitle: string;
   scanInstruction: string;
@@ -66,6 +78,17 @@ export const uiStrings: Record<Lang, UiStrings> = {
     profileAllergies: 'Food allergies',
     profileMedicines: 'Medicines',
     comingLater: 'Coming later',
+    allergenNames: { milk: 'Milk', egg: 'Egg', peanut: 'Peanut', tree_nuts: 'Tree nuts', wheat: 'Wheat', soy: 'Soy', fish: 'Fish', shellfish: 'Shellfish', sesame: 'Sesame' },
+    allergensLegend: 'Food allergies',
+    allergensHint: 'Tick the ones that apply. We only check what you tick.',
+    profileNeedOne: 'Pick at least one: G6PD deficiency or a food allergy.',
+    scanMedicine: 'Check a medicine',
+    scanMedicineHint: 'Photograph the name and active ingredient on the box or leaflet.',
+    medicineScanTitle: 'Check a medicine',
+    medicineConfirmTitle: 'Is this what the pack says?',
+    medicineConfirmBody: 'This is the text we read. Check it against the pack before we look at our rules.',
+    medicineConfirmYes: 'Yes, check our rules',
+    medicineNoG6pd: 'Medicine checks use the G6PD rules. Add G6PD deficiency to your profile to use them.',
     continue: 'Continue',
     scanTitle: 'Scan an ingredient list',
     scanInstruction: 'Photograph the ingredient list on the pack.',
@@ -115,6 +138,17 @@ export const uiStrings: Record<Lang, UiStrings> = {
     profileAllergies: 'الحساسية الغذائية',
     profileMedicines: 'الأدوية',
     comingLater: 'قريبًا',
+    allergenNames: { milk: 'الحليب', egg: 'البيض', peanut: 'الفول السوداني', tree_nuts: 'المكسرات', wheat: 'القمح', soy: 'الصويا', fish: 'السمك', shellfish: 'المحاريات والقشريات', sesame: 'السمسم' },
+    allergensLegend: 'الحساسية الغذائية',
+    allergensHint: 'اختر ما ينطبق عليك. نفحص ما تختاره فقط.',
+    profileNeedOne: 'اختر واحدًا على الأقل: نقص إنزيم G6PD أو حساسية غذائية.',
+    scanMedicine: 'افحص دواءً',
+    scanMedicineHint: 'صوّر اسم الدواء والمادة الفعالة على العلبة أو النشرة.',
+    medicineScanTitle: 'افحص دواءً',
+    medicineConfirmTitle: 'هل هذا ما هو مكتوب على العبوة؟',
+    medicineConfirmBody: 'هذا هو النص الذي قرأناه. قارنه بالعبوة قبل أن نراجع قواعدنا.',
+    medicineConfirmYes: 'نعم، افحص قواعدنا',
+    medicineNoG6pd: 'يستخدم فحص الأدوية قواعد G6PD. أضف نقص إنزيم G6PD إلى ملفك لاستخدامه.',
     continue: 'متابعة',
     scanTitle: 'افحص قائمة المكوّنات',
     scanInstruction: 'صوّر قائمة المكوّنات على العبوة.',

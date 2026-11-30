@@ -39,6 +39,18 @@ export interface SafetyStrings {
   retakeBody: string;
   retakeTips: string[];
   privacyLine: string;
+  /** Used when a result has no G6PD rule (allergy-only results). */
+  uncertainHeadlineGeneric: string;
+  /** Medicine check. These are the ONLY outcomes; none of them says a medicine is OK to take. */
+  medicine: {
+    concernHeadline: string; // a rule matches the profile
+    noMatchHeadline: string; // not in our table, or not readable as a known ingredient
+    noConcernHeadline: string; // two reads agree AND the table has an entry with no concern
+    /** Mandatory under the no-concern headline. */
+    notApproval: string;
+    resultLabel: { known_concern: string; no_match: string; no_concern_found: string };
+    scope: string;
+  };
 }
 
 export const safetyStrings: Record<Lang, SafetyStrings> = {
@@ -77,6 +89,15 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     retakeBody: 'Please retake the photo.',
     retakeTips: ['Use good light and avoid glare.', 'Keep the label flat.', 'Fill the frame with the ingredient list.'],
     privacyLine: 'Your profile stays on this phone. We don’t make accounts and we don’t keep photos.',
+    uncertainHeadlineGeneric: 'This may contain something relevant to your profile.',
+    medicine: {
+      concernHeadline: 'Known concern, ask a pharmacist or doctor',
+      noMatchHeadline: 'We could not match this medicine to our rules. Ask a pharmacist or doctor.',
+      noConcernHeadline: 'No concern found in our rules; this is not approval',
+      notApproval: 'This is not approval to take this medicine. Ask a pharmacist or doctor.',
+      resultLabel: { known_concern: 'Known concern', no_match: 'Not matched', no_concern_found: 'No concern found' },
+      scope: 'Based on the medicine name and active ingredient we could read.',
+    },
   },
   ar: {
     resultLabel: { alert: 'تنبيه', uncertain: 'غير مؤكد', nothing_found: 'لم نجد شيئًا' },
@@ -113,5 +134,14 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     retakeBody: 'يرجى إعادة التقاط الصورة.',
     retakeTips: ['استخدم إضاءة جيدة وتجنب الانعكاس.', 'اجعل الملصق مسطّحًا.', 'اجعل قائمة المكوّنات تملأ الإطار.'],
     privacyLine: 'ملفك يبقى على هذا الهاتف. لا ننشئ حسابات ولا نحتفظ بالصور.',
+    uncertainHeadlineGeneric: 'قد يحتوي هذا المنتج على شيء ذي صلة بملفك.',
+    medicine: {
+      concernHeadline: 'مصدر قلق معروف، اسأل الصيدلي أو الطبيب',
+      noMatchHeadline: 'لم نتمكن من مطابقة هذا الدواء مع قواعدنا. اسأل الصيدلي أو الطبيب.',
+      noConcernHeadline: 'لم نجد ما يثير القلق في قواعدنا؛ هذا ليس موافقة',
+      notApproval: 'هذا ليس موافقة على تناول هذا الدواء. اسأل الصيدلي أو الطبيب.',
+      resultLabel: { known_concern: 'مصدر قلق معروف', no_match: 'لم تتم المطابقة', no_concern_found: 'لا يوجد ما يثير القلق' },
+      scope: 'بناءً على اسم الدواء والمادة الفعالة اللذين أمكن قراءتهما.',
+    },
   },
 };

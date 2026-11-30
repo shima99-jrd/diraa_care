@@ -3,7 +3,7 @@ import rulesJson from '../../data/rules.json';
 import { matchIngredients } from './match';
 import { parseRulesFile } from './schema';
 
-const rules = parseRulesFile(rulesJson).rules;
+const rules = parseRulesFile(rulesJson).rules.filter((r) => r.condition === 'g6pd');
 const run = (text: string, legible?: boolean) => matchIngredients(text, rules, { legible });
 
 // A realistic English label with no rule wording, long enough to count as a real read.

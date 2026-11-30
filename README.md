@@ -11,7 +11,7 @@ Names only; never put values in the repo, in chat or in docs.
 | `LABEL_API_KEY` | Key for the label-reading provider (Gemini key from Google AI Studio) |
 | `LABEL_API_BASE` | Provider base URL (see below) |
 | `LABEL_MODEL` | Optional. Vision-capable primary model; default `gemini-3.5-flash-lite` (see "Model and fallbacks") |
-| `LABEL_MODEL_FALLBACKS` | Optional. Fallback models in order; default `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` |
+| `LABEL_MODEL_FALLBACKS` | Optional. Fallback models in order; default `gemini-3.1-flash-lite,gemini-3.6-flash` |
 | `DATABASE_URL` | Hosted Postgres connection string (Phase 4) |
 | `REVIEWER_PASSWORD` | Demo-level password for the reviewer page (Phase 4) |
 | `SESSION_SECRET` | Signs the reviewer cookie (Phase 4) |
@@ -42,7 +42,7 @@ Put three product photos at `public/demo/hit.jpg`, `public/demo/ambiguous.jpg` a
 | Variable | Default |
 | --- | --- |
 | `LABEL_MODEL` | `gemini-3.5-flash-lite` |
-| `LABEL_MODEL_FALLBACKS` | `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` |
+| `LABEL_MODEL_FALLBACKS` | `gemini-3.1-flash-lite,gemini-3.6-flash` |
 
 If the primary returns 503 or 429, or times out, the server tries the fallbacks in order (write `none` to disable them) inside one total budget of `LABEL_TIME_BUDGET_MS` (default 25000 ms for the whole scan; the old name `LABEL_TIMEOUT_MS` still works), shared equally between the models still to try. A fast model is first on purpose: the next model in the chain also makes the second read of the double read (below). Model names can change; list the ones your key can use with the provider's models endpoint.
 
@@ -109,7 +109,7 @@ The app is a PWA: after **one visit online** the browser stores the app, so it o
    | `LABEL_API_KEY` | your Google AI Studio key |
    | `LABEL_API_BASE` | `https://generativelanguage.googleapis.com/v1beta/openai/` |
    | `LABEL_MODEL` | `gemini-3.5-flash-lite` (the code default; set it here only if you want to be explicit or to change it) |
-   | `LABEL_MODEL_FALLBACKS` | `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` (the code default); `none` turns fallbacks off |
+   | `LABEL_MODEL_FALLBACKS` | `gemini-3.1-flash-lite,gemini-3.6-flash` (the code default); `none` turns fallbacks off |
    | `LABEL_TIME_BUDGET_MS` | optional; default `25000` |
    | `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE` | optional (defaults 5 MB and 10 per minute) |
 

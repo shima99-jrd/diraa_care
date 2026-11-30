@@ -119,6 +119,9 @@ const WORDING_MEANING: Record<string, string> = {
   'فول سوداني': 'peanut (excluded: not fava)',
   'فول الصويا': 'soybean (excluded: not fava)',
   'فول صويا': 'soybean (excluded: not fava)',
+  'حليب': 'milk', 'لاكتوز': 'lactose', 'بيض': 'egg', 'مكسرات': 'nuts', 'لوز': 'almond', 'بندق': 'hazelnut', 'كاجو': 'cashew', 'بيكان': 'pecan',
+  'جوز البرازيل': 'Brazil nut', 'فستق حلبي': 'pistachio', 'مكاديميا': 'macadamia', 'قمح': 'wheat', 'صويا': 'soy', 'سمك': 'fish', 'أسماك': 'fish (plural)',
+  'قشريات': 'crustaceans', 'رخويات': 'molluscs', 'سمسم': 'sesame',
 };
 const MARKER_MEANING: Record<string, string> = { 'قد يحتوي': 'may contain', 'قد تحتوي': 'may contain (feminine form)', 'اثار من': 'traces of' };
 const PREFIX_MEANING: Record<string, string> = { 'وبال': 'and + with + the', 'وال': 'and + the', 'بال': 'with/in + the', 'لل': 'for + the', 'ال': 'the', 'و': 'and', 'ب': 'with / in', 'ل': 'for / to' };
@@ -147,6 +150,13 @@ export function collectRows(root = process.cwd()): Row[] {
     for (const v of r.exclusions.filter((x: any) => x.lang === 'ar')) {
       rows.push({ group: g, key: 'exclusion', ar: v.text, en: WORDING_MEANING[v.text] ?? '(add meaning)', where: 'Matching: phrase that must NOT trigger the fava rule' });
     }
+  }
+  const med = JSON.parse(readFileSync(join(root, 'data', 'medicine-rules.json'), 'utf8')).rules as Array<Record<string, any>>;
+  for (const r of med) {
+    const g = `Medicine rules (data/medicine-rules.json): ${r.id}`;
+    if (r.active_ingredient_ar) rows.push({ group: g, key: 'active_ingredient_ar', ar: r.active_ingredient_ar, en: r.active_ingredient_en, where: 'Not shown yet (the matched wording is shown instead)' });
+    rows.push({ group: g, key: 'explanation_ar', ar: r.explanation_ar, en: r.explanation_en, where: 'Medicine result card: reason text' });
+    for (const n of r.names.filter((x: any) => x.lang === 'ar')) rows.push({ group: g, key: 'name', ar: n.text, en: r.active_ingredient_en, where: 'Matching: Arabic name that counts as this medicine ingredient' });
   }
   for (const m of MAY_CONTAIN_MARKER_TEXT.filter(hasArabic)) rows.push({ group: 'Matching lists (src/engine/normalize.ts)', key: 'may-contain marker', ar: m, en: MARKER_MEANING[m] ?? '(add meaning)', where: 'Matching: starts the "may contain" part of a label' });
   for (const h of HEADER_WORD_LIST.filter(hasArabic)) rows.push({ group: 'Matching lists (src/engine/normalize.ts)', key: 'heading word', ar: h, en: 'ingredients', where: 'Matching: heading before the ingredient list, ignored' });

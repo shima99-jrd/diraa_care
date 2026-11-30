@@ -40,7 +40,7 @@ flowchart TD
 ### 1. Onboarding and profile pick (first launch only)
 - Language choice: "English" / "العربية". Sets `dir`.
 - Title: "What should we look for?"
-- Options: "G6PD deficiency" (selectable). "Food allergies" shown only in Phase 6, otherwise absent.
+- Options (checkboxes, at least one): "G6PD deficiency" (ticked by default) and the food allergens: milk, egg, peanut, tree nuts, wheat, soy, fish, shellfish, sesame. Stored on this device only. Only the ticked conditions are checked.
 - Privacy line: "Your profile stays on this phone. We don't make accounts and we don't keep photos."
 - Draft line (persistent footer): "Draft rules, pending specialist review"
 - Primary button: "Continue"
@@ -118,9 +118,12 @@ flowchart TD
 | Privacy line | ملفك يبقى على هذا الهاتف. لا ننشئ حسابات ولا نحتفظ بالصور. |
 | Medical note | هذا التطبيق للمعلومات فقط. للأسئلة الطبية اسأل الطبيب أو الصيدلي. |
 
-## Medicine states (Phase 6 only, if built)
-- Confirm screen: "We read this active ingredient: {name}. Is that right?" Buttons "Yes, that's right" / "No, let me correct it".
-- Outcome A: "Known concern. Ask a pharmacist or doctor."
-- Outcome B: "No concern found in our rules. This is not approval."
-- Demo entries carry the tag "Demo example, not a real recommendation".
-- No other medicine outcome exists.
+## Medicine states (built, final build 30 Nov 2026)
+- Entry: the Scan screen has "Check a medicine" (needs G6PD in the profile): photograph the name and active ingredient on the box or leaflet. The photo is read twice (server, `?kind=medicine`).
+- Unreadable photo: Retake screen, no result.
+- Confirm screen: "Is this what the pack says?" shows the text that was read; buttons "Yes, check our rules" / "Retake photo" / "Back". Nothing is matched before the user confirms.
+- Outcome A: "Known concern, ask a pharmacist or doctor" (a rule matches the profile; shows the matched wording, the explanation built from the source quote, evidence level, source link, draft badge).
+- Outcome B: "We could not match this medicine to our rules. Ask a pharmacist or doctor." (ingredient not in the table).
+- Outcome C: "No concern found in our rules; this is not approval" (two agreeing reads AND a table entry with no concern; the shipped table has none, so it does not occur yet). Always with "This is not approval to take this medicine."
+- A missing or unreadable second read: Retake.
+- No other medicine outcome exists. Never "OK", "fine" or "allowed".

@@ -11,7 +11,7 @@ describe('data/rules.json', () => {
   it('validates', () => expect(RulesFileSchema.safeParse(rulesJson).success).toBe(true));
 
   it('contains exactly the rules and wordings in docs/RULES_SOURCE.md, nothing else', () => {
-    expect(file.rules.map((r) => r.id)).toEqual(['g6pd-fava', 'g6pd-legume-unspecified', 'g6pd-chickpea']);
+    expect(file.rules.map((r) => r.id)).toEqual(['g6pd-fava', 'g6pd-legume-unspecified', 'g6pd-chickpea', ...['milk', 'egg', 'peanut', 'tree_nuts', 'wheat', 'soy', 'fish', 'shellfish', 'sesame'].map((a) => `allergy-${a}`)]);
     const words = (id: string) => file.rules.find((r) => r.id === id)!.variants.map((v) => v.text);
     expect(words('g6pd-fava')).toEqual(['fava', 'faba bean', 'broad bean', 'Vicia faba', 'fava flour', 'fava protein', 'فول', 'فول عريض', 'باقلاء']);
     expect(words('g6pd-legume-unspecified')).toEqual(['legume flour', 'legume protein', 'pulse flour', 'vegetable protein', 'دقيق البقوليات']);
@@ -26,10 +26,10 @@ describe('data/rules.json', () => {
     }
   });
 
-  it('founder-supplied explanation text is stored exactly, and still a draft (Arabic needs native review)', () => {
+  it('founder-supplied text is stored exactly (chickpea, legume); the fava explanation is built from the MedlinePlus quote; all drafts', () => {
     const [fava, legume, chickpea] = file.rules;
-    expect(fava.explanation_en).toBe('Fava (broad) beans are a well-established trigger of red blood cell breakdown in people with G6PD deficiency.');
-    expect(fava.explanation_ar).toBe('يُعد الفول (الفول العريض والباقلاء) من المحفزات المعروفة لتكسّر خلايا الدم الحمراء لدى المصابين بنقص إنزيم G6PD.');
+    expect(fava.explanation_en).toBe(`MedlinePlus Genetics says: “${fava.source_quote}”`);
+    expect(fava.explanation_ar).toContain('MedlinePlus');
     expect(chickpea.explanation_en).toBe('Some local advice suggests caution with chickpeas for G6PD deficiency, but the evidence is limited or conflicting.');
     expect(chickpea.explanation_ar).toBe('تنصح بعض الإرشادات المحلية بالحذر من الحمص لدى المصابين بنقص إنزيم G6PD، لكن الأدلة محدودة أو متضاربة.');
     // no other explanation text was written
@@ -42,8 +42,9 @@ describe('data/rules.json', () => {
 
   it('fava and chickpea sources and evidence match RULES_SOURCE.md', () => {
     const fava = file.rules[0];
-    expect(fava.source_name).toBe('MedlinePlus'); // verified link to be pasted by the founder later; source_url stays null
-    expect(fava.source_url).toBeNull();
+    expect(fava.source_name).toBe('MedlinePlus Genetics: Glucose-6-phosphate dehydrogenase deficiency');
+    expect(fava.source_url).toBe('https://medlineplus.gov/genetics/condition/glucose-6-phosphate-dehydrogenase-deficiency/'); // the page that was actually opened (30 Nov 2026)
+    expect(fava.source_quote).toBe('Hemolytic anemia can also occur after eating fava beans or inhaling pollen from fava plants (a reaction called favism).');
     expect(fava.evidence_level).toBe('Established');
     expect(fava.grade).toBe('alert');
     expect(file.rules[2]).toMatchObject({ source_name: 'source to be supplied', evidence_level: 'Limited or conflicting', grade: 'uncertain' });

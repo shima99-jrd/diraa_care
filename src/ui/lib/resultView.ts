@@ -18,6 +18,8 @@ export interface RuleView {
   labelLimit: boolean;
   mayContain: boolean;
   unclearWording: boolean;
+  /** The rule's condition ("g6pd", "allergy:milk"). */
+  condition: string;
 }
 
 export interface ResultView {
@@ -60,6 +62,7 @@ export function buildResultView(result: MatchResult, rules: Rule[], lang: Lang):
         labelLimit: labelAmbiguity,
         mayContain: true,
         unclearWording: false,
+        condition: rule.condition,
       };
       grouped.set(rule.id, v);
     }
@@ -81,4 +84,41 @@ export function buildResultView(result: MatchResult, rules: Rule[], lang: Lang):
 
   const list = [...grouped.values()].sort((a, b) => (a.grade === b.grade ? 0 : a.grade === 'alert' ? -1 : 1));
   return { outcome: result.outcome, rules: list, draft: result.draftRules };
+}
+
+// ---- Medicine check ----
+import type { MedicineResult } from '../../engine/medicine';
+import type { MedicineRule } from '../../engine/medicineSchema';
+
+export interface MedicineView {
+  outcome: 'known_concern' | 'no_match' | 'no_concern_found';
+  rules: RuleView[];
+  draft: boolean;
+}
+
+/** Cards for the medicine rules that matched. Text comes from the rule fields only (never from model output). */
+export function buildMedicineView(result: MedicineResult, rules: MedicineRule[], lang: Lang): MedicineView | null {
+  if (result.outcome === 'retake') return null;
+  const s = safetyStrings[lang];
+  const byId = new Map(rules.map((r) => [r.id, r]));
+  const cards: RuleView[] = [];
+  for (const id of result.ruleIds) {
+    const r = byId.get(id);
+    if (!r) continue;
+    const sourceMissing = isPlaceholder(r.source_name);
+    const explanation = lang === 'ar' ? r.explanation_ar : r.explanation_en;
+    cards.push({
+      ruleId: r.id,
+      grade: 'alert',
+      matchedTexts: result.matchedTexts,
+      reasons: [isPlaceholder(explanation) ? s.explanationPending : explanation],
+      evidence: { level: s.evidenceLevels[r.evidence_level as Exclude<Rule['evidence_level'], 'Not applicable'>], raw: r.evidence_level },
+      source: { name: sourceMissing ? s.sourceToBeSupplied : r.source_name, url: r.source_url, linkToBeConfirmed: !sourceMissing && !r.source_url, toBeSupplied: sourceMissing },
+      labelLimit: false,
+      mayContain: false,
+      unclearWording: false,
+      condition: r.condition,
+    });
+  }
+  return { outcome: result.outcome, rules: cards, draft: result.draftRules };
 }

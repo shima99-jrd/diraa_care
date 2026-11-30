@@ -5,7 +5,7 @@ import { combineReads, readAgreement } from './doubleRead';
 import { parseRulesFile } from './schema';
 import { similarity } from './similarity';
 
-const rules = parseRulesFile(rulesJson).rules;
+const rules = parseRulesFile(rulesJson).rules.filter((r) => r.condition === 'g6pd');
 const EN = 'Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.';
 const AR = 'دقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص الشعير، نكهة طبيعية.';
 const read = (text: string, legible = true) => ({ text, legible });

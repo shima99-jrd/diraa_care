@@ -4,7 +4,7 @@ import { matchIngredients } from '../../engine/match';
 import { JPEG_QUALITY, MAX_DIMENSION, targetSize } from './image';
 import { readLabelRequest } from './readLabelClient';
 import { buildResultView } from './resultView';
-import { bundledRules } from './rules';
+import { g6pdRules } from './rules';
 
 describe('downscale target size', () => {
   it('proposed limits: longest side 1600 px, JPEG quality 0.82', () => {
@@ -56,18 +56,18 @@ describe('readLabelRequest', () => {
 
 describe('result view-model', () => {
   const EN = 'Ingredients: sugar, cocoa butter, skimmed milk powder, emulsifier, vanilla extract, salt';
-  it('retake has no view', () => expect(buildResultView(matchIngredients('', bundledRules), bundledRules, 'en')).toBeNull());
+  it('retake has no view', () => expect(buildResultView(matchIngredients('', g6pdRules), g6pdRules, 'en')).toBeNull());
   it('groups several wordings of one rule into one card, Alert before Uncertain', () => {
-    const v = buildResultView(matchIngredients(`${EN}, chickpea, fava flour, broad beans`, bundledRules, { legible: true }), bundledRules, 'en')!;
+    const v = buildResultView(matchIngredients(`${EN}, chickpea, fava flour, broad beans`, g6pdRules, { legible: true }), g6pdRules, 'en')!;
     expect(v.rules.map((r) => r.ruleId)).toEqual(['g6pd-fava', 'g6pd-chickpea']);
     expect(v.rules[0].matchedTexts).toEqual(['fava flour', 'broad beans']);
   });
   it('placeholder text is never shown to the user', () => {
-    const v = buildResultView(matchIngredients(`${EN}, legume flour`, bundledRules, { legible: true }), bundledRules, 'en')!;
+    const v = buildResultView(matchIngredients(`${EN}, legume flour`, g6pdRules, { legible: true }), g6pdRules, 'en')!;
     const shown = JSON.stringify(v);
     expect(shown).not.toMatch(/to be supplied by founder|source to be supplied|None \(a limit/);
   });
   it('draft flag is true while any rule is a draft', () => {
-    expect(buildResultView(matchIngredients(EN, bundledRules, { legible: true }), bundledRules, 'en')!.draft).toBe(true);
+    expect(buildResultView(matchIngredients(EN, g6pdRules, { legible: true }), g6pdRules, 'en')!.draft).toBe(true);
   });
 });

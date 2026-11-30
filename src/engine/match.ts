@@ -166,11 +166,17 @@ export function matchIngredients(text: string, rules: Rule[], opts: { legible?: 
   const { main, mayContain } = splitLabel(text);
   const matches: RuleMatch[] = [];
   const excluded: ExcludedMatch[] = [];
+  // Each condition (g6pd, allergy:peanut, ...) is matched on its own: one condition's exclusions
+  // (for example fava excluding Arabic "peanut") must never hide another condition's match.
+  const groups = new Map<string, Rule[]>();
+  for (const r of rules) groups.set(r.condition, [...(groups.get(r.condition) ?? []), r]);
   for (const [items, isMay] of [[main, false], [mayContain, true]] as const) {
     for (const item of items) {
-      const r = matchItem(item, rules, isMay);
-      matches.push(...r.matches);
-      excluded.push(...r.excluded);
+      for (const group of groups.values()) {
+        const r = matchItem(item, group, isMay);
+        matches.push(...r.matches);
+        excluded.push(...r.excluded);
+      }
     }
   }
 

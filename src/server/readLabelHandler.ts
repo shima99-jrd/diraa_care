@@ -125,7 +125,10 @@ export async function handleReadLabel(req: Request, deps: Deps): Promise<Respons
 
   try {
     stats.providerCalls += 1;
-    const { result, model: used, verify } = await readLabelVerified({ bytes, mimeType: real }, cfg, deps.rules ?? serverRules, deps.fetchImpl, Date.now, (a) => attempts.push(a));
+    // ?kind=medicine reads a medicine box or leaflet (name and active ingredient only). Both kinds are read twice
+    // on every legible scan, because the server never sees the profile (see verifiedRead.ts).
+    const medicine = new URL(req.url).searchParams.get('kind') === 'medicine';
+    const { result, model: used, verify } = await readLabelVerified({ bytes, mimeType: real }, cfg, deps.rules ?? serverRules, deps.fetchImpl, Date.now, (a) => attempts.push(a), undefined, { medicine, verifyAlways: true });
     model = used; // log which model actually answered (never sent to the client)
     reads = verify === undefined ? 1 : 2;
     // Response is { text, legible } whatever the label said, plus verify (the second read, or null if it

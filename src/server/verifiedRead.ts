@@ -19,7 +19,7 @@
 import { matchIngredients } from '../engine/match.js';
 import type { Rule } from '../engine/schema.js';
 import type { ServerConfig } from './config.js';
-import { ProviderError, readLabel, readLabelChain, SECOND_PASS_PROMPT, type Attempt, type ImageMime, type ReadResult } from './labelProvider.js';
+import { MEDICINE_PROMPT, MEDICINE_SECOND_PASS_PROMPT, ProviderError, readLabel, readLabelChain, SECOND_PASS_PROMPT, type Attempt, type ImageMime, type ReadResult } from './labelProvider.js';
 import { stats } from './rateLimit.js';
 
 /** Below this much remaining time the second read is not attempted (it would only time out). */
@@ -131,13 +131,21 @@ export async function readLabelVerified(
   now: () => number = Date.now,
   onAttempt?: (a: PassAttempt) => void,
   hedgeMs: number = SECOND_READ_HEDGE_MS,
+  opts: { medicine?: boolean; verifyAlways?: boolean } = {},
 ): Promise<VerifiedRead> {
   const deadline = now() + cfg.timeoutMs;
   const rec = (pass: 1 | 2) => (a: Attempt) => onAttempt?.({ pass, ...a });
-  const first = await readLabelChain(image, cfg, fetchImpl, now, rec(1)); // throws ProviderError: handled by the caller
+  const basePrompt = opts.medicine ? MEDICINE_PROMPT : undefined;
+  const altPromptText = opts.medicine ? MEDICINE_SECOND_PASS_PROMPT : SECOND_PASS_PROMPT;
+  const first = await readLabelChain(image, cfg, fetchImpl, now, rec(1), basePrompt); // throws ProviderError: handled by the caller
   if (!first.result.legible) return { result: first.result, model: first.model };
-  const m1 = matchIngredients(first.result.text, rules, { legible: true });
-  if (m1.outcome !== 'nothing_found') return { result: first.result, model: first.model };
+  // The server never sees the user's profile, so it cannot know which rules apply to this user. For a food label
+  // it therefore makes the second read on every legible scan (verifyAlways), and the browser decides, with the
+  // profile's rules, whether the second read is needed. A medicine is always read twice.
+  if (!opts.medicine && !opts.verifyAlways) {
+    const m1 = matchIngredients(first.result.text, rules, { legible: true });
+    if (m1.outcome !== 'nothing_found') return { result: first.result, model: first.model };
+  }
 
   // Nothing found in the first read: a second read is required.
   const remaining = deadline - now();
@@ -150,8 +158,9 @@ export async function readLabelVerified(
   const i = Math.max(0, models.indexOf(first.model));
   const others = [...models.slice(i + 1), ...models.slice(0, i)]; // next model first
   // Next model first (most independent), then the same model with a different prompt (fast and steady), then the rest.
-  const altPrompt: Candidate = { model: first.model, prompt: SECOND_PASS_PROMPT };
-  const candidates: Candidate[] = others.length > 0 ? [{ model: others[0] }, altPrompt, ...others.slice(1).map((model) => ({ model }))] : [altPrompt];
+  const altPrompt: Candidate = { model: first.model, prompt: altPromptText };
+  const other = (model: string): Candidate => ({ model, prompt: basePrompt });
+  const candidates: Candidate[] = others.length > 0 ? [other(others[0]), altPrompt, ...others.slice(1).map(other)] : [altPrompt];
 
   const second = await hedgedRead(image, cfg, candidates, remaining, fetchImpl, now, rec(2), hedgeMs);
   if (!second) return { result: first.result, model: first.model, verify: null };

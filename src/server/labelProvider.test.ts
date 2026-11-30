@@ -45,8 +45,8 @@ describe('config', () => {
   });
   it('fallbacks: default list, custom list, "none", duplicates and the primary removed', () => {
     const base = { LABEL_API_KEY: 'k', LABEL_API_BASE: 'https://p.test/v1', LABEL_MODEL: 'primary' };
-    expect(loadConfig(base).fallbacks).toEqual(['gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash']);
-    expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: '  ' }).fallbacks).toEqual(['gemini-3.1-flash-lite', 'gemini-3.6-flash', 'gemini-3.8-flash']);
+    expect(loadConfig(base).fallbacks).toEqual(['gemini-3.1-flash-lite', 'gemini-3.6-flash']);
+    expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: '  ' }).fallbacks).toEqual(['gemini-3.1-flash-lite', 'gemini-3.6-flash']);
     expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: 'a, b ,a,primary' }).fallbacks).toEqual(['a', 'b']);
     expect(loadConfig({ ...base, LABEL_MODEL_FALLBACKS: 'none' }).fallbacks).toEqual([]);
   });

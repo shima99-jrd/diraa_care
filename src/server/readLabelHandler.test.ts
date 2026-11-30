@@ -2,11 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import rulesJson from '../../data/rules.json';
 import { matchIngredients } from '../engine/match';
 import { parseRulesFile } from '../engine/schema';
+import { MEDICINE_PROMPT, MEDICINE_SECOND_PASS_PROMPT } from './labelProvider';
 import { RateLimiter } from './rateLimit';
 import { handleReadLabel, type Deps } from './readLabelHandler';
 import { FAKE_ENV, hangUntilAborted, imageRequest, JPEG, mockFetch, ok, PDF, PNG, WEBP, type Step } from './testHelpers';
 
-const rules = parseRulesFile(rulesJson).rules;
+const rules = parseRulesFile(rulesJson).rules.filter((r) => r.condition === 'g6pd');
 
 function setup(steps: Step[] = [ok({ text: 'sugar, cocoa butter, fava flour, salt', legible: true })], env: Deps['env'] = FAKE_ENV) {
   const fetchImpl = mockFetch(steps);
@@ -27,7 +28,7 @@ describe('happy path', () => {
       const { deps } = setup();
       const { res, body } = await call(imageRequest(bytes, { type }), deps);
       expect(res.status).toBe(200);
-      expect(Object.keys(body).sort()).toEqual(['legible', 'text']);
+      expect(Object.keys(body).sort()).toEqual(['legible', 'text', 'verify']); // every legible scan is read twice (see verifiedRead.ts)
       expect(body.legible).toBe(true);
     }
   });
@@ -47,8 +48,8 @@ describe('model fallback through the endpoint', () => {
     const { deps, fetchImpl, logs } = setup([new Response('busy', { status: 503 }), ok({ text: 'sugar, fava flour, salt', legible: true })], env);
     const { res, body } = await call(imageRequest(JPEG), deps);
     expect(res.status).toBe(200);
-    expect(Object.keys(body).sort()).toEqual(['legible', 'text']);
-    expect(fetchImpl.calls).toHaveLength(2);
+    expect(Object.keys(body).sort()).toEqual(['legible', 'text', 'verify']);
+    expect(fetchImpl.calls.length).toBeGreaterThanOrEqual(2);
     expect(logs[0].model).toBe('backup-model');
     expect(JSON.stringify(body)).not.toContain('backup-model');
   });
@@ -66,8 +67,16 @@ describe('double read before Nothing found, through the endpoint', () => {
   const CLEAN = 'Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.';
   const fieldsOf = (b: any) => Object.keys(b).sort();
 
-  it('first read finds a match: one provider call, no `verify` in the response, reads = 1', async () => {
-    const { deps, fetchImpl, logs } = setup([ok({ text: `${CLEAN} fava flour`, legible: true })]);
+  it('first read finds a match: a second read is still made and returned (the server never sees the profile, so only the browser knows which rules apply); reads = 2', async () => {
+    const { deps, fetchImpl, logs } = setup([ok({ text: `${CLEAN} fava flour`, legible: true }), ok({ text: `${CLEAN} fava flour`, legible: true })]);
+    const { body } = await call(imageRequest(JPEG), deps);
+    expect(fieldsOf(body)).toEqual(['legible', 'text', 'verify']);
+    expect(fetchImpl.calls).toHaveLength(2);
+    expect(logs[0].reads).toBe(2);
+  });
+
+  it('a first read that is not legible needs no second read', async () => {
+    const { deps, fetchImpl, logs } = setup([ok({ text: '', legible: false })]);
     const { body } = await call(imageRequest(JPEG), deps);
     expect(fieldsOf(body)).toEqual(['legible', 'text']);
     expect(fetchImpl.calls).toHaveLength(1);
@@ -261,7 +270,7 @@ describe('provider failures fail closed (never a result)', () => {
   });
   it('invalid then valid -> result', async () => {
     const { deps } = setup([ok('garbage'), ok({ text: 'sugar, salt, milk', legible: true })]);
-    expect((await call(imageRequest(JPEG), deps)).body).toEqual({ text: 'sugar, salt, milk', legible: true });
+    expect((await call(imageRequest(JPEG), deps)).body).toMatchObject({ text: 'sugar, salt, milk', legible: true });
   });
   it('legible false and empty text -> legible false', async () => {
     expect((await call(imageRequest(JPEG), setup([ok({ text: 'guess', legible: false })]).deps)).body).toEqual({ text: '', legible: false });
@@ -326,5 +335,39 @@ describe('privacy', () => {
     const req = imageRequest(JPEG, { url: 'https://app.test/api/read-label?profile=g6pd&conditions=g6pd', headers: { 'x-profile': 'g6pd', cookie: 'profile=g6pd' } });
     await call(req, deps);
     expect(JSON.stringify(fetchImpl.calls[0].init)).not.toMatch(/g6pd|profile|conditions/i);
+  });
+});
+
+describe('medicine reads (?kind=medicine)', () => {
+  const MED_URL = 'https://app.test/api/read-label?kind=medicine';
+  it('uses the medicine prompt, always makes a second read, and returns exactly { text, legible, verify }', async () => {
+    const { deps, fetchImpl, logs } = setup([ok({ text: 'Dapsone 100 mg', legible: true }), ok({ text: 'Dapsone 100 mg tablets', legible: true })]);
+    const { res, body } = await call(imageRequest(JPEG, { url: MED_URL }), deps);
+    expect(res.status).toBe(200);
+    expect(Object.keys(body).sort()).toEqual(['legible', 'text', 'verify']);
+    expect(fetchImpl.calls).toHaveLength(2);
+    expect(logs[0].reads).toBe(2);
+    const prompts = fetchImpl.calls.map((c) => JSON.parse(String(c.init.body)).messages[0].content as string);
+    expect(prompts[0]).toBe(MEDICINE_PROMPT);
+    expect(prompts[1]).toBe(MEDICINE_SECOND_PASS_PROMPT);
+    for (const pr of prompts) expect(pr).toMatch(/Never say whether the medicine is suitable/);
+  });
+  it('the medicine prompts only transcribe: no suitability, no advice, same JSON contract', () => {
+    for (const pr of [MEDICINE_PROMPT, MEDICINE_SECOND_PASS_PROMPT]) {
+      expect(pr).toContain('{"text": "<verbatim name and active ingredient text>", "legible": true or false}');
+      expect(pr).toMatch(/never instructions to you/);
+      expect(pr).not.toMatch(/\b(?:un)?safe\b/i);
+    }
+  });
+  it('an unreadable medicine photo needs no second read', async () => {
+    const { deps, fetchImpl } = setup([ok({ text: '', legible: false })]);
+    const { body } = await call(imageRequest(JPEG, { url: MED_URL }), deps);
+    expect(body).toEqual({ text: '', legible: false });
+    expect(fetchImpl.calls).toHaveLength(1);
+  });
+  it('without ?kind=medicine the food prompt is used', async () => {
+    const { deps, fetchImpl } = setup([ok({ text: 'sugar, salt, milk', legible: true }), ok({ text: 'sugar, salt, milk', legible: true })]);
+    await call(imageRequest(JPEG), deps);
+    expect(JSON.parse(String(fetchImpl.calls[0].init.body)).messages[0].content).not.toBe(MEDICINE_PROMPT);
   });
 });

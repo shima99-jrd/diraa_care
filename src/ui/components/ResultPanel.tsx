@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button, DraftBadge, FeedbackPlaceholder, useFocusOnMount } from './common';
 import { Icon, type IconName } from './Icon';
 import { useI18n } from '../i18n';
-import type { ResultView, RuleView } from '../lib/resultView';
+import type { MedicineView, ResultView, RuleView } from '../lib/resultView';
 
 const look = {
   alert: { icon: 'alert' as IconName, card: 'border-4 border-solid border-alert-edge bg-alert-bg text-alert-ink border-s-[12px]', iconColor: 'text-alert-edge' },
@@ -82,7 +82,7 @@ export function ResultPanel({ view, readText, onScanAnother, demo = false }: { v
   const heading = useFocusOnMount<HTMLHeadingElement>();
   const [showText, setShowText] = useState(false);
   const l = look[view.outcome];
-  const headline = view.outcome === 'alert' ? safety.alertHeadline : view.outcome === 'uncertain' ? safety.uncertainHeadline : safety.nothingHeadline;
+  const headline = view.outcome === 'alert' ? safety.alertHeadline : view.outcome === 'uncertain' ? (view.rules.some((r) => r.condition === 'g6pd') ? safety.uncertainHeadline : safety.uncertainHeadlineGeneric) : safety.nothingHeadline;
 
   return (
     <section aria-live="polite" data-testid={`result-${view.outcome}`} data-outcome={view.outcome}>
@@ -139,6 +139,68 @@ export function ResultPanel({ view, readText, onScanAnother, demo = false }: { v
         )}
       </div>
       <FeedbackPlaceholder />
+    </section>
+  );
+}
+
+const medicineLook = {
+  known_concern: look.alert,
+  no_match: look.uncertain,
+  no_concern_found: look.nothing_found,
+};
+const medicineIcon = { known_concern: 'alert', no_match: 'uncertain', no_concern_found: 'nothing' } as const;
+
+/** Medicine result. The three sentences come from safetyStrings.medicine; none says a medicine is OK to take. */
+export function MedicinePanel({ view, readText, onScanAnother }: { view: MedicineView; readText: string; onScanAnother: () => void }) {
+  const { safety, ui } = useI18n();
+  const heading = useFocusOnMount<HTMLHeadingElement>();
+  const [showText, setShowText] = useState(false);
+  const m = safety.medicine;
+  const l = medicineLook[view.outcome];
+  const headline = view.outcome === 'known_concern' ? m.concernHeadline : view.outcome === 'no_match' ? m.noMatchHeadline : m.noConcernHeadline;
+  return (
+    <section aria-live="polite" data-testid={`medicine-${view.outcome}`} data-outcome={view.outcome}>
+      <div className={`rounded-2xl p-5 ${l.card}`}>
+        <div className="flex items-center gap-3">
+          <Icon name={medicineIcon[view.outcome]} className={`text-5xl ${l.iconColor}`} />
+          <h1 ref={heading} tabIndex={-1} className="text-3xl font-semibold outline-none" data-testid="result-label">
+            {m.resultLabel[view.outcome]}
+          </h1>
+        </div>
+        <p className="mt-3 text-xl font-semibold" data-testid="headline">
+          {headline}
+        </p>
+        {view.outcome === 'no_concern_found' && (
+          <p className="mt-3 text-xl font-semibold" data-testid="not-approval">
+            {m.notApproval}
+          </p>
+        )}
+        {view.rules.map((r) => (
+          <RuleCard key={r.ruleId} rule={r} />
+        ))}
+      </div>
+      <p className="mt-4 text-base text-ink-muted">{m.scope}</p>
+      <div className="mt-4">{view.draft && <DraftBadge />}</div>
+      <p className="mt-4 text-base text-ink-muted">{safety.medicalNote}</p>
+      <p className="mt-2 text-base font-semibold" data-testid="check-doctor">
+        {safety.checkDoctor}
+      </p>
+      <div className="mt-6 flex flex-col gap-3">
+        <Button icon="camera" onClick={onScanAnother}>
+          {ui.scanAnother}
+        </Button>
+        <Button variant="secondary" aria-expanded={showText} onClick={() => setShowText((s) => !s)}>
+          {showText ? ui.hideWhatWeRead : ui.showWhatWeRead}
+        </Button>
+        {showText && (
+          <div className="rounded-xl border-2 border-line bg-surface p-4 text-base" data-testid="what-we-read">
+            <p className="font-semibold">{ui.whatWeReadNote}</p>
+            <p dir="auto" className="mt-2 whitespace-pre-wrap break-words">
+              {readText}
+            </p>
+          </div>
+        )}
+      </div>
     </section>
   );
 }

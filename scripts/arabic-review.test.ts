@@ -28,6 +28,11 @@ describe('docs/ARABIC_REVIEW.md', () => {
       for (const f of [r.explanation_ar, r.uncertain_reason_ar, r.ingredient_ar]) if (f && /[؀-ۿ]/.test(f)) all.push(f);
       for (const v of [...r.variants, ...r.exclusions]) if (v.lang === 'ar') all.push(v.text);
     }
+    const med = JSON.parse(readFileSync(join(__dirname, '..', 'data', 'medicine-rules.json'), 'utf8')).rules;
+    for (const r of med) {
+      all.push(r.explanation_ar, r.active_ingredient_ar);
+      for (const n of r.names) if (n.lang === 'ar') all.push(n.text);
+    }
     expect(all.length).toBeGreaterThan(80);
     for (const s of all) expect(doc, s).toContain(esc(s));
   });

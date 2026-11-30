@@ -11,7 +11,7 @@ import App, { type Services } from './App';
 import { bundledDemo, DemoFileSchema, type DemoExample } from './lib/demo';
 import { PROFILE_KEY } from './lib/profile';
 import type { ReadOutcome } from './lib/readLabelClient';
-import { bundledRules } from './lib/rules';
+import { bundledMedicineRules, bundledRules, g6pdRules } from './lib/rules';
 import demoJson from '../../data/demo-results.json';
 
 const EN = 'Ingredients: sugar, cocoa butter, skimmed milk powder, emulsifier, vanilla extract, salt';
@@ -24,7 +24,7 @@ const FIXTURES: DemoExample[] = [
 
 const ok = (text: string, legible = true): ReadOutcome => ({ ok: true, text, legible });
 function services(read: (b: Blob, s: AbortSignal) => Promise<ReadOutcome>, demo: DemoExample[] = FIXTURES): Services {
-  return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules, demo };
+  return { downscale: async (f) => new Blob([await f.arrayBuffer()], { type: 'image/jpeg' }), readLabel: vi.fn(read), rules: bundledRules, medicineRules: bundledMedicineRules, demo };
 }
 const photo = () => new File([new Uint8Array([0xff, 0xd8, 0xff])], 'label.jpg', { type: 'image/jpeg' });
 const pick = () => fireEvent.change(document.querySelectorAll<HTMLInputElement>('input[type=file]')[1], { target: { files: [photo()] } });
@@ -65,7 +65,7 @@ for (const lang of ['en', 'ar'] as const) {
       const expected = ['alert', 'uncertain', 'nothing_found'];
       FIXTURES.forEach((ex, i) => {
         // what the engine says, independent of the UI
-        expect(combineReads({ text: ex.text, legible: true }, ex.verify_text ? { text: ex.verify_text, legible: true } : undefined, bundledRules).outcome).toBe(expected[i]);
+        expect(combineReads({ text: ex.text, legible: true }, ex.verify_text ? { text: ex.verify_text, legible: true } : undefined, g6pdRules).outcome).toBe(expected[i]);
         const r = render(<App services={services(async () => ok(EN))} />);
         fireEvent.click(screen.getByText(ui.tryDemo));
         fireEvent.click(screen.getByText(`${ui.demoProduct} ${i + 1}`));
@@ -175,7 +175,7 @@ describe('generated demo data (data/demo-results.json)', () => {
   it.skipIf(!generated)('the engine reproduces every saved outcome from the saved text', () => {
     for (const ex of bundledDemo) {
       const verify = ex.verify_text ? { text: ex.verify_text, legible: true } : undefined;
-      expect(combineReads({ text: ex.text, legible: true }, verify, bundledRules).outcome, ex.id).toBe(ex.engine_outcome);
+      expect(combineReads({ text: ex.text, legible: true }, verify, g6pdRules).outcome, ex.id).toBe(ex.engine_outcome);
     }
   });
   it.skipIf(!generated)('the Nothing found example carries a saved second read that agrees with the first', () => {

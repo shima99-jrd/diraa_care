@@ -2,7 +2,7 @@
 // Required: LABEL_API_KEY, LABEL_API_BASE.
 // Optional (code defaults below; a value set in the environment, for example in the Vercel project settings, overrides them):
 //           LABEL_MODEL (default "gemini-3.5-flash-lite"),
-//           LABEL_MODEL_FALLBACKS (default "gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash"; "none" disables),
+//           LABEL_MODEL_FALLBACKS (default "gemini-3.1-flash-lite,gemini-3.6-flash"; "none" disables),
 //           LABEL_TIME_BUDGET_MS (TOTAL time budget per read, default 25000; LABEL_TIMEOUT_MS is accepted as an old name),
 //           LABEL_MAX_IMAGE_BYTES (default 5 MB),
 //           RATE_LIMIT_PER_MINUTE (default 10).
@@ -23,7 +23,7 @@ export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
  *  A FAST model goes first: the next model in the chain also makes the second read of the double read
  *  before "Nothing found", which happens on most scans.
  *  LABEL_MODEL_FALLBACKS: comma-separated; unset or blank = this default; "none" = no fallbacks. */
-export const DEFAULT_FALLBACKS = 'gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash';
+export const DEFAULT_FALLBACKS = 'gemini-3.1-flash-lite,gemini-3.6-flash';
 
 export interface ServerConfig {
   apiKey: string;

@@ -22,7 +22,7 @@ Demo path total: about 7:15 including the scaffold. With Phase 4: about 9:45. Th
 
 **Git rule (every phase):** commit locally at the end of each phase; push to `https://github.com/shima99-jrd/diraa_care.git` after `git status` confirms no `.env` file, no API key and no personal photo is staged; pull and merge if the remote has commits; never force-push; ask the owner on a conflict.
 
-**Model (current defaults in code):** `LABEL_MODEL=gemini-3.5-flash-lite`, `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash`; the demo script reports clearly if the model name is rejected.
+**Model (current defaults in code):** `LABEL_MODEL=gemini-3.5-flash-lite`, `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash`; the demo script reports clearly if the model name is rejected.
 
 ## Phase 0: Setup (scaffold 0:30)
 
@@ -77,10 +77,10 @@ Tasks: 3 real products (one Alert, one Uncertain, one Nothing found) with cached
 Files: `data/demo-results.json`, `public/demo/*`, `src/screens/DemoList.tsx`, `tests/offline-demo.test.ts` (or Playwright), `screenshots/`.
 Acceptance: offline test passes; airplane mode shows the 3 results; live scan works on all 3 products; hand-check log shows no missed fava variant.
 
-## Phase 7 (optional): Allergy profile, then one medicine demo entry (1:15)
+## Phase 7: Allergy profile and medicine check (built in the final build, 30 Nov 2026; see TRD section 4f)
 
 Allergen picker on the same engine (names and sources from the owner); then, only if time remains, one medicine demo entry from the owner, labelled "Demo example, not a real recommendation", with ingredient confirmation and the two permitted outcome texts.
-Acceptance: medicine strings pass a dedicated test (no "OK to take" wording); entry visibly marked demo.
+Built: allergen picker (9 allergens, rules from EU 1169/2011 Annex II), medicine check (8 CPIC entries, all draft, three outcomes, user confirms the read text). Acceptance met: medicine strings pass a dedicated test (no "OK to take" wording). Decision: no database (profile in localStorage only); Phase 4 stays unbuilt.
 
 ## Phase 8: After the hackathon
 

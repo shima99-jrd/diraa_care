@@ -16,12 +16,12 @@ const Body = z.object({
 /** Client-side limit; the server has its own total budget (25 s by default). */
 export const CLIENT_TIMEOUT_MS = 35_000;
 
-export async function readLabelRequest(blob: Blob, signal: AbortSignal, fetchImpl: typeof fetch = fetch): Promise<ReadOutcome> {
+export async function readLabelRequest(blob: Blob, signal: AbortSignal, fetchImpl: typeof fetch = fetch, kind: 'food' | 'medicine' = 'food'): Promise<ReadOutcome> {
   const timeout = AbortSignal.timeout(CLIENT_TIMEOUT_MS);
   const combined = AbortSignal.any([signal, timeout]);
   let res: Response;
   try {
-    res = await fetchImpl('/api/read-label', {
+    res = await fetchImpl(kind === 'medicine' ? '/api/read-label?kind=medicine' : '/api/read-label', {
       method: 'POST',
       headers: { 'content-type': blob.type || 'image/jpeg' },
       body: blob,

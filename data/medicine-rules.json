@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "rules_version": 1,
+  "rules": [
+    {
+      "id": "g6pd-med-dapsone",
+      "condition": "g6pd",
+      "active_ingredient_en": "dapsone",
+      "active_ingredient_ar": "دابسون",
+      "names": [
+        {
+          "text": "dapsone",
+          "lang": "en"
+        },
+        {
+          "text": "دابسون",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “dapsone and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «دابسون وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … dapsone and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-methylene-blue",
+      "condition": "g6pd",
+      "active_ingredient_en": "methylene blue",
+      "active_ingredient_ar": "أزرق الميثيلين",
+      "names": [
+        {
+          "text": "methylene blue",
+          "lang": "en"
+        },
+        {
+          "text": "أزرق الميثيلين",
+          "lang": "ar",
+          "needs_native_review": true
+        },
+        {
+          "text": "ميثيلين بلو",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “methylene blue and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق الميثيلين وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … methylene blue and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-nitrofurantoin",
+      "condition": "g6pd",
+      "active_ingredient_en": "nitrofurantoin",
+      "active_ingredient_ar": "نيتروفورانتوين",
+      "names": [
+        {
+          "text": "nitrofurantoin",
+          "lang": "en"
+        },
+        {
+          "text": "نيتروفورانتوين",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “nitrofurantoin and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «نيتروفورانتوين وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … nitrofurantoin and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-pegloticase",
+      "condition": "g6pd",
+      "active_ingredient_en": "pegloticase",
+      "active_ingredient_ar": "بيغلوتيكاز",
+      "names": [
+        {
+          "text": "pegloticase",
+          "lang": "en"
+        },
+        {
+          "text": "بيغلوتيكاز",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “pegloticase and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بيغلوتيكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … pegloticase and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-primaquine",
+      "condition": "g6pd",
+      "active_ingredient_en": "primaquine",
+      "active_ingredient_ar": "بريماكين",
+      "names": [
+        {
+          "text": "primaquine",
+          "lang": "en"
+        },
+        {
+          "text": "بريماكين",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “primaquine and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بريماكين وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … primaquine and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-rasburicase",
+      "condition": "g6pd",
+      "active_ingredient_en": "rasburicase",
+      "active_ingredient_ar": "راسبوريكاز",
+      "names": [
+        {
+          "text": "rasburicase",
+          "lang": "en"
+        },
+        {
+          "text": "راسبوريكاز",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “rasburicase and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «راسبوريكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … rasburicase and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-tafenoquine",
+      "condition": "g6pd",
+      "active_ingredient_en": "tafenoquine",
+      "active_ingredient_ar": "تافينوكين",
+      "names": [
+        {
+          "text": "tafenoquine",
+          "lang": "en"
+        },
+        {
+          "text": "تافينوكين",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “tafenoquine and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «تافينوكين وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … tafenoquine and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    },
+    {
+      "id": "g6pd-med-toluidine-blue",
+      "condition": "g6pd",
+      "active_ingredient_en": "toluidine blue",
+      "active_ingredient_ar": "أزرق التولويدين",
+      "names": [
+        {
+          "text": "toluidine blue",
+          "lang": "en"
+        },
+        {
+          "text": "tolonium chloride",
+          "lang": "en"
+        },
+        {
+          "text": "أزرق التولويدين",
+          "lang": "ar",
+          "needs_native_review": true
+        }
+      ],
+      "concern_level": "known_concern",
+      "evidence_level": "Not reviewed",
+      "explanation_en": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “toluidine blue and G6PD” under “With Actionable Recommendations”.",
+      "explanation_ar": "تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق التولويدين وG6PD» ضمن «التوصيات القابلة للتنفيذ».",
+      "source_name": "CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype",
+      "source_url": "https://www.clinpgx.org/guideline/PA166251450",
+      "source_quote": "With Actionable Recommendations … toluidine blue and G6PD",
+      "review_status": "draft",
+      "reviewer_name": null,
+      "review_date": null
+    }
+  ]
+}
