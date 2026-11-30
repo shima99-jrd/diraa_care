@@ -7,8 +7,10 @@ import { describe, expect, it } from 'vitest';
 import { findForbiddenWord } from './safetyWords';
 
 const ROOT = join(__dirname, '..', '..');
-/** Files allowed to contain the words: tests and the word list itself. */
-const ALLOWED = (p: string) => /\.test\.(ts|tsx)$/.test(p) || p.endsWith(join('engine', 'safetyWords.ts'));
+/** Files allowed to contain the words: tests, the word list itself, and third-party test data
+ *  (data/test-set holds Open Food Facts texts, which are never shown in the app). */
+const ALLOWED = (p: string) =>
+  /\.test\.(ts|tsx)$/.test(p) || p.endsWith(join('engine', 'safetyWords.ts')) || p.includes(join('data', 'test-set'));
 
 function walk(dir: string): string[] {
   try {

@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "test": "vitest run",
-    "read:demo": "tsx --env-file-if-exists=.env.local scripts/read-demo.ts"
+    "read:demo": "tsx --env-file-if-exists=.env.local scripts/read-demo.ts",
+    "fetch:test-set": "tsx scripts/fetch-test-set.ts",
+    "eval:test-set": "tsx scripts/eval-test-set.ts",
+    "eval:ocr": "tsx --env-file-if-exists=.env.local scripts/eval-ocr.ts"
   },
   "dependencies": {
     "zod": "^4.6.7"

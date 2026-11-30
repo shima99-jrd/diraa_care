@@ -1,0 +1,650 @@
+{
+  "fetched_on": "2026-11-30",
+  "source": "Open Food Facts",
+  "products": [
+    {
+      "barcode": "9501100014122",
+      "name": "Chips Oman",
+      "ingredients_text": "fresh potato, palm oil, natural chilli flavour, flavour enhancer (E621), salt, milk protein, soya, anti-caking agent (e552)",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/950/110/001/4122/ingredients_en.34.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/9501100014122",
+      "source_query": [
+        "gulf:oman",
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6073000050171",
+      "name": "مزون أب",
+      "ingredients_text": "شراب اللبن مبستر و متجانس. المكونات حليب أبقار طازج، جوامد الحليب، ماء مصفى، ملح (0.7%). خثرة، فيتامين أ، فيتامين د3. الحد الأدنى لدهن الحليب 0.8%، الحد الأدنى للمواد الصلبة اللادهنية 6 ٪، معلومات الحساسية: يحتوي على الحليب.",
+      "ingredients_text_ar": "شراب اللبن مبستر و متجانس. المكونات حليب أبقار طازج، جوامد الحليب، ماء مصفى، ملح (0.7%). خثرة، فيتامين أ، فيتامين د3. الحد الأدنى لدهن الحليب 0.8%، الحد الأدنى للمواد الصلبة اللادهنية 6 ٪، معلومات الحساسية: يحتوي على الحليب.",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/0171/ingredients_ar.11.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000050171",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000050997",
+      "name": "روب طازج",
+      "ingredients_text": "حليب طازج كامل الدسم، جوامد الحليب، خثرة، مثبتات إى 440 ، أي 471 نباتي، إي 339، فيتامينات أ و د",
+      "ingredients_text_ar": "حليب طازج كامل الدسم، جوامد الحليب، خثرة، مثبتات إى 440 ، أي 471 نباتي، إي 339، فيتامينات أ و د",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/0997/ingredients_ar.7.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000050997",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000050393",
+      "name": "زبادي بالتوت المُشكّل",
+      "ingredients_text": "حليب طازج كامل الدسم، الفراولة، توت العليق، التوت البري، سكر، جوامد الحليب، مثبتات اي ٤٤٠،إي ١٤٢٢،خثرة ، نكهة التوت المشكل ، مادة حافظة أي ٢٠٢، فيتامين أ ، فيتامين د٣",
+      "ingredients_text_ar": "حليب طازج كامل الدسم، الفراولة، توت العليق، التوت البري، سكر، جوامد الحليب، مثبتات اي ٤٤٠،إي ١٤٢٢،خثرة ، نكهة التوت المشكل ، مادة حافظة أي ٢٠٢، فيتامين أ ، فيتامين د٣",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/0393/ingredients_ar.7.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000050393",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6281007045780",
+      "name": "Full Fat Greek Style Yoghurt",
+      "ingredients_text": "Fresh Cow's Milk, Fresh Cream, Milk Solids, Stabilizer (E440), Culture, Vitamin D3, Vitamin A. Minimum 8.0% Fat, Minimum 16% Milk Solids Non-Fat Homogenized and Pasteurized. Fresh Greek Style Yoghurt Made From 100% Pure Cow's Milk Source of Protein. Keep Refrigerated (5°C or below).",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/628/100/704/5780/ingredients_en.17.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6281007045780",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "9501025116611",
+      "name": "Glucose",
+      "ingredients_text": "GLUCOSE The Energy Bite - 21/10/2",
+      "ingredients_text_ar": "GLUCOSE The Energy Bite - 21/10/2",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/950/102/511/6611/ingredients_ar.7.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/9501025116611",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000050980",
+      "name": "Fresh yoghurt",
+      "ingredients_text": "Fresh Full fat milk, Milk Solids, Dairy Culture, Stabilisers (E44 E471-veg, E339), Vitamin A & Vitamin D3, Min Fat 3%, Min 8.5% Non Fat Solids",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/0980/ingredients_en.14.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000050980",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000052410",
+      "name": "لبن طازج",
+      "ingredients_text": "حليب أبقار طازج، خثرة، فيتامينات أ ، د٣) الحد الأدنى لدهن الحليب ۳ ٪، الحد الأدنى للمواد الصلبة اللادهنية ٨,٥",
+      "ingredients_text_ar": "حليب أبقار طازج، خثرة، فيتامينات أ ، د٣) الحد الأدنى لدهن الحليب ۳ ٪، الحد الأدنى للمواد الصلبة اللادهنية ٨,٥",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/2410/ingredients_ar.5.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000052410",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000051512",
+      "name": "حليب طازج",
+      "ingredients_text": "حليب أبقار طازج فيتامين أ، فيتامين د ٣ ، الحد الأدنى لدهن الحليب ٣ الحد الأدنى للمواد الصلبة اللادهنية ٨,٥",
+      "ingredients_text_ar": "حليب أبقار طازج فيتامين أ، فيتامين د ٣ ، الحد الأدنى لدهن الحليب ٣ الحد الأدنى للمواد الصلبة اللادهنية ٨,٥",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/1512/ingredients_ar.8.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000051512",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000052014",
+      "name": "عصير توت المُشكّل",
+      "ingredients_text": "عنب، ليمون، توت العليق، التوت البري ، ماء مصفى ، حمض الستريك (إي ۳۳۰)",
+      "ingredients_text_ar": "عنب، ليمون، توت العليق، التوت البري ، ماء مصفى ، حمض الستريك (إي ۳۳۰)",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/2014/ingredients_ar.5.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000052014",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000051727",
+      "name": "مزون أب",
+      "ingredients_text": "حليب أبقار، جوامد الحليب، ماء مصفى، ملح، خثرة، فيتامين أ، فيتامين د ٣، الحد الأدنى لدهن الحليب ۸٪ الحد الأدنى للمواد الصلبة اللادهنية ٦٪",
+      "ingredients_text_ar": "حليب أبقار، جوامد الحليب، ماء مصفى، ملح، خثرة، فيتامين أ، فيتامين د ٣، الحد الأدنى لدهن الحليب ۸٪ الحد الأدنى للمواد الصلبة اللادهنية ٦٪",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/1727/ingredients_ar.7.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000051727",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000050874",
+      "name": "UHT FULL FAT STRAWBERRY MILK",
+      "ingredients_text": "Cow's Milk, Milk Solids, Sugar, Stabilizers (E471-veg, E412, E407), Water, Natural Identical Strawberry Flavour, Colouring (E120), Vitamin A & Vitamin D3, Min 3% Fat, Min 8.5% Non Fat Solids. Allergen Information: Contains Milk.",
+      "ingredients_text_ar": "حليب أبقار، جوامد الحليب، سكر، مثبتات إي ٤٧١-نباتي، إي ٤١٢، إي ٤٠٧، ماء، نكهة الفراولة المطابقة للطبيعية، ملون طبيعي أي١٢٠، فيتامين أ، فيتامين د ٣. الحد الأدنى لدهن الحليب ٣٪ الحد الأدنى للمواد الصلبة اللادهنية ٨.٥ معلومات الحساسية: يحتوي على الحليب.",
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/0874/ingredients_ar.7.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000050874",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6291003081934",
+      "name": "Happy Break",
+      "ingredients_text": "ents: Sugar, Wheat Flour, Cow's Milk Ingredients (Dried Whole Milk/Skim Milk/Milk Fat/Whey/Lactose), Cocoa Mass, Non Hydrogenated and Fully Hydrogenated Vegetable Oils (Coconut Fruit /Palm Fruit Shea Full Cocoa Butter, Died Glucose Syrup, Cocoa Powder, Starch, Emulsifiers from Plant Origin (Sunflower/Soy Lecithin/Castor Oil PGPR), Raising Agent (Sodium Bicarbonate), Salt, Artificial Flavor (Vanillin). Milk Chocolate Contains Milk Solids 1% min. and Cocoa Solids 25% min. Allergen Information: Product Contains Milk, Gluten and Soy. May Contain Traces of Peanur and Tree Nuts. Our Products Do Not Contain any Alcohol or Pork Based Ingredients. All Ingredients are Halal. شترك ---- بعات المكونات الدقيق القمح مكونات الحليب البقري (حليب مجفف كامل الدسم / منزوع الدسم / دهن الحليب/ مصل الحليب/ لاكتوز)، كتلة الكاكاو، زيوت نباتية غير مهدرجة ومهدرجة كليا (فاكهة جوز الهند /فاكهة التخيل / فاكهة الشيا)، زبدة الكاكاو، مسحوق شراب الجلوكوز، مسحوق الكلكا، نشأ ستحلية مصدرها نباتي ( المس/ ليستين الصويا/ زيت الخروع (بي.جي.بي.ار)، عامل تخمیر (بيكربونات الصوديوم)، ملح، نكهة اصطناعية (إيثيل الفانيلين). تحتوي شوكولاتة الحليب كحد أدنى على جوامد الحليب ١٤ ٪ و جوامد الكاكاو ٢٥ % كحد أدنى. معلومات الحساسية المنتج يحتوي على الحليب، الفلونين والسورية تاريخ الإنتاج / Pr Muction Date بلة من الفول السوداني، والمكسرات الأخرى. لا تحتوي منتجاتنا على الكحول أو مكونات مشتقة من لحم الخنزير. جميع المكونات المستخدمة حلال. تستهلك قبل Best beforel قد يحتوي على أن Cimet LCLOCOE",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/629/100/308/1934/ingredients_en.16.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6291003081934",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "9501033112438",
+      "name": "Potato ripples crunch Sour cream & onion flavour",
+      "ingredients_text": "Fresh Potato, Palm Oil, Seasoning [Dextrose, Salt, Nonfat Dry Milk (cow's milk), Onion Powder, Sour Cream Powder ((Cream, Cultures, Lactic Acid( Cow's milk)), Nonfat Milk Solids(Cow's milk), Citric Acid), Flavour Enhancer (E621), Parsley, Butter Milk(Cow's milk), Garlic Powder, Natural flavour(natural garlic & onion flavour), Artificial Flavour(Artificial butter flavour) Lactic Acid Powder(Source: sugar cane), Flavour Enhancer (E627 & E631), Anti-caking agent (E552)] Allergen - Contains Milk Ingredients. May contain wheat (Gluten), Soy",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/950/103/311/2438/ingredients_en.27.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/9501033112438",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "0813327010146",
+      "name": "CHEEZEE Spread with PIMIENTO",
+      "ingredients_text": "Water, Cheddar cheese (pasteurized cow's milk, salt, cultures, coagulating enzymes), Refined coconut and/or palm oil, Buttermilk powder, Rennet casein, Disodium phosphate, Salt, Acidulants (lactic acid, citric acid), Natural and artificial flavors, Sugar, Pimiento, Preservatives (potassium sorbate, nisin), Paprika oleoresin, Antioxidant (BHA, propyl gallate, citric acid, propylene glycol)",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/081/332/701/0146/ingredients_en.5.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/0813327010146",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6281123036013",
+      "name": "nahool vanilla cake",
+      "ingredients_text": "Wheat flour, sugar, water, vegetable oil, glucose, invert syrup, milk powder, emulsifier, baking powder, humectant, nature identical flavour.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/628/112/303/6013/ingredients_en.6.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6281123036013",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6291100850068",
+      "name": "Al ain pure natural bottled water",
+      "ingredients_text": "(Approx.) in mg/L Calcium Magnesium Sodium Potassium Chloride Sulfate Bicarbonates Nitrates Carbonate Fluoride Total Hardness pH 8.00 13.00 8.00 2.00 40.00 5.00 30.00 &lt;0.30 &lt;1 &lt;0.1 75 7.3",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/629/110/085/0068/ingredients_en.10.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6291100850068",
+      "source_query": [
+        "gulf:oman",
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "0717273504844",
+      "name": "French Dressing",
+      "ingredients_text": "Vegetable oil (soybean and/or canola), high fructose corn syrup, cider vinegar, distilled vinegar, water, tomato paste, sugar, salt, garlic powder, mustard flour, onion powder, xanthan gum, paprika color (E160c), propylene glycol alginate, calcium disodium EDTA",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/071/727/350/4844/ingredients_en.5.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/0717273504844",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "9501033113015",
+      "name": "Tomato paste",
+      "ingredients_text": "Natural tomato paste (99%), salt (1%), minimum total soluble solids (24 %)",
+      "ingredients_text_ar": "Natural tomato paste (99%), salt (1%), minimum total soluble solids (24 %)",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/950/103/311/3015/ingredients_en.29.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/9501033113015",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000050355",
+      "name": "كاسترد الفانيلا",
+      "ingredients_text": "حليب أبقار طازج، كريمة طازجة، سكر، جوامد الحليب، مثبتات إي ١٤٤٢، إي ٤١٢ اي ٤٠٧ إي ٤٧١ - نباتي). نكهة الفانيلا المطابقة للطبيعية لون طبيعي ) أي : ۱٦) بي، منظم حموضة ( إي ۳۳۹)، فيتامين أ، فيتامين د",
+      "ingredients_text_ar": "حليب أبقار طازج، كريمة طازجة، سكر، جوامد الحليب، مثبتات إي ١٤٤٢، إي ٤١٢ اي ٤٠٧ إي ٤٧١ - نباتي). نكهة الفانيلا المطابقة للطبيعية لون طبيعي ) أي : ۱٦) بي، منظم حموضة ( إي ۳۳۹)، فيتامين أ، فيتامين د",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/0355/ingredients_ar.6.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000050355",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "9501100803528",
+      "name": "Bake one butter croissant",
+      "ingredients_text": "small",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/9501100803528",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "7613034389138",
+      "name": "Nestle honey cheerios",
+      "ingredients_text": "Whole Grain OAT Flour (30%), Whole Grain WHEAT Flour (28%), Sugar, Whole Grain BARLEY Flour (17%), WHEAT Flour, Invert Sugar Syrup, Honey (2.3%), Calcium, Salt, Non-hydrogenated L Vegetable Oil (Sunflower), Molasses, Natural Honey Flavouring, Antioxidant: Tocopherols, Iron, Vitamins: Vitamin C, Niacin (B3), Pantothenic acid (B5), Vitamin B6, Riboflavin (B2), Folic Acid (B9), Vitamin D Contains Cereals containing GLUTEN. May Contain Cow's MILK and NUTS.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/761/303/438/9138/ingredients_en.46.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/7613034389138",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000051611",
+      "name": "Fresh Milk Chocolate Flavour",
+      "ingredients_text": "Fresh Cow's Milk, Sugar, Cocoa Powder, Natural Identical Chocolate Flavour, Natural Sweetener (E 960), Stabiliser (E412, E407). Vitamin A and Vitamin D3. Min 3.0% Fat, Min 8.5% Non Fat Solids.Allergen Information: Contains Milk.",
+      "ingredients_text_ar": "حليب أبقار طازج، سكر، مسحوق الكاكاو، نكهة الشوكولاته المطابقة للطبيعية، مُحلّى طبيعي (إي ٩٦٠) ، مثبتات (اي ٤١٢ إي ٤٠٧)، فيتامين أ، فيتامين د٣. الحد الأدنى لدهن الحليب ٣ . الحد الأدنى للمواد الصلبة اللادهنية ٨٥ معلومات الحساسية : يحتوى على الحليب.",
+      "ingredients_lc": "en",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/1611/ingredients_ar.18.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000051611",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6266601900116",
+      "name": "Carbonated drink with vitamin B2, vitamin B6, and vitamin C",
+      "ingredients_text": "(حمض الستریک)، میثیل (کاربوکسی ميتيل السليلوز )، عازل المكونات : ماء فوار ، سكر ، منظم درجة الحموضة ، والنكهة سيترات الصوديوم، كافيين بحد أقصى ۳۲ مجم / ١٠٠ سم مکعب) ، فیتامین سی ) حمض الأسكوربیک) فیتامین ب۳ (ريبوفلافين)، نكهة طبيعية متطابقة ( برتقال وأناناس ) (حمض النيكوتين)، فيتامين ب پیریدوکسین)، فیتامین ب۲",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6266601900116",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6073000051970",
+      "name": "عصير تفاح",
+      "ingredients_text": "مركز عصير التفاح، ماء مصفى",
+      "ingredients_text_ar": "مركز عصير التفاح، ماء مصفى",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/607/300/005/1970/ingredients_ar.5.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6073000051970",
+      "source_query": [
+        "gulf:oman"
+      ]
+    },
+    {
+      "barcode": "6297000611020",
+      "name": "Mai Dubai Water Bottle",
+      "ingredients_text": "Water, Traces of Minerals (Calcium[20mg/L], Magnesium[10mg/L], Sodium[3.5mg/L], Potassium[5mg/L], Chloride[50mg/L], Sulfate[20mg/L], Bicarbonate[18.5mg/L], Nitrate[0.2mg/L], Carbonate[&lt;1mg/L]",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6297000611020",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6291100850044",
+      "name": "Al ain water",
+      "ingredients_text": "(Approx.) in mg/L التركيب (تقريباً) ملغ /لتر كالسيوم مغنيسيوم صوديوم بوتاسيوم كلوريدات كبريتات بيكربونات نترات كاربونات فلوريدات العسر الكلي الرقم الهيدروجيني Calcium 8.00 Magnesium 13.00 Sodium 8.00 Potassium 2.00 Chloride 40.00 Sulfate 5.00 Bicarbonates 30.00 Nitrates &lt;0.30 Carbonate &lt;1 Fluoride &lt;0.1 Total Hardness 75 pH 7.3 TDS 110mg/L. Keep away from sunlight. Store in a cool and dry place. المواد الص",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6291100850044",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6291001000029",
+      "name": "Masafi",
+      "ingredients_text": "35 Desaved Solids pH7.1 الهيدروجيني E Box 1035 P MASAFI CUSTOMER CARE .com 600525256 291001 000029",
+      "ingredients_text_ar": "35 Desaved Solids pH7.1 الهيدروجيني E Box 1035 P MASAFI CUSTOMER CARE .com 600525256 291001 000029",
+      "ingredients_lc": "ar",
+      "ingredients_image_url": "https://images.openfoodfacts.org/images/products/629/100/100/0029/ingredients_ar.14.400.jpg",
+      "product_url": "https://world.openfoodfacts.org/product/6291001000029",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6297000611006",
+      "name": "Water",
+      "ingredients_text": "water",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6297000611006",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6281007044417",
+      "name": "Sliced Bread white",
+      "ingredients_text": "Wheat Flour. Water, Sugar, Wheat Gtuten. Salt. Vegetable Oil (Palm), Yeast. Emulsifiers (E472e. Vegetable Oil Origin;E471).Full Fat Soya Flour, Preservative (E282). Flour Treatment Agent (E300). Contains Wheat Gluten, Soya and traces of Milk Nutrition Facts % Daily Value* Average per 100g",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6281007044417",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6291021210316",
+      "name": "Aqua fresh",
+      "ingredients_text": "Net Volume 1.5L الحجم الصافي 1.5 لتر مياه شرب معبأة Bottled Drinking Water التركيب (تقريباً ) ملغ /لتر Composition (approx) mgir 13 5 5 37.5 كالسيوم مغنيسيوم كبريتات كلوريدات Calcium Magnesium Sulphates Chlorides &lt;5 13 26.8 &lt;1 كربونات بيكربونات بوتاسيوم صوديوم Sodium Potassium Bicarbonate Carbonate &lt;0.1 &lt;0.2 6.8 115 المواد الصلبة الرقم الذائية الكلية الهيدروجيني نترات فلوريدات TDS Fluoride Nitrate PH 54 علامة الجودة الإماراتية Emirates Quality Mark NB-0002 العسر الكلي Total Hardness RECYCLE BOTTLES التخزين: تخزن في مكان مغطى بارد جاف وبعيداً عن الروائح. cool & non-odorous conditions.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6291021210316",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6291021210514",
+      "name": "Oasis 1500 Litre Water",
+      "ingredients_text": "Water",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6291021210514",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "5411188119753",
+      "name": "Kokosnussdrink mit Soja, Barista",
+      "ingredients_text": "SOJABASIS (Wasser, geschälte SOJABOHNEN (2,9%)), Kokosmilch (3,5%) (Kokoscreme, Wasser), Zucker, Fruktose,\r\nSäureregulatoren (Kaliumphosphate), Calciumcarbonat, Meersalz, Aroma, Stabilisator (Gellan). Kann Spuren von Schalenfrüchten.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "de",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/5411188119753",
+      "source_query": [
+        "gulf:united-arab-emirates"
+      ]
+    },
+    {
+      "barcode": "6271002112518",
+      "name": "KDD chocolate low fat milk",
+      "ingredients_text": "Water, Cow's skimmed milk powder, Sucrose, Cocoa powder, Milk fat, Emulsifier and stabilizer (Vegetable mono - and diglycerides of fatty acids, Carrageenan, Guar gum), Salt, Nature identical vanilla flavour, Vitamins A and D",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6271002112518",
+      "source_query": [
+        "gulf:kuwait"
+      ]
+    },
+    {
+      "barcode": "8000500193389",
+      "name": "Nutella",
+      "ingredients_text": "SUCRE, GRAISSE VEGETALE, NOISETTES (13%), LAIT ECREME EN POUDRE (8.7%) CACAO MAIGRE EN POUDRE (7.4%), EMULSIFIANTS (LECITHINES) (SOJA), AROME",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/8000500193389",
+      "source_query": [
+        "gulf:kuwait"
+      ]
+    },
+    {
+      "barcode": "0012000014383",
+      "name": "هیچ امتو",
+      "ingredients_text": "H S AVERAGE CLMOTORO CATIONS NA. ANIONS Chlonde Carbonate 330m 13 Floride Tot Dissolved 05 105 نينا",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/0012000014383",
+      "source_query": [
+        "gulf:kuwait"
+      ]
+    },
+    {
+      "barcode": "6271021090002",
+      "name": "Bottled drinking water",
+      "ingredients_text": "water, sodium, calcium, magnesium, potassium, iron, bicarbonate, chloride, sulphate, fluoride, nitrate, carbonate",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6271021090002",
+      "source_query": [
+        "gulf:kuwait"
+      ]
+    },
+    {
+      "barcode": "9501100019547",
+      "name": "Salad chips",
+      "ingredients_text": "DEHYDRATED POTATO, MODIFIED STARCH, PALM OIL, HOT AND SOUR FLAVOUR, SALT, FLAVOUR ENHANCER (E621), MILK PROTEIN, ACIDITY REGULATOR (E330), SOYA. \nALLERGEN: INGREDIENTS CONTAIN MILK LACTOSE), SOYA, MAY CONTAIN TRACES OF WHEAT GLUTENية",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/9501100019547",
+      "source_query": [
+        "gulf:bahrain"
+      ]
+    },
+    {
+      "barcode": "6281012033314",
+      "name": "Sun cola",
+      "ingredients_text": "price 1",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6281012033314",
+      "source_query": [
+        "gulf:bahrain"
+      ]
+    },
+    {
+      "barcode": "8908022304002",
+      "name": "Banana Chips",
+      "ingredients_text": "Raw Banana, Turmeric Powder, Salt, Vegetable Oil المكونات: الموز الخام مسحوق الكركم ، ملح ، زيت نباتي DUCT AND NOT THE CONTENTS",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/8908022304002",
+      "source_query": [
+        "gulf:bahrain"
+      ]
+    },
+    {
+      "barcode": "6084000123505",
+      "name": "all purpose flour",
+      "ingredients_text": "ingredients patent wheat white flour fortified by &quot;iron&quot; and &quot;folic acid&quot;",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "en",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/6084000123505",
+      "source_query": [
+        "gulf:bahrain"
+      ]
+    },
+    {
+      "barcode": "4056489007180",
+      "name": "Pain complet tranché lidl",
+      "ingredients_text": "Farine de _blé_ complet 60%, eau, farine de _blé_, huile de colza, sucre, levure, sel, farine de fève, correcteur d'acidité (acétates de sodium), arôme naturel, alcool",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/4056489007180",
+      "source_query": [
+        "topic:fava-bean",
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228857000852",
+      "name": "Pain de mie 100% mie nature",
+      "ingredients_text": "Farine de BLÉ 62,5%, eau, sucre, huile de colza, sel, levure, vinaigre, gluten de BLÉ, farine de fèves, arôme (contient alcool), extrait d'acérola. Peut contenir des traces d'OEUFS, SOJA, LAIT, GRAINES DE SÉSAME, LUPIN et MOUTARDE.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228857000852",
+      "source_query": [
+        "topic:fava-bean",
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228857002184",
+      "name": "American sandwich nature",
+      "ingredients_text": "Farine de BLÉ 66,3%, eau, huile de colza, fibre de chicorée, arôme (contient alcool), sel, fibre de BLÉ, vinaigre, levure, farine de fèves, gluten de BLÉ, levure désactivée, extrait d'acérola. Peut contenir des traces d'OEUFS, SOJA, LAIT, FRUITS A COQUE et GRAINES DE SESAME.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228857002184",
+      "source_query": [
+        "topic:fava-bean",
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3029330022411",
+      "name": "Maxi Tranches Sans sucre ajouté Nature",
+      "ingredients_text": "Farine de BLÉ (67%), eau, huile de colza, levure, arôme naturel (contient alcool), sel, farine de maïs fermentée , GLUTEN DE BLÉ, farine de fève, jus d'acérola en poudre",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3029330022411",
+      "source_query": [
+        "topic:fava-bean",
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228857002191",
+      "name": "Pain de mie american sandwich nature sans sucres ajoutés maxi",
+      "ingredients_text": "Farine de BLÉ 66,3%, eau, huile de colza, fibre de chicorée, arôme (contient alcool), sel, fibre de BLÉ, vinaigre, levure, farine de fèves, gluten de BLÉ, levure désactivée, extrait d'acérola. Peut contenir des traces d'OEUFS, SOJA, LAIT, FRUITS A COQUE et GRAINES DE SESAME.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228857002191",
+      "source_query": [
+        "topic:fava-bean",
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3029330801900",
+      "name": "Pain Burger Géant",
+      "ingredients_text": "Farine de blé (62%), eau, sucre, levure, huile de colza, graines de sésame (2,1%), arôme naturel (contient alcool), sel, farine de maïs fermentée, gluten de blé, farine de fève, jus d'acérola en poudre.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3029330801900",
+      "source_query": [
+        "topic:fava-bean",
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228857000913",
+      "name": "Pain de mie nature",
+      "ingredients_text": "Farine de blé 63%, eau, sucre, huile de colza, sel, vinaigre, levure, farine de fèves, _gluten de blé_, arôme (contient alcool), extrait d'acérola. Peut contenir des _traces d'œuf_, _soja_, _lait_, _fruits coque_, _graines de sésame_.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228857000913",
+      "source_query": [
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228857000869",
+      "name": "100% mie",
+      "ingredients_text": "Farine de blé 63%, eau, sucre, huile de colza, sel, vinaigre, levure, farine de fèves, gluten de blé, arôme (contient alcool), extrait d'acérola.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228857000869",
+      "source_query": [
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228850006035",
+      "name": "Pain de mie longue conservation",
+      "ingredients_text": "Farine de blé 66,5%, eau, huile de colza, sucre, gluten de blé, levure, arôme (contient alcool), sel, vinaigre, conservateur : propionate de calcium, farine de fèves, extrait d'acérola. peut contenir des traces d'oeufs, soja, lait, fruits à coque, moutarde, graines de sésame.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228850006035",
+      "source_query": [
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3181232138451",
+      "name": "Maxi Cheese Burger",
+      "ingredients_text": "Pain spécial 38,5% : farine de _blé_, eau, levure, dextrose, huile de colza, gluten de _blé_, sucre, _graines de sésame_, sel, farine de fève, émulsifiants : E471, E472e, conservateur : E282, vinaigre, antioxydant : E300.\r\nPréparation à base de viande hachée cuite assaisonnée 36,5 % : viande bovine 99 % (soit 36 % sur produit total), sel, arômes, antioxydant : extrait de romarin.\r\n_Fromage_ fondu 13 % : _fromage_, eau, _beurre_, poudre de _lait_ écrémé, amidons transformés, sels émulsifiants : E331, E339, protéines de _lait_, arômes (_lait_), poudre de _lactosérum_, sel, gélifiant : E407, colorants : E160a, E160c.\r\nSauce 9 % : eau, huile de colza, cornichons (dont _sulfites_), oignons, sucre, vinaigre, amidon transformé de maïs, poudre de _lait_ écrémé, concentré de tomates, fibres de chicorée, sel, épaississants : E415, E412, poudre de tomate, extraits d’épices, caramel, acidifiant : E330, arômes, affermissant : E509.\r\nCornichons 3 % (dont saumure : eau, vinaigre, sel, conservateur : E224 (_sulfites_), affermissant : E509).",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3181232138451",
+      "source_query": [
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3560070998784",
+      "name": "Végétal falafels pois chiches coriandre",
+      "ingredients_text": "Pois chiches précuits 45% (eau, pois chiches), fèves 12%, oignons, huiles végétales (colza et tournesol) en proportion variable, eau, farine de _blé_, coriandre 3%, menthe douce 2,5%, fécule de pomme de terre, conservateur : vinaigre tamponné, persil, fibres végétales (fibres de pois, de citrus et de psyllium), protéines de pois, sel, cumin, ail déshydraté, poivre.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3560070998784",
+      "source_query": [
+        "topic:broad-bean"
+      ]
+    },
+    {
+      "barcode": "3228857001965",
+      "name": "100% mie nature",
+      "ingredients_text": "Farine de BLÉ 62,5%, eau, sucre, huile de colza, sel, levure, vinaigre, gluten de BLÉ, farine de fèves, arôme (contient alcool), extrait d'acérola. Peut contenir des traces d'OEUFS, SOJA, LAIT, GRAINES DE SESAME, LUPIN et MOUTARDE.",
+      "ingredients_text_ar": null,
+      "ingredients_lc": "fr",
+      "ingredients_image_url": null,
+      "product_url": "https://world.openfoodfacts.org/product/3228857001965",
+      "source_query": [
+        "topic:broad-bean"
+      ]
+    }
+  ]
+}

@@ -7,3 +7,7 @@ dist/
 *.log
 .DS_Store
 coverage/
+
+# Open Food Facts test set: raw cache and downloaded images are never committed
+data/test-set/.cache/
+data/test-set/images/
