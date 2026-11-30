@@ -133,3 +133,7 @@ Phases 1 to 3 built, plus demo examples, health check, About screen and the demo
 ## Showcase
 
 `/showcase` is a fully Arabic showcase (phone frame, explanation page) that works offline from saved demo results. It makes no network call and uses no key; its registration is a local simulation (localStorage only). See docs/TRD.md section 4g and docs/ASSETS.md.
+
+## Prototype
+
+/prototype is an interactive Arabic prototype of the product analysis (home, health file, dashboard, analysis, results, demonstration, history, about). Local simulation only: no network call, no key. See docs/TRD.md section 4h.

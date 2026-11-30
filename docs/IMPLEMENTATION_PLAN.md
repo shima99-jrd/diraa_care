@@ -88,3 +88,6 @@ Specialist review of every rule through the reviewer page; real authentication f
 
 ## Showcase (30 Nov 2026, built; see TRD section 4g and docs/ASSETS.md)
 A fully Arabic `/showcase` route: a phone frame with the clickable app (local-simulation registration, product scan, medicine scan, results history, limits) and an explanation page that follows the app. Saved results only, no network call, no key. Original logo (`npm run make:icons`) and SVG illustrations. Acceptance met by tests: forbidden-word scan of every new Arabic string, registration stores only the localStorage key, no fetch/XHR/beacon/WebSocket, offline check includes the new assets, badge on every screen. Not built: live scanning in the showcase, a real account, using the medicines list in checks.
+
+## Prototype (30 Nov 2026, built; see TRD section 4h)
+An interactive Arabic `/prototype` of the whole journey: home, health-file registration (local simulation), dashboard, product analysis (saved samples and typed ingredients on the real engine), results with the three owner statuses, personalised demonstration, history and about. No wearables, sensors or environment features. Not built: reading uploaded photos (no AI in the prototype), a real account, a backend, medicines.

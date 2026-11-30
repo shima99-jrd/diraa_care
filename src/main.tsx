@@ -21,4 +21,6 @@ const show = (Page: ComponentType) =>
 // /showcase is a separate, lazily loaded page (an Arabic showcase with saved results and no network calls).
 // The two pages are loaded separately, so the showcase never loads the main app's reading code, and the main app is untouched.
 if (/^\/showcase\/?$/.test(window.location.pathname)) void import('./showcase/Showcase').then((m) => show(m.default));
+// /prototype: an interactive Arabic prototype (hash routes). Also lazily loaded; makes no network call.
+else if (/^\/prototype\/?$/.test(window.location.pathname)) void import('./prototype/Prototype').then((m) => show(m.default));
 else void import('./ui/App').then((m) => show(m.default as ComponentType));

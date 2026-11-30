@@ -14,7 +14,7 @@ Hackathon prototype (Omantel AI Hackathon assessment, 1 Dec 2026). People in Oma
 4. Every rule has a named source, an evidence level and a review status. Unreviewed (draft) rules show "Draft rules, pending specialist review" on screen.
 5. Medicine checks (if built) never say a medicine is OK to take. Only: "Known concern, ask a pharmacist or doctor" or "No concern found in our rules; this is not approval."
 6. Do not invent medical content. Rules data comes from the owner or named sources the owner provides. If a rule needs a source you don't have, write "source to be supplied".
-7. Health data stays on the device. No user accounts, no photo storage, no health profile on any server. **Owner clarification, 30 Nov 2026:** the `/showcase` "registration" is a LOCAL SIMULATION (a medical-file form saved in `localStorage` only; no account, no password, nothing sent anywhere; the showcase makes no network call and uses no key). It is always labelled "محاكاة تجريبية: لا يتم إنشاء حساب ولا تُرسل بياناتك". This clarifies rule 7, it does not weaken it.
+7. Health data stays on the device. No user accounts, no photo storage, no health profile on any server. **Owner clarification, 30 Nov 2026:** the `/showcase` "registration" is a LOCAL SIMULATION (a medical-file form saved in `localStorage` only; no account, no password, nothing sent anywhere; the showcase makes no network call and uses no key). It is always labelled "محاكاة تجريبية: لا يتم إنشاء حساب ولا تُرسل بياناتك". The same holds for /prototype (a demo email, a health file and a history kept in localStorage only; no account, no network call). This clarifies rule 7, it does not weaken it.
 
 ## Resilience rule
 

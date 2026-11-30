@@ -76,7 +76,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,woff2,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,woff2,svg,png,jpg}'],
         navigateFallbackDenylist: [/^\/api\//], // the API is never served from the cache
       },
     }),

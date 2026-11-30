@@ -52,6 +52,24 @@ export interface SafetyStrings {
     /** What is not built or not tested yet. */
     notBuilt: string[];
   };
+  /** The /prototype pages (an interactive prototype; saved samples plus the real matching engine on typed text). */
+  prototype: {
+    /** The three result statuses (owner wording, 30 Nov 2026). The "nothing found" one is always followed by notGuarantee. */
+    alertStatus: string;
+    noMatchStatus: string;
+    unsureStatus: string;
+    /** Profile has no condition selected: nothing is checked. */
+    noChecks: string;
+    /** Shown on every page. */
+    disclaimer: string;
+    /** On the profile form: what the file is for. */
+    purpose: string;
+    emailNote: string;
+    /** An allergy the user typed has no rules in the table, so it is not checked. */
+    otherAllergyNote: string;
+    /** Ingredients the user typed themselves (not read by AI). */
+    manualNote: string;
+  };
   /** Used when a result has no G6PD rule (allergy-only results). */
   uncertainHeadlineGeneric: string;
   /** Medicine check. These are the ONLY outcomes; none of them says a medicine is OK to take. */
@@ -119,6 +137,17 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
         'The medicines you list are kept on your device only and are not used in checks yet.',
       ],
     },
+    prototype: {
+      alertStatus: 'Health alert: an ingredient needs review.',
+      noMatchStatus: 'No match was found in the available information rules.',
+      unsureStatus: 'Some ingredients could not be confirmed.',
+      noChecks: 'Your file has no specific condition, so nothing was checked.',
+      disclaimer: 'Demo prototype, not a real medical assessment. Information only: ask a doctor or pharmacist.',
+      purpose: 'The health file is used only to personalise product analysis, and it stays on this device.',
+      emailNote: 'Demo data: use a sample address such as name@example.com. It is not sent or verified.',
+      otherAllergyNote: 'We have no rules for the allergy you typed, so it was not checked.',
+      manualNote: 'These ingredients were typed by you, not read from a photo.',
+    },
     uncertainHeadlineGeneric: 'This may contain something relevant to your profile.',
     medicine: {
       concernHeadline: 'Known concern, ask a pharmacist or doctor',
@@ -180,6 +209,17 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
         'هذا العرض لا يقرأ صورًا: نتائجه محفوظة مسبقًا وليست فحصًا حيًّا.',
         'الأدوية التي تسجلها تبقى على جهازك فقط ولا تُستخدم في الفحص بعد.',
       ],
+    },
+    prototype: {
+      alertStatus: 'تنبيه صحي: مكون يحتاج إلى مراجعة.',
+      noMatchStatus: 'لم يتم العثور على تطابق ضمن قواعد المعلومات المتاحة.',
+      unsureStatus: 'تعذر التأكد من بعض المكونات.',
+      noChecks: 'ملفك الصحي لا يتضمن حالة محددة، لذلك لم يُفحص شيء.',
+      disclaimer: 'نموذج تجريبي وليس تقييمًا طبيًا حقيقيًا. للمعلومات فقط: اسأل طبيبك أو الصيدلي.',
+      purpose: 'يُستخدم الملف الصحي لتخصيص تحليل المنتجات فقط، ويبقى على هذا الجهاز.',
+      emailNote: 'بيانات تجريبية: استخدم عنوانًا تجريبيًا مثل name@example.com. لا يُرسل ولا يُتحقق منه.',
+      otherAllergyNote: 'لا تتوفر لدينا قواعد للحساسية التي كتبتها، لذلك لم تُفحص.',
+      manualNote: 'هذه المكونات كتبتها بنفسك، ولم تُقرأ من صورة.',
     },
     uncertainHeadlineGeneric: 'قد يحتوي هذا المنتج على شيء ذي صلة بملفك.',
     medicine: {

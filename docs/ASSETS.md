@@ -34,6 +34,8 @@ Concept: a **shield** (from "الدرع") holding a **scan frame** (four corner 
 
 Decorative uses pass an empty alt (the SVG is `aria-hidden`); the others carry an Arabic alt text from `src/showcase/strings.ts` (draft Arabic, listed in `docs/ARABIC_REVIEW.md`).
 
+The same illustrations and logo are reused by the /prototype pages (src/prototype/), with a lighter green page palette; no new artwork was added for it. The prototype's sample label photos (public/demo/*.jpg) are generated sample labels, not real products.
+
 ## Not included
 
 No photographs, no real packaging, no brand logos, no mascots, no real people, no animations beyond the reading spinner (which stops under `prefers-reduced-motion`).

@@ -16,9 +16,8 @@ const precached = new Set([...sw.matchAll(/\{url:"([^"]+)"/g)].map((m) => m[1]))
 const walk = (d: string): string[] => readdirSync(d).flatMap((n) => (statSync(join(d, n)).isDirectory() ? walk(join(d, n)) : [join(d, n)]));
 const files = walk(DIST).map((f) => relative(DIST, f).replaceAll('\\', '/'));
 // Not needed offline: the worker itself, its runtime, and the legacy .woff copies (every current browser uses .woff2).
-// Also not needed: public/demo/*.jpg, the sample label photos. They are only inputs of `npm run build:demo`; the app
-// never loads them (the saved examples are text in data/demo-results.json, bundled in the JS).
-const needed = files.filter((f) => f !== 'sw.js' && !/^workbox-.*\.js$/.test(f) && !f.endsWith('.woff') && !f.startsWith('demo/'));
+// public/demo/*.jpg (the sample label photos) ARE needed: the /prototype pages show them, so they are precached.
+const needed = files.filter((f) => f !== 'sw.js' && !/^workbox-.*\.js$/.test(f) && !f.endsWith('.woff'));
 
 let failed = 0;
 const check = (ok: boolean, what: string) => {
@@ -31,9 +30,14 @@ for (const f of needed) check(precached.has(f), f);
 const logoFile = needed.find((f) => /^assets\/logo-.*\.svg$/.test(f));
 const showcaseChunk = needed.find((f) => f.endsWith('.js') && readFileSync(join(DIST, f), 'utf8').includes('sc-phone-app'));
 check(!!showcaseChunk && precached.has(showcaseChunk), 'showcase page chunk is built and precached');
-check(logoFile ? precached.has(logoFile) : !!showcaseChunk && readFileSync(join(DIST, showcaseChunk), 'utf8').includes('data:image/svg+xml'), 'showcase logo is precached (as a file) or inlined in the precached chunk');
+const logoChunk = needed.find((f) => f.endsWith('.js') && readFileSync(join(DIST, f), 'utf8').includes('data:image/svg+xml'));
+check(logoFile ? precached.has(logoFile) : !!logoChunk && precached.has(logoChunk), 'logo (shared by /showcase and /prototype) is precached as a file, or inlined in a precached chunk');
 check(needed.some((f) => f.endsWith('.css') && readFileSync(join(DIST, f), 'utf8').includes('.sc-phone')) , 'showcase styles are built');
 check(/rewrites/.test(readFileSync('vercel.json', 'utf8')) && readFileSync('vercel.json', 'utf8').includes('/showcase'), 'vercel.json rewrites /showcase to the app shell');
+const protoChunk = needed.find((f) => f.endsWith('.js') && readFileSync(join(DIST, f), 'utf8').includes('dc-page'));
+check(!!protoChunk && precached.has(protoChunk), 'prototype page chunk is built and precached');
+check(needed.some((f) => f.endsWith('.css') && readFileSync(join(DIST, f), 'utf8').includes('.dc-root')), 'prototype styles are built');
+check(readFileSync('vercel.json', 'utf8').includes('/prototype'), 'vercel.json rewrites /prototype to the app shell');
 check(/skipWaiting\(\)/.test(sw) && /clientsClaim\(\)/.test(sw), 'new versions activate and take control without a second visit (skipWaiting + clientsClaim)');
 check(/createHandlerBoundToURL\("index\.html"\)/.test(sw), 'page navigations fall back to the cached index.html');
 check(/denylist:\[\/\^\\\/api\\\//.test(sw), 'navigation fallback excludes /api');

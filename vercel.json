@@ -3,5 +3,8 @@
   "functions": {
     "api/read-label.ts": { "maxDuration": 30 }
   },
-  "rewrites": [{ "source": "/showcase", "destination": "/index.html" }]
+  "rewrites": [
+    { "source": "/showcase", "destination": "/index.html" },
+    { "source": "/prototype", "destination": "/index.html" }
+  ]
 }

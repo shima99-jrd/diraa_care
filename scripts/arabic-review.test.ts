@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { safetyStrings } from '../src/i18n/safetyStrings';
 import { uiStrings } from '../src/i18n/uiStrings';
+import { prototypePairs } from '../src/prototype/strings';
 import { showcasePairs } from '../src/showcase/strings';
 import { collectRows, renderMarkdown } from './arabic-strings';
 
@@ -35,6 +36,7 @@ describe('docs/ARABIC_REVIEW.md', () => {
       for (const n of r.names) if (n.lang === 'ar') all.push(n.text);
     }
     for (const [ar] of Object.values(showcasePairs)) all.push(ar);
+    for (const [ar] of Object.values(prototypePairs)) if (/[؀-ۿ]/.test(ar)) all.push(ar);
     expect(all.length).toBeGreaterThan(80);
     for (const s of all) expect(doc, s).toContain(esc(s));
   });

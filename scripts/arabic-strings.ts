@@ -9,6 +9,7 @@ import { AR_PREFIXES, HEADER_WORD_LIST, MAY_CONTAIN_MARKER_TEXT } from '../src/e
 import { AR_WORDS } from '../src/engine/safetyWords';
 import { safetyStrings } from '../src/i18n/safetyStrings';
 import { uiStrings } from '../src/i18n/uiStrings';
+import { prototypePairs } from '../src/prototype/strings';
 import { showcasePairs } from '../src/showcase/strings';
 
 export interface Row {
@@ -59,6 +60,7 @@ const SAFETY_WHERE: Record<string, string> = {
   retakeTips: 'Retake screen: tips list',
   privacyLine: 'Welcome and Scan: privacy sentence',
   showcase: 'Showcase (/showcase): badge, simulation label, consent, saved-sample tag, limits list',
+  prototype: 'Prototype (/prototype): the three result statuses, disclaimer, purpose line, email note, other-allergy note, typed-ingredients note',
   uncertainHeadlineGeneric: 'Uncertain result for allergy-only profiles: headline',
   medicine: 'Medicine result: the three outcome sentences and labels',
 };
@@ -144,6 +146,9 @@ export function collectRows(root = process.cwd()): Row[] {
   }
   for (const [key, [ar, en]] of Object.entries(showcasePairs)) {
     rows.push({ group: 'Showcase page text (src/showcase/strings.ts)', key, ar, en, where: key.includes('.') ? `Showcase explanation page: ${key.split('.')[1]} of the "${key.split('.')[0]}" step` : 'Showcase page or phone screen' });
+  }
+  for (const [key, [ar, en]] of Object.entries(prototypePairs)) {
+    rows.push({ group: 'Prototype page text (src/prototype/strings.ts)', key, ar, en, where: 'Prototype (/prototype) page or button' });
   }
   const rules = JSON.parse(readFileSync(join(root, 'data', 'rules.json'), 'utf8')).rules as Array<Record<string, any>>;
   for (const r of rules) {
