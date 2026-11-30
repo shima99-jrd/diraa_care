@@ -36,7 +36,8 @@ describe('GET /api/health returns only booleans', () => {
   });
 
   it('config missing -> config false, provider false, and the provider is not called', async () => {
-    for (const env of [{}, { ...SECRET_ENV, LABEL_API_BASE: '' }, { ...SECRET_ENV, LABEL_API_KEY: '' }, { ...SECRET_ENV, LABEL_MODEL: '' }, { ...SECRET_ENV, LABEL_API_BASE: 'not a url' }]) {
+    // (the model has a code default, so a missing LABEL_MODEL is not a config problem; see defaults.test.ts)
+    for (const env of [{}, { ...SECRET_ENV, LABEL_API_BASE: '' }, { ...SECRET_ENV, LABEL_API_KEY: '' }, { ...SECRET_ENV, LABEL_API_BASE: 'not a url' }]) {
       const { call, fetchImpl } = run([okModels()], env);
       const { body, text } = await call();
       expect(body).toEqual({ ok: false, config: false, provider: false });

@@ -1,5 +1,5 @@
 // THE provider adapter. All provider-specific code lives in this file.
-// Switching provider = change LABEL_API_KEY / LABEL_API_BASE / LABEL_MODEL, or edit only this file.
+// Switching provider = change LABEL_API_KEY / LABEL_API_BASE (and LABEL_MODEL if needed), or edit only this file.
 //
 // Request style: OpenAI-compatible chat completions with the image as a base64 data URL
 // (the Gemini docs list an OpenAI-compatible base URL that accepts this shape; it is labelled beta).

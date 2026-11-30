@@ -34,7 +34,7 @@ Commit locally after each phase. Push to `https://github.com/shima99-jrd/diraa_c
 
 ## Model
 
-`LABEL_MODEL=gemini-3.8-flash`, fallback `gemini-3.6-flash`. Never `gemini-2.5-*` (deprecated, re-routed 1 Dec 2026). Model names are unconfirmed until a real call works; `npm run read:demo` must report clearly if the model name is rejected.
+Code defaults (`src/server/config.ts`, pinned by a test together with `.env.example`, the README, the TRD and the runbook): `LABEL_MODEL=gemini-3.5-flash-lite`, `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash`. Values set in the environment (including the Vercel project settings) override them. A fast model is first in the fallbacks because it makes the second read of the double read. Never `gemini-2.5-*` (deprecated, re-routed 1 Dec 2026). Model names are unconfirmed until a real call works; `npm run read:demo` must report clearly if the model name is rejected.
 
 ## Secrets and environment
 

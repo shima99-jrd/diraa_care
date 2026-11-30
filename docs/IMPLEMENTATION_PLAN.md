@@ -22,7 +22,7 @@ Demo path total: about 7:15 including the scaffold. With Phase 4: about 9:45. Th
 
 **Git rule (every phase):** commit locally at the end of each phase; push to `https://github.com/shima99-jrd/diraa_care.git` after `git status` confirms no `.env` file, no API key and no personal photo is staged; pull and merge if the remote has commits; never force-push; ask the owner on a conflict.
 
-**Model:** `LABEL_MODEL=gemini-3.8-flash`, fallback `gemini-3.6-flash`; the demo script reports clearly if the model name is rejected.
+**Model (current defaults in code):** `LABEL_MODEL=gemini-3.5-flash-lite`, `LABEL_MODEL_FALLBACKS=gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash`; the demo script reports clearly if the model name is rejected.
 
 ## Phase 0: Setup (scaffold 0:30)
 

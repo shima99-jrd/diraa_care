@@ -1,6 +1,8 @@
 // Server configuration from environment variables only. Nothing is hardcoded.
-// Required: LABEL_API_KEY, LABEL_API_BASE, LABEL_MODEL.
-// Optional: LABEL_MODEL_FALLBACKS (default "gemini-3.8-flash,gemini-3.6-flash"; "none" disables),
+// Required: LABEL_API_KEY, LABEL_API_BASE.
+// Optional (code defaults below; a value set in the environment, for example in the Vercel project settings, overrides them):
+//           LABEL_MODEL (default "gemini-3.5-flash-lite"),
+//           LABEL_MODEL_FALLBACKS (default "gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash"; "none" disables),
 //           LABEL_TIME_BUDGET_MS (TOTAL time budget per read, default 25000; LABEL_TIMEOUT_MS is accepted as an old name),
 //           LABEL_MAX_IMAGE_BYTES (default 5 MB),
 //           RATE_LIMIT_PER_MINUTE (default 10).
@@ -13,9 +15,15 @@ export class ConfigError extends Error {
   }
 }
 
+/** Primary model. LABEL_MODEL overrides it; unset or blank = this default.
+ *  Tests pin this value, .env.example, the README, the TRD and the runbook so they cannot drift. */
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
 /** Fallback models tried, in order, when the primary model returns 503 / 429 or times out.
+ *  A FAST model goes first: the next model in the chain also makes the second read of the double read
+ *  before "Nothing found", which happens on most scans.
  *  LABEL_MODEL_FALLBACKS: comma-separated; unset or blank = this default; "none" = no fallbacks. */
-export const DEFAULT_FALLBACKS = 'gemini-3.8-flash,gemini-3.6-flash';
+export const DEFAULT_FALLBACKS = 'gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash';
 
 export interface ServerConfig {
   apiKey: string;
@@ -40,7 +48,7 @@ function positiveInt(env: Env, name: string, fallback: number): number {
 }
 
 export function loadConfig(env: Env): ServerConfig {
-  const missing = ['LABEL_API_KEY', 'LABEL_API_BASE', 'LABEL_MODEL'].filter((k) => !env[k]?.trim());
+  const missing = ['LABEL_API_KEY', 'LABEL_API_BASE'].filter((k) => !env[k]?.trim());
   if (missing.length > 0) throw new ConfigError(`Label reading is not configured: ${missing.join(', ')} not set`);
 
   const apiBase = env.LABEL_API_BASE!.trim();
@@ -51,7 +59,7 @@ export function loadConfig(env: Env): ServerConfig {
     throw new ConfigError('LABEL_API_BASE is not a valid http(s) URL');
   }
 
-  const model = env.LABEL_MODEL!.trim();
+  const model = env.LABEL_MODEL?.trim() || DEFAULT_MODEL;
   const rawFallbacks = env.LABEL_MODEL_FALLBACKS?.trim() || DEFAULT_FALLBACKS;
   const fallbacks =
     rawFallbacks.toLowerCase() === 'none'

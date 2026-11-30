@@ -59,7 +59,7 @@ async function main() {
       if (e instanceof ProviderError) {
         console.log(`status: FAILED (${e.kind}${e.status ? `, HTTP ${e.status}` : ''}) | latency: ${ms} ms`);
         if (e.kind === 'model_rejected')
-          console.log(`The provider rejected the model name "${cfg.model}". Try the fallback: set LABEL_MODEL=gemini-3.6-flash in .env.local.`);
+          console.log(`The provider rejected the model name "${cfg.model}". Set LABEL_MODEL to another model your key can use (see the README).`);
         if (e.kind === 'auth') console.log('The provider rejected the API key (check LABEL_API_KEY).');
         if (e.kind === 'rate_limited') console.log('The provider is rate limiting this key; wait and retry.');
       } else {

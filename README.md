@@ -10,7 +10,8 @@ Names only; never put values in the repo, in chat or in docs.
 | --- | --- |
 | `LABEL_API_KEY` | Key for the label-reading provider (Gemini key from Google AI Studio) |
 | `LABEL_API_BASE` | Provider base URL (see below) |
-| `LABEL_MODEL` | Vision-capable model code, chosen by the owner from the provider's docs |
+| `LABEL_MODEL` | Optional. Vision-capable primary model; default `gemini-3.5-flash-lite` (see "Model and fallbacks") |
+| `LABEL_MODEL_FALLBACKS` | Optional. Fallback models in order; default `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` |
 | `DATABASE_URL` | Hosted Postgres connection string (Phase 4) |
 | `REVIEWER_PASSWORD` | Demo-level password for the reviewer page (Phase 4) |
 | `SESSION_SECRET` | Signs the reviewer cookie (Phase 4) |
@@ -27,7 +28,7 @@ Project, Settings, Environment Variables: add each variable above for the Produc
 
 ### Checking label reading
 
-Put three product photos at `public/demo/hit.jpg`, `public/demo/ambiguous.jpg` and `public/demo/nothing.jpg`, then run `npm run read:demo`. It prints status, latency, the extracted text and the engine grade for each (never the key). If the model name is rejected it says so; the fallback is `LABEL_MODEL=gemini-3.6-flash`. Optional settings (`LABEL_TIME_BUDGET_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`) are in `.env.example`.
+Put three product photos at `public/demo/hit.jpg`, `public/demo/ambiguous.jpg` and `public/demo/nothing.jpg`, then run `npm run read:demo`. It prints status, latency, the extracted text and the engine grade for each (never the key). If the model name is rejected it says so (set `LABEL_MODEL` to another model from the list below). Optional settings (`LABEL_TIME_BUDGET_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`) are in `.env.example`.
 
 ### Providers
 
@@ -36,15 +37,24 @@ Put three product photos at `public/demo/hit.jpg`, `public/demo/ambiguous.jpg` a
 
 ### Model and fallbacks
 
-Primary: `LABEL_MODEL=gemini-3.5-flash-lite` (set it in `.env.local`). If the primary returns 503 or 429, or times out, the server tries `LABEL_MODEL_FALLBACKS` in order (default `gemini-3.8-flash,gemini-3.6-flash`; write `none` to disable) inside one total budget of `LABEL_TIME_BUDGET_MS` (default 25000 ms; the old name `LABEL_TIMEOUT_MS` still works), shared equally between the models still to try. Model names can change; list the ones your key can use with the provider's models endpoint.
+**Defaults in the code** (you do not have to set them):
+
+| Variable | Default |
+| --- | --- |
+| `LABEL_MODEL` | `gemini-3.5-flash-lite` |
+| `LABEL_MODEL_FALLBACKS` | `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` |
+
+If the primary returns 503 or 429, or times out, the server tries the fallbacks in order (write `none` to disable them) inside one total budget of `LABEL_TIME_BUDGET_MS` (default 25000 ms for the whole scan; the old name `LABEL_TIMEOUT_MS` still works), shared equally between the models still to try. A fast model is first on purpose: the next model in the chain also makes the second read of the double read (below). Model names can change; list the ones your key can use with the provider's models endpoint.
+
+> **Vercel overrides the code defaults.** A value set in the Vercel project's Environment Variables wins over the default in the code (and over `.env.local` locally). If you set `LABEL_MODEL` or `LABEL_MODEL_FALLBACKS` in Vercel, make sure they hold the values you intend. The simplest setup is to set neither in Vercel, or to set **the same two variables** there with the values above. Check them in the Vercel project settings before the demo.
 
 ### Double read before "Nothing found"
 
-When the first read of a photo finds nothing, the server reads the same image a second time with the next model in the chain (or a different prompt if only one model is set). "Nothing found" is shown only if both reads agree; a match from either read wins, and a disagreement or a failed second read shows Retake. This makes a Nothing found scan use **two provider calls**, so **put a fast model first in `LABEL_MODEL_FALLBACKS`** (for example `gemini-3.1-flash-lite`), because that model now answers most second reads. Details, threshold and measured latency: [docs/TRD.md](docs/TRD.md) section 4e.
+When the first read of a photo finds nothing, the server reads the same image a second time with the next model in the chain (or a different prompt if only one model is set). "Nothing found" is shown only if both reads agree; a match from either read wins, and a disagreement or a failed second read shows Retake. This makes a Nothing found scan use **two provider calls**. That is why the default fallback chain starts with a fast model (`gemini-3.1-flash-lite`): it answers most second reads (about 2.5 s for both reads in total, measured). Details, threshold and measured latency: [docs/TRD.md](docs/TRD.md) section 4e.
 
 ### Model candidates read from the docs
 
-Vision-capable models listed in the Gemini docs on 30 Nov 2026 (read via a helper; re-check the live page): `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` (stable); `gemini-3-flash-preview` (preview); `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-argon` (Gemini 4, no stage label shown). Avoid `gemini-2.5-flash` and `gemini-2.5-pro`: the docs mark them deprecated and re-routed on 1 Dec 2026. No model is hardcoded in the code.
+Vision-capable models listed in the Gemini docs on 30 Nov 2026 (read via a helper; re-check the live page): `gemini-3.8-flash`, `gemini-3.6-flash`, `gemini-3.5-flash-lite` (stable); `gemini-3-flash-preview` (preview); `gemini-4-carbon`, `gemini-4-neon`, `gemini-4-hydrogen`, `gemini-4-argon` (Gemini 4, no stage label shown). Avoid `gemini-2.5-flash` and `gemini-2.5-pro`: the docs mark them deprecated and re-routed on 1 Dec 2026. The code has defaults for the primary model and the fallbacks (see "Model and fallbacks"); both can be overridden with environment variables.
 
 ## Run it
 
@@ -94,13 +104,13 @@ The app is a PWA: after **one visit online** the browser stores the app, so it o
    | --- | --- |
    | `LABEL_API_KEY` | your Google AI Studio key |
    | `LABEL_API_BASE` | `https://generativelanguage.googleapis.com/v1beta/openai/` |
-   | `LABEL_MODEL` | `gemini-3.5-flash-lite` (or the model you picked with `npm run compare:models`) |
-   | `LABEL_MODEL_FALLBACKS` | optional; default `gemini-3.8-flash,gemini-3.6-flash`; `none` turns fallbacks off |
+   | `LABEL_MODEL` | `gemini-3.5-flash-lite` (the code default; set it here only if you want to be explicit or to change it) |
+   | `LABEL_MODEL_FALLBACKS` | `gemini-3.1-flash-lite,gemini-3.6-flash,gemini-3.8-flash` (the code default); `none` turns fallbacks off |
    | `LABEL_TIME_BUDGET_MS` | optional; default `25000` |
    | `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE` | optional (defaults 5 MB and 10 per minute) |
 
    Phase 4 variables (`DATABASE_URL`, `REVIEWER_PASSWORD`, `SESSION_SECRET`) are not needed yet.
-4. Click **Deploy**. Environment variables apply only to **new** deployments: after changing one, redeploy.
+4. Click **Deploy**. Environment variables apply only to **new** deployments: after changing one, redeploy. **Values set in the Vercel project settings override the defaults in the code**, so if you set `LABEL_MODEL` or `LABEL_MODEL_FALLBACKS` there, they must hold the values you want (the same two variables, with the values in the table above, or unset to use the code defaults). A stale value left in Vercel is the most likely reason the deployed app uses a different model than your local one.
 5. Open `<your-url>/api/health`. You should see `{"ok":true,"config":true,"provider":true}`. It returns only booleans (never the key, URL or model). `config:false` means a variable is missing; `provider:false` means the provider did not answer (key, quota or outage).
 6. Open the URL on a phone and scan a label.
 
