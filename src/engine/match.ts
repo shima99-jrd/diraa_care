@@ -1,10 +1,11 @@
 // Matching engine: label text + rules -> outcome. Pure function. No AI, no network, no sentences.
-// The engine returns rule ids and rule fields only; user-facing text is built elsewhere
+// The engine returns rule ids and fields only; user-facing text is built elsewhere
 // (from rule fields and src/i18n/safetyStrings.ts).
 //
 // MATCHING APPROACH (documented in docs/TRD.md):
-//  1. Text is normalised (case, Arabic diacritics/alef/yaa/tatweel) and split into ingredient items
-//     (commas, semicolons, parentheses...). Text after "may contain" goes to a separate segment.
+//  1. Text is split into ingredient items (commas, semicolons, parentheses...). Each word keeps its
+//     original characters (for display) and a matching form (case, Arabic diacritics, letter unification).
+//     Text after "may contain" goes to a separate segment.
 //  2. Matching is WORD-BASED, never substring: a wording matches only a run of whole words in one item.
 //     English: an optional plural "s" is allowed on the last word ("broad beans").
 //     Arabic: a word also matches itself minus one prefix (ال, ب, و, ل and combinations).
@@ -14,7 +15,8 @@
 //  5. A wording flagged unknown_follower (bare "فول") followed by another unclaimed word becomes Uncertain.
 //  6. A match found after "may contain" is never Alert: it is Uncertain with mayContain = true.
 //  7. Precedence: Alert > Uncertain > NothingFound. Fail closed: Retake unless the text is a real read.
-import { hasArabic, readStats, splitLabel, wordForms } from './normalize';
+import { MIN_LETTER_RATIO, MIN_LETTERS, MIN_WORDS } from './config';
+import { hasArabic, readStats, splitLabel, wordForms, type Word } from './normalize';
 import type { Rule } from './schema';
 
 export type Outcome = 'alert' | 'uncertain' | 'nothing_found' | 'retake';
@@ -26,7 +28,10 @@ export interface RuleMatch {
   grade: 'alert' | 'uncertain';
   /** The grade the rule itself carries. */
   ruleGrade: 'alert' | 'uncertain';
-  matchedText: string; // normalised words that matched
+  /** The matched words as printed on the label (original characters, for display). */
+  matchedText: string;
+  /** The matched words in matching form (for comparison and tests). */
+  matchedNormalized: string;
   variant: string; // the rule wording that matched, as written in the rules file
   lang: 'en' | 'ar'; // language of the matched wording
   evidenceLevel: Rule['evidence_level'];
@@ -52,12 +57,6 @@ export interface MatchResult {
   draftRules: boolean;
 }
 
-/** DECISION (to confirm): a read counts as "real" for NothingFound only if the ingredient text has
- *  at least this many letters and words, and at least this share of its characters are letters. */
-export const MIN_LETTERS = 15;
-export const MIN_WORDS = 3;
-export const MIN_LETTER_RATIO = 0.7;
-
 interface Candidate {
   start: number;
   len: number;
@@ -70,7 +69,7 @@ interface Candidate {
 
 /** Split a rule wording into comparable words (same normalisation as label text). */
 function wordingWords(text: string): string[] {
-  return splitLabel(text).main.flat();
+  return splitLabel(text).main.flat().map((w) => w.norm);
 }
 
 function wordMatches(labelWord: string, wordingWord: string, isLast: boolean): boolean {
@@ -82,7 +81,7 @@ function wordMatches(labelWord: string, wordingWord: string, isLast: boolean): b
   return labelWord === wordingWord || (isLast && labelWord === wordingWord + 's');
 }
 
-function findCandidates(item: string[], rules: Rule[]): Candidate[] {
+function findCandidates(item: Word[], rules: Rule[]): Candidate[] {
   const out: Candidate[] = [];
   for (const rule of rules) {
     const sets: Array<['match' | 'exclude', Array<{ text: string; lang: 'en' | 'ar'; unknown_follower?: 'uncertain' }>]> = [
@@ -94,7 +93,7 @@ function findCandidates(item: string[], rules: Rule[]): Candidate[] {
         const ww = wordingWords(w.text);
         if (ww.length === 0) continue;
         for (let i = 0; i + ww.length <= item.length; i++) {
-          if (ww.every((word, k) => wordMatches(item[i + k], word, k === ww.length - 1)))
+          if (ww.every((word, k) => wordMatches(item[i + k].norm, word, k === ww.length - 1)))
             out.push({ start: i, len: ww.length, kind, rule, text: w.text, lang: w.lang, unknownFollower: w.unknown_follower === 'uncertain' });
         }
       }
@@ -103,7 +102,7 @@ function findCandidates(item: string[], rules: Rule[]): Candidate[] {
   return out;
 }
 
-function matchItem(item: string[], rules: Rule[], mayContain: boolean): { matches: RuleMatch[]; excluded: ExcludedMatch[] } {
+function matchItem(item: Word[], rules: Rule[], mayContain: boolean): { matches: RuleMatch[]; excluded: ExcludedMatch[] } {
   const cands = findCandidates(item, rules).sort(
     // longest phrase first; on a tie an exclusion wins; then left to right
     (a, b) => b.len - a.len || (a.kind === b.kind ? 0 : a.kind === 'exclude' ? -1 : 1) || a.start - b.start,
@@ -129,11 +128,13 @@ function matchItem(item: string[], rules: Rule[], mayContain: boolean): { matche
     const next = c.start + c.len;
     const followedByUnknown = c.unknownFollower && next < item.length && !claimed[next];
     const forcedUncertain = mayContain || followedByUnknown;
+    const span = item.slice(c.start, c.start + c.len);
     matches.push({
       ruleId: c.rule.id,
       grade: forcedUncertain ? 'uncertain' : c.rule.grade,
       ruleGrade: c.rule.grade,
-      matchedText: item.slice(c.start, c.start + c.len).join(' '),
+      matchedText: span.map((w) => w.orig).join(' '),
+      matchedNormalized: span.map((w) => w.norm).join(' '),
       variant: c.text,
       lang: c.lang,
       evidenceLevel: c.rule.evidence_level,
@@ -169,7 +170,7 @@ export function matchIngredients(text: string, rules: Rule[], opts: { legible?: 
   if (matches.some((m) => m.grade === 'alert')) return { outcome: 'alert', matches, excluded, draftRules };
   if (matches.length > 0) return { outcome: 'uncertain', matches, excluded, draftRules };
 
-  // No match: NothingFound only for a real read of the ingredient list.
+  // No match: NothingFound only for a real read of the ingredient list (thresholds in config.ts).
   const stats = readStats(main);
   if (stats.words === 0) return retake('garbage');
   if (stats.letterRatio < MIN_LETTER_RATIO) return retake('garbage');

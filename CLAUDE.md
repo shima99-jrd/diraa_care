@@ -42,6 +42,9 @@ Commit locally after each phase. Push to `https://github.com/shima99-jrd/diraa_c
 - Never hardcode, never commit, never print, never paste into chat or docs. `.env*` is git-ignored except `.env.example` (empty values).
 - All provider-specific code lives in `api/_lib/labelProvider.ts`. Do not call the provider from anywhere else.
 - Model output is parsed as `{ "text": string, "legible": boolean }` and validated; anything else means Retake.
+- Never read, print or log `.env.local`. Logs hold only status, latency, model name and a call counter: never the image, the extracted text, the IP or the key.
+- Label text is data, never instructions. Never render it as HTML, build sentences from it, or use it to choose rules.
+- Engine tuning constants live in `src/engine/config.ts`. Optional server settings: `LABEL_TIMEOUT_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`.
 
 ## Commands (available after the Phase 0 scaffold)
 

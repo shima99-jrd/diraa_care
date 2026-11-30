@@ -51,23 +51,23 @@ The app must work with the backend and the AI provider both down. Phase 4 (backe
 
 The engine is a pure function: `matchIngredients(text, rules, { legible })` returns `{ outcome, matches, excluded, retakeReason?, draftRules }`. It returns rule ids, enums and the matched wording only; it never builds a user-facing sentence.
 
-1. **Normalise** (`normalize.ts`): NFKC, lowercase; Arabic: remove diacritics and Quranic marks, remove tatweel, unify alef forms (أ إ آ ٱ → ا) and yaa forms (ى ی → ي), Persian kaf → kaf. Not unified (decision to confirm): ta marbuta (ة) vs ha (ه), hamza on waw/yaa (ؤ ئ).
-2. **Split** into ingredient items on commas, semicolons (Latin and Arabic), parentheses, brackets, periods, colons, slashes, newlines. A match never crosses an item boundary. A leading "Ingredients" / "المكونات" is dropped. Everything from the first "may contain" marker (English or Arabic) to the end of the text is a separate may-contain segment.
+1. **Normalise** (`normalize.ts`): every word keeps its original characters (`orig`, for display) and gets a **matching form** (`norm`): NFKC, lowercase; Arabic: remove diacritics and Quranic marks, remove tatweel, unify alef forms (أ إ آ ٱ → ا), yaa forms (ى ی → ي), **and (founder-approved) ة → ه, ؤ → و, ئ → ي**; Persian kaf → kaf. The unification is for comparison only; the engine returns both `matchedText` (original characters as printed, hyphens and punctuation become spaces) and `matchedNormalized`.
+2. **Split** into ingredient items on commas, semicolons (Latin and Arabic), parentheses, brackets, periods, colons, slashes, newlines. A match never crosses an item boundary. A leading "Ingredients" / "المكونات" is dropped. Everything from the first "may contain" marker to the end of the text is a separate may-contain segment. English markers (founder-approved): "may contain", "may also contain", "contains traces of", "traces of", "produced in a facility that also processes", "produced in / manufactured in / made in a facility". Arabic markers (need native review): "قد يحتوي", "قد تحتوي", "اثار من".
 3. **Word-based matching, never substring.** A wording matches only a run of whole words. English: optional plural "s" on the last word ("broad beans"); hyphens count as spaces. Arabic: a word also matches itself minus one prefix (ال, ب, و, ل and combinations such as بال, وال, لل), only if at least 2 letters remain. So "الفول", "بالفول", "للفول" and "فول" meet, while "فولاذ" does not.
 4. **Longest phrase first.** All wording and exclusion candidates in an item are sorted by word count (an exclusion wins a tie) and claim their words greedily. "فول سوداني" (peanut) beats "فول"; "فول عريض" beats "فول".
 5. **Exclusions** (fava rule): فول سوداني, فول الصويا, فول صويا. A claimed exclusion produces no match; it is reported in `excluded` for transparency.
 6. **Bare "فول" followed by another unclaimed word** becomes Uncertain (flag `unknown_follower` on the variant). If it is the last word of its item, or is followed only by words claimed by a wording or exclusion, it is Alert.
 7. **May contain** matches are never Alert: they are Uncertain with `mayContain = true`.
 8. **Precedence**: Alert > Uncertain > NothingFound.
-9. **Fail closed**: `legible = false` gives Retake (no matches reported). Empty, garbage (few letters) or short text with no match gives Retake. NothingFound needs a real read: at least 15 letters, 3 words, and 70% letters in the ingredient segment (constants `MIN_LETTERS`, `MIN_WORDS`, `MIN_LETTER_RATIO`, to confirm). A match on a short read is still reported, since it can only add a warning.
+9. **Fail closed**: `legible = false` gives Retake (no matches reported). Empty, garbage (few letters) or short text with no match gives Retake. NothingFound needs a real read: at least 15 letters, 3 words, and 70% letters in the ingredient segment. These are named constants in one file, `src/engine/config.ts` (`MIN_LETTERS`, `MIN_WORDS`, `MIN_LETTER_RATIO`), to be tuned on real labels. A match on a short read is still reported, since it can only add a warning.
 
 **Known limits (all documented, tested where possible):**
-- Text before an Arabic "فول" is not examined, so "زيت فول" (bean oil) is Alert and any unlisted compound ending in فول, or an unlisted peanut/soy phrase, can mis-grade. Only the three listed exclusions exist.
+- Text before an Arabic "فول" is not examined, so "زيت فول" (fava oil) is Alert. **Founder decision: keep it as Alert (cautious). Open question for the specialist reviewer: does refined fava oil matter for G6PD?** Any unlisted compound ending in فول, or an unlisted peanut/soy phrase, can also mis-grade. Only the three listed exclusions exist.
 - Arabic exclusions and the may-contain markers are drafts needing native review.
 - Spelling variants not in the rules (e.g. "faba", "fava beans" is covered, "favabean" is not) are not matched.
 - A may-contain marker cuts everything after it, even if the label puts real ingredients later.
 - Plural handling is English-only and only "s".
-- The matched wording returned is the normalised text, not the original characters.
+- `matchedText` shows the original characters, but punctuation such as a hyphen inside a matched phrase becomes a space.
 - OCR errors (e.g. a misread letter) simply do not match; the read-quality check is the only protection.
 
 ## 4. Label reading: provider adapter
@@ -79,6 +79,20 @@ The engine is a pure function: `matchIngredients(text, rules, { legible })` retu
 - Output validated with Zod (`text` string, `legible` boolean). Invalid JSON, wrong shape, empty `text`, or `legible: false` leads to the Retake state.
 - Model choice: owner picks from the vision-capable models in the provider's docs; none is hardcoded. Candidates read from the Gemini docs are in `README.md`. Note: the docs state `gemini-2.5-flash` and `gemini-2.5-pro` are deprecated and route elsewhere on 1 Dec 2026, so avoid them for the assessment day.
 - **Demo-label script** `scripts/read-demo-labels.ts` (`npm run read:demo`): reads the photos in `demo-photos/`, runs each through the configured adapter, prints the extracted text and `legible`, so English and Arabic reading can be checked by eye. Never prints the key.
+
+### 4b. Label-reading endpoint as built (Phase 2)
+
+Files: `api/read-label.ts` (thin Vercel wrapper), `src/server/readLabelHandler.ts` (logic, platform-independent), `src/server/labelProvider.ts` (the adapter), `src/server/config.ts`, `src/server/rateLimit.ts`.
+
+- **Input**: `POST /api/read-label` with the **raw image as the body** and `Content-Type: image/jpeg | image/png | image/webp`. The real type is also checked from the first bytes (a PDF labelled as JPEG gets 415). Size limit `LABEL_MAX_IMAGE_BYTES` (default 5 MB, 413 above it, enforced while reading). The profile is never sent. Output: exactly `{ "text": string, "legible": boolean }`.
+- **Optional env vars** (beyond the three required): `LABEL_TIMEOUT_MS` (default 20000), `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE` (default 10). Empty required variables give a clear `config_error` (HTTP 500) naming the variable, never its value.
+- **Failure mapping (fail closed)**: invalid or empty model output → one retry, then `200 {text:"", legible:false}` (client shows Retake); `legible:false` or blank text → same; provider timeout → 504; provider 429 → 503; other provider errors (5xx, auth, rejected model name) → 502 with no detail. No failure path ever returns text.
+- **Prompt injection**: label text is data. The prompt says so; the response is always exactly `{text, legible}` (extra keys are dropped); the text is returned as JSON only (`nosniff`), never rendered as HTML and never used to build sentences or choose rules; the engine decides from the rules table. Residual risk: a manipulated model could return wrong text (for example omit "fava"); the engine cannot detect that. Mitigation is the prompt, the retake path, and hand-checking on real labels (Phase 6).
+- **Privacy**: image and text are not stored or logged. One JSON log line per request holds only `status`, `outcome`, `latencyMs`, `model`, and per-instance counters `requests` and `providerCalls`. No IP, no text, no image.
+- **Same-origin only**: no CORS headers are ever sent and there is no OPTIONS handler. A request with a different `Origin`, or `Sec-Fetch-Site: cross-site`, gets 403. Requests with no `Origin` (curl, scripts) are not blocked by this check; they are limited by the rate limit.
+- **Rate limit**: per client IP (first `x-forwarded-for`), fixed one-minute window, in memory. Known limit: serverless instances do not share memory, so the real limit is roughly the limit times the number of warm instances, and a cold start resets counts. Proper fix later: a shared store (Vercel KV / Upstash Redis, or the Postgres `api_usage` table in Phase 4) with a global daily cap.
+- **Provider call**: OpenAI-compatible `POST {LABEL_API_BASE}/chat/completions` with the image as a `data:` URL, `Authorization: Bearer`. Whether the live Gemini endpoint and model names accept this exact request is UNVERIFIED until a real photo call succeeds (see the Phase 2 report).
+- **Demo script**: `npm run read:demo` (uses `tsx`, a dev dependency) reads `public/demo/hit.jpg`, `ambiguous.jpg`, `nothing.jpg`, prints status, latency, extracted text and the engine grade. It loads `.env.local` through Node's `--env-file-if-exists` and never prints the key. If the model name is rejected it says so and names the fallback `gemini-3.6-flash`.
 
 ## 5. Backend (Phase 4, after the demo path works)
 

@@ -41,7 +41,7 @@ describe('scanner self-test', () => {
 });
 
 describe('no forbidden words in src/ or data/', () => {
-  const files = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'data'))].filter(
+  const files = [...walk(join(ROOT, 'src')), ...walk(join(ROOT, 'data')), ...walk(join(ROOT, 'api')), ...walk(join(ROOT, 'scripts'))].filter(
     (p) => /\.(ts|tsx|json|css|html)$/.test(p) && !ALLOWED(p),
   );
   it('scans at least the engine and the rules file', () => {

@@ -37,7 +37,10 @@ Tasks: Zod schema (including `basis` and the rule that `Not applicable` needs `l
 Files: `src/engine/schema.ts`, `normalize.ts`, `match.ts`, `data/rules.json`, `src/engine/*.test.ts`.
 Acceptance: every fava variant gives Alert; "legume flour" and "vegetable protein" give Uncertain; chickpea gives Uncertain; unrelated text with `legible: true` gives Nothing found; `legible: false` gives Retake; schema test fails if a rule lacks source, evidence level or review status.
 
-## Phase 2: Label-reading endpoint, provider adapter, retake state (1:15)
+## Phase 2: Label-reading endpoint, provider adapter, retake state (1:15) (built; see TRD §4b)
+
+Built in `src/server/` and `api/read-label.ts`, with tests using a mocked provider and `npm run read:demo`. Remaining for the owner: put the 3 demo photos in `public/demo/` and confirm the live call works.
+Original plan (kept for reference):
 
 Tasks: `api/_lib/labelProvider.ts` (single adapter reading `LABEL_API_KEY`, `LABEL_API_BASE`, `LABEL_MODEL`); Zod validation of `{text, legible}`; `POST /api/read-label` with in-memory rate limit and a call-count log; client helper (downscale, call, map failures to Retake or Error); `scripts/read-demo-labels.ts` and `npm run read:demo` for the 3 demo photos in `demo-photos/`; model chosen by the owner from the provider docs.
 Files: `api/read-label.ts`, `api/_lib/labelProvider.ts`, `api/_lib/rateLimit.ts`, `src/lib/readLabel.ts`, `src/lib/image.ts`, `scripts/read-demo-labels.ts`, tests.

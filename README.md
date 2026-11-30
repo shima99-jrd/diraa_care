@@ -25,6 +25,10 @@ Names only; never put values in the repo, in chat or in docs.
 
 Project, Settings, Environment Variables: add each variable above for the Production and Preview environments, then redeploy. Do not prefix them with `VITE_` (that would expose them to the browser).
 
+### Checking label reading
+
+Put three product photos at `public/demo/hit.jpg`, `public/demo/ambiguous.jpg` and `public/demo/nothing.jpg`, then run `npm run read:demo`. It prints status, latency, the extracted text and the engine grade for each (never the key). If the model name is rejected it says so; the fallback is `LABEL_MODEL=gemini-3.6-flash`. Optional settings (`LABEL_TIMEOUT_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`) are in `.env.example`.
+
 ### Providers
 
 - **Gemini (current):** key from Google AI Studio. The Gemini docs list an OpenAI-compatible base URL, `https://generativelanguage.googleapis.com/v1beta/openai/`, which accepts image input and is labelled beta. Confirm on the live docs before relying on it.

@@ -1,9 +1,7 @@
 // Text normalisation for label text. Pure functions, no network.
 // Decisions are marked DECISION so they can be reviewed with the founder / a native Arabic speaker.
 
-/** DECISION: Arabic normalisation. Removes diacritics, tatweel; unifies alef and yaa forms.
- *  NOT unified (kept as-is): ta marbuta (ة) vs ha (ه), and hamza-on-waw/yaa (ؤ, ئ).
- *  Reason: unifying them can merge different words; none of the current rule wordings need it. */
+/** Basic Arabic clean-up: removes diacritics and tatweel, unifies alef and yaa forms. */
 export function normalizeArabic(input: string): string {
   return input
     .normalize('NFKC') // presentation forms (ﻓ) and ligatures become base letters
@@ -14,71 +12,99 @@ export function normalizeArabic(input: string): string {
     .replace(/ک/g, 'ك'); // Persian ک -> ك
 }
 
-/** Lowercase + Arabic normalisation + whitespace collapse. Keeps punctuation (needed for splitting). */
-export function normalizeBasic(input: string): string {
-  return normalizeArabic(input).toLowerCase().replace(/\s+/g, ' ').trim();
+/** DECISION (founder-approved): the MATCHING FORM also unifies ة -> ه, ؤ -> و, ئ -> ي.
+ *  It is used for comparison only; the original characters are kept for display (Word.orig). */
+export function toMatchForm(word: string): string {
+  return normalizeArabic(word)
+    .toLowerCase()
+    .replace(/ة/g, 'ه') // ة -> ه
+    .replace(/ؤ/g, 'و') // ؤ -> و
+    .replace(/ئ/g, 'ي'); // ئ -> ي
 }
 
-const hasArabic = (s: string) => /[؀-ۿ]/.test(s);
-export { hasArabic };
+export const hasArabic = (s: string) => /[؀-ۿ]/.test(s);
+
+/** One word of the label: as printed (orig) and in matching form (norm). */
+export interface Word {
+  orig: string;
+  norm: string;
+}
 
 /** Words a label may put before the list; dropped so they do not count as ingredients. */
 const HEADER_WORDS = new Set(['ingredients', 'ingredient', 'المكونات', 'مكونات']);
 
-/** DECISION: phrases that start a "may contain" statement. Everything from the first marker to the
- *  end of the text is the may-contain segment. Arabic markers need native review. */
+/** DECISION: phrases that start a "may contain" statement (founder-approved English list; Arabic
+ *  markers need native review). The marker and everything after it, to the end of the text, form
+ *  the may-contain segment. */
 const MAY_CONTAIN_MARKERS = [
   'may also contain',
   'may contain',
   'contains traces of',
   'traces of',
+  'produced in a facility that also processes',
   'produced in a facility',
   'manufactured in a facility',
   'made in a facility',
   'قد يحتوي',
   'قد تحتوي',
   'اثار من',
-];
+].map((m) => m.split(' ').map(toMatchForm));
 
 export interface SplitLabel {
-  /** Ingredient items (each an array of normalised words) before any may-contain marker. */
-  main: string[][];
-  /** Items after a may-contain marker. */
-  mayContain: string[][];
+  /** Ingredient items (each an array of words) before any may-contain marker. */
+  main: Word[][];
+  /** Items from the first may-contain marker onward. */
+  mayContain: Word[][];
 }
 
-/** Split an item string into words. Punctuation other than letters/digits becomes a space. */
-function words(item: string): string[] {
+/** Split an item string into words. Keeps letters, digits and combining marks (Arabic diacritics);
+ *  everything else (punctuation, hyphens) becomes a space. */
+function words(item: string): Word[] {
   return item
-    .replace(/[^\p{L}\p{N}\s]/gu, ' ')
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, ' ')
     .split(/\s+/)
-    .filter(Boolean);
+    .filter(Boolean)
+    .map((orig) => ({ orig, norm: toMatchForm(orig) }))
+    .filter((w) => w.norm.length > 0);
 }
 
 /** DECISION: items are separated by commas, semicolons, parentheses, brackets, periods, colons,
  *  newlines and slashes (Latin and Arabic comma/semicolon). Matching never crosses an item boundary. */
-function toItems(segment: string): string[][] {
-  return segment
-    .split(/[,;،؛()[\]{}\n\r.:•·|/]+/)
-    .map(words)
-    .filter((w) => w.length > 0 && !(w.length === 1 && HEADER_WORDS.has(w[0])));
+const SEPARATORS = /[,;،؛()[\]{}\n\r.:•·|/]+/;
+
+function findMarker(item: Word[]): number {
+  for (let k = 0; k < item.length; k++)
+    for (const m of MAY_CONTAIN_MARKERS)
+      if (k + m.length <= item.length && m.every((w, j) => item[k + j].norm === w)) return k;
+  return -1;
 }
 
 export function splitLabel(raw: string): SplitLabel {
-  // Newlines are item separators, so keep them until after marker search.
-  const text = normalizeArabic(raw).toLowerCase().replace(/[ \t]+/g, ' ');
-  let cut = -1;
-  for (const m of MAY_CONTAIN_MARKERS) {
-    const i = text.indexOf(m);
-    if (i !== -1 && (cut === -1 || i < cut)) cut = i;
+  const items = raw
+    .split(SEPARATORS)
+    .map(words)
+    .filter((w) => w.length > 0 && !(w.length === 1 && HEADER_WORDS.has(w[0].norm)));
+  const main: Word[][] = [];
+  const mayContain: Word[][] = [];
+  let inMay = false;
+  for (const item of items) {
+    if (inMay) {
+      mayContain.push(item);
+      continue;
+    }
+    const k = findMarker(item);
+    if (k === -1) main.push(item);
+    else {
+      inMay = true;
+      if (k > 0) main.push(item.slice(0, k));
+      mayContain.push(item.slice(k));
+    }
   }
-  const main = cut === -1 ? text : text.slice(0, cut);
-  const may = cut === -1 ? '' : text.slice(cut);
-  return { main: toItems(main), mayContain: toItems(may) };
+  return { main, mayContain };
 }
 
-/** Arabic prefixes handled by normalisation: ال (the), ب (with), و (and), ل (for), and combinations.
- *  Longest first. DECISION: a prefix is stripped only if at least 2 letters remain. */
+/** Arabic prefixes handled in the matching form: ال (the), ب (with), و (and), ل (for), and
+ *  combinations. Longest first. DECISION: a prefix is stripped only if at least 2 letters remain. */
 const AR_PREFIXES = ['وبال', 'وال', 'بال', 'لل', 'ال', 'و', 'ب', 'ل'];
 
 /** All forms a word may take: itself plus itself minus one Arabic prefix.
@@ -94,8 +120,8 @@ export function wordForms(word: string): string[] {
 }
 
 /** Count letters, words and the letter ratio for the "is this a real read?" check. */
-export function readStats(items: string[][]): { letters: number; words: number; letterRatio: number } {
-  const flat = items.flat();
+export function readStats(items: Word[][]): { letters: number; words: number; letterRatio: number } {
+  const flat = items.flat().map((w) => w.norm);
   const wordsWithLetters = flat.filter((w) => /\p{L}/u.test(w));
   const letters = [...wordsWithLetters.join('')].filter((c) => /\p{L}/u.test(c)).length;
   const nonSpace = flat.join('').length;

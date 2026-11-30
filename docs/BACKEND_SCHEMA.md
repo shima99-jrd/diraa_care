@@ -167,7 +167,7 @@ meta ( key text primary key, value text not null );   -- holds 'rules_version' (
 ## 4. API shapes
 
 - `GET /api/rules` returns `{ "rules_version": 3, "rules": [ <rule objects as in §2, variants and source inlined> ] }`.
-- `POST /api/read-label` takes `{ "image_base64": "...", "mime_type": "image/jpeg" }` (nothing else) and returns `{ "text": "...", "legible": true }`.
+- `POST /api/read-label` takes the raw image as the request body (`Content-Type: image/jpeg`, `image/png` or `image/webp`; max 5 MB by default) and returns exactly `{ "text": "...", "legible": true }`. Nothing else is sent in; the profile never is. Errors return `{ "error": "<code>" }` with 403, 405, 413, 415, 429, 500 (`config_error`), 502, 503 or 504.
 - `POST /api/feedback` takes `{ "rule_id": "g6pd-fava" | null, "result_type": "alert", "comment": "optional" }`; the server adds the timestamp. Extra fields are rejected.
 - Reviewer: `POST /api/reviewer/login`, `GET /api/reviewer/rules` (includes drafts), `POST /api/reviewer/rules/:id/review` (`reviewer_name`, `review_date`), `GET /api/reviewer/usage`.
 

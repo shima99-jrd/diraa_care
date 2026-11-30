@@ -41,8 +41,16 @@ describe('Arabic prefixes and diacritics', () => {
     const marked = run(`${LONG_AR}، بَاقِلَّاء`);
     const fool = run(`${LONG_AR}، فُولٌ`);
     expect(marked.outcome).toBe(plain.outcome);
-    expect(marked.matches.map((m) => m.matchedText)).toEqual(plain.matches.map((m) => m.matchedText));
+    expect(marked.matches.map((m) => m.matchedNormalized)).toEqual(plain.matches.map((m) => m.matchedNormalized));
     expect(fool.outcome).toBe('alert');
+  });
+  it('returns the original characters for display and the matching form separately', () => {
+    const r = run(`${LONG_AR}، بَاقِلَّاء`);
+    expect(r.matches[0].matchedText).toBe('بَاقِلَّاء'); // as printed, with diacritics
+    expect(r.matches[0].matchedNormalized).toBe('باقلاء');
+    const e = run(`${LONG_EN}, Broad BEANS`);
+    expect(e.matches[0].matchedText).toBe('Broad BEANS');
+    expect(e.matches[0].matchedNormalized).toBe('broad beans');
   });
   it('unifies alef forms, yaa forms and tatweel', () => {
     expect(run(`${LONG_AR}، اﻟﻔﻮل`).outcome).toBe('alert'); // presentation forms
@@ -120,6 +128,51 @@ describe('other legumes are not flagged', () => {
   }
 });
 
+describe('founder decisions: cautious fava oil, extra may-contain markers', () => {
+  it('"زيت فول" (fava oil) stays Alert (cautious; specialist question)', () => {
+    expect(run(`${LONG_AR}، زيت فول`).outcome).toBe('alert');
+  });
+  it('English may-contain markers', () => {
+    for (const s of [
+      `${LONG_EN}. Traces of fava.`,
+      `${LONG_EN}. Produced in a facility that also processes fava beans.`,
+      `${LONG_EN}, may contain fava`,
+    ]) {
+      const r = run(s);
+      expect(r.outcome).toBe('uncertain');
+      expect(r.matches[0].mayContain).toBe(true);
+    }
+  });
+});
+
+describe('Arabic letter unification in the matching form (ة/ه, ؤ/و, ئ/ي, ى/ي)', () => {
+  // Synthetic test-only rule: these words are not in data/rules.json.
+  const synth = [
+    {
+      ...rules[2],
+      id: 'test-synthetic',
+      variants: [
+        { text: 'حبة', lang: 'ar', needs_native_review: true },
+        { text: 'مؤونة', lang: 'ar', needs_native_review: true },
+        { text: 'فئة', lang: 'ar', needs_native_review: true },
+        { text: 'مصرى', lang: 'ar', needs_native_review: true },
+      ],
+      exclusions: [],
+    },
+  ] as typeof rules;
+  const at = (w: string) => matchIngredients(`${LONG_AR}، ${w}`, synth).outcome;
+  it('ة and ه match each other, both ways', () => {
+    expect(at('حبه')).toBe('uncertain');
+    expect(at('حبة')).toBe('uncertain');
+    expect(matchIngredients(`${LONG_AR}، حبه`, [{ ...synth[0], variants: [{ text: 'حبه', lang: 'ar', needs_native_review: true }] }]).outcome).toBe('uncertain');
+  });
+  it('ؤ matches و', () => expect(at('موونة')).toBe('uncertain'));
+  it('ئ matches ي', () => expect(at('فيه')).toBe('uncertain'));
+  it('ى matches ي', () => expect(at('مصري')).toBe('uncertain'));
+  it('works with a prefix', () => expect(at('بحبه')).toBe('uncertain'));
+  it('does not over-match', () => expect(at('حبل')).toBe('nothing_found'));
+});
+
 describe('grading order: Alert > Uncertain > NothingFound', () => {
   it('alert beats uncertain', () => expect(run(`${LONG_EN}, chickpea, legume flour, fava`).outcome).toBe('alert'));
   it('uncertain beats nothing_found', () => expect(run(`${LONG_EN}, chickpea`).outcome).toBe('uncertain'));
@@ -170,7 +223,7 @@ describe('engine returns data, not sentences', () => {
     const r = run(`${LONG_EN}, fava`);
     expect(Object.keys(r).sort()).toEqual(['draftRules', 'excluded', 'matches', 'outcome']);
     expect(Object.keys(r.matches[0]).sort()).toEqual(
-      ['basis', 'evidenceLevel', 'grade', 'lang', 'matchedText', 'mayContain', 'reason', 'reviewStatus', 'ruleGrade', 'ruleId', 'variant'].sort(),
+      ['basis', 'evidenceLevel', 'grade', 'lang', 'matchedNormalized', 'matchedText', 'mayContain', 'reason', 'reviewStatus', 'ruleGrade', 'ruleId', 'variant'].sort(),
     );
   });
 });
