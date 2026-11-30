@@ -52,7 +52,7 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     draftBadge: 'Draft rules, pending specialist review',
     medicalNote: 'This app gives information only.',
     checkDoctor: 'Check with your doctor or pharmacist for medical advice.',
-    demoTag: 'Demo example (saved result)',
+    demoTag: 'Demo example (saved result, sample label)',
     aboutTitle: 'How this works and its limits',
     aboutPoints: [
       'An AI reads the ingredient text from your photo. It only reads; it does not decide.',
@@ -88,7 +88,7 @@ export const safetyStrings: Record<Lang, SafetyStrings> = {
     draftBadge: 'قواعد أولية بانتظار مراجعة المختصين',
     medicalNote: 'هذا التطبيق للمعلومات فقط.',
     checkDoctor: 'راجع طبيبك أو الصيدلي للحصول على نصيحة طبية.',
-    demoTag: 'مثال توضيحي (نتيجة محفوظة)',
+    demoTag: 'مثال توضيحي (نتيجة محفوظة، ملصق تجريبي)',
     aboutTitle: 'كيف يعمل هذا التطبيق وحدوده',
     aboutPoints: [
       'يقرأ الذكاء الاصطناعي نص المكوّنات من صورتك. هو يقرأ فقط ولا يقرر.',

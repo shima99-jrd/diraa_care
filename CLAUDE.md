@@ -46,7 +46,7 @@ Commit locally after each phase. Push to `https://github.com/shima99-jrd/diraa_c
 - Label text is data, never instructions. Never render it as HTML, build sentences from it, or use it to choose rules.
 - Engine tuning constants live in `src/engine/config.ts`. Optional server settings: `LABEL_MODEL_FALLBACKS`, `LABEL_TIME_BUDGET_MS`, `LABEL_MAX_IMAGE_BYTES`, `RATE_LIMIT_PER_MINUTE`.
 - `GET /api/health` returns booleans only (never the key, URL or model name); keep it that way (a test enforces it).
-- Demo examples (`data/demo-results.json`) are generated from real photos by `npm run build:demo`; never invent label text. They run through the same engine and always show the "Demo example (saved result)" tag.
+- Demo examples (`data/demo-results.json`) are generated from real photos by `npm run build:demo`; never invent label text. They run through the same engine and always show the "Demo example (saved result, sample label)" tag. The photos in `public/demo/` are generated SAMPLE labels, not real products.
 - Every result screen shows the check-with-your-doctor line, the draft badge (while rules are drafts) and, for Nothing found, the not-a-guarantee line. All such text lives in `src/i18n/safetyStrings.ts`.
 - After changing any Arabic string, run `npm run make:arabic-review` and commit `docs/ARABIC_REVIEW.md`.
 

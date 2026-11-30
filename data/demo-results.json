@@ -1,7 +1,25 @@
 {
-  "status": "not generated: put hit.jpg, ambiguous.jpg and nothing.jpg in public/demo/ and run npm run build:demo",
-  "generated_on": null,
-  "model": null,
-  "rules_version": null,
-  "examples": []
+  "generated_on": "2026-11-30",
+  "model": "gemini-3.5-flash-lite",
+  "rules_version": 1,
+  "examples": [
+    {
+      "id": "hit",
+      "photo": "hit.jpg",
+      "text": "Wheat flour, sugar, fava bean flour, palm oil,\nsalt, raising agent, vanilla flavouring.\n\n:اتانوكملا\nةدام،حلم،ليخنلا تيز،لوفلا قيقد،يركس،حمقلا قيقد\nايلينا فلا قهكز،ةعفار.",
+      "engine_outcome": "alert"
+    },
+    {
+      "id": "ambiguous",
+      "photo": "ambiguous.jpg",
+      "text": "Wheat flour, sugar, legume flour, vegetable protein, cocoa powder, palm oil, salt.\n\nالمكونات:\nدقيق القمح، سكر، دقيق البقوليات، بروتين نباتي، مسحوق الكاكاو، زيت النخيل، ملح.",
+      "engine_outcome": "uncertain"
+    },
+    {
+      "id": "nothing",
+      "photo": "nothing.jpg",
+      "text": "Wheat flour, vegetable oil, sugar, salt, yeast, malt extract, natural flavouring.\n\nالمكونات:\nدقيق القمح، زيت نباتي، سكر، ملح، خميرة، مستخلص الشعير، نكهة طبيعية.",
+      "engine_outcome": "nothing_found"
+    }
+  ]
 }

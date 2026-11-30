@@ -94,7 +94,7 @@ flowchart TD
 ### 9. Offline
 - Banner: "You're offline. Only the demo products work right now."
 - Capture button disabled with the note "Scanning needs a connection."
-- Demo items open from cache and show their saved results with a tag "Saved demo result".
+- Demo items open from cache and show their saved results with the tag "Demo example (saved result, sample label)".
 
 ### 10. Settings (small)
 - Language toggle, "Clear my data" ("Remove my profile and history from this phone"), "About this app" (draft-rules statement, not-a-guarantee statement, sources list).

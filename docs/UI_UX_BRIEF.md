@@ -68,7 +68,7 @@ Welcome and profile pick (G6PD selectable; allergies and medicines visible but d
 
 - **Header**: app name, an **About** button (info icon plus text, 48 px) and the language toggle, on every screen.
 - **About screen**: "How this works and its limits" with five short bullets, the draft badge and a Back button.
-- **Demo**: a labelled "Try a demo product" row on Scan, a demo list screen, and "Use a demo example instead" on Error and Retake. Every demo result shows an outlined tag "Demo example (saved result)" above the result card.
+- **Demo**: a labelled "Try a demo product" row on Scan, a demo list screen, and "Use a demo example instead" on Error and Retake. Every demo result shows an outlined tag "Demo example (saved result, sample label)" above the result card (the demo photos are generated sample labels, not real products).
 - **Result footer**: scope line, draft badge, "This app gives information only.", and the bold line "Check with your doctor or pharmacist for medical advice." on every result.
 
 ## 10. Accessibility and checks

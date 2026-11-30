@@ -25,7 +25,7 @@ Notes for the reviewer:
 | 9 | draftBadge | قواعد أولية بانتظار مراجعة المختصين | Draft rules, pending specialist review | Every result, Welcome, Scan and About: draft-rules badge |  |  |
 | 10 | medicalNote | هذا التطبيق للمعلومات فقط. | This app gives information only. | Result screen: information-only line |  |  |
 | 11 | checkDoctor | راجع طبيبك أو الصيدلي للحصول على نصيحة طبية. | Check with your doctor or pharmacist for medical advice. | Result screen and About: check-with-doctor line |  |  |
-| 12 | demoTag | مثال توضيحي (نتيجة محفوظة) | Demo example (saved result) | Demo results: tag that says it is a saved example |  |  |
+| 12 | demoTag | مثال توضيحي (نتيجة محفوظة، ملصق تجريبي) | Demo example (saved result, sample label) | Demo results: tag that says it is a saved example |  |  |
 | 13 | aboutTitle | كيف يعمل هذا التطبيق وحدوده | How this works and its limits | About screen: title (also the About button name for screen readers) |  |  |
 | 14 | aboutPoints[1] | يقرأ الذكاء الاصطناعي نص المكوّنات من صورتك. هو يقرأ فقط ولا يقرر. | An AI reads the ingredient text from your photo. It only reads; it does not decide. | About screen: bullet list |  |  |
 | 15 | aboutPoints[2] | قواعد ثابتة هي التي تحدد ما يُنبَّه إليه. هذه القواعد أولية وبانتظار مراجعة المختصين. | Fixed rules decide what to flag. The rules are drafts, pending specialist review. | About screen: bullet list |  |  |

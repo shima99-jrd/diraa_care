@@ -135,6 +135,23 @@ for (const lang of ['en', 'ar'] as const) {
   });
 }
 
+describe('demo tag wording (the demo photos are generated sample labels, not real products)', () => {
+  it('says "sample label" in English and Arabic', () => {
+    expect(safetyStrings.en.demoTag).toBe('Demo example (saved result, sample label)');
+    expect(safetyStrings.ar.demoTag).toBe('مثال توضيحي (نتيجة محفوظة، ملصق تجريبي)');
+  });
+  it('every saved demo result in the real data shows that tag', () => {
+    for (const [i] of bundledDemo.entries()) {
+      profile('en');
+      const r = render(<App services={{ ...services(async () => ok(EN)), demo: bundledDemo }} />);
+      fireEvent.click(screen.getByText(uiStrings.en.tryDemo));
+      fireEvent.click(screen.getByText(`${uiStrings.en.demoProduct} ${i + 1}`));
+      expect(screen.getByTestId('demo-tag').textContent).toBe('Demo example (saved result, sample label)');
+      r.unmount();
+    }
+  });
+});
+
 describe('no demo examples saved yet', () => {
   it('the demo row and the demo offers are hidden (nothing is invented)', async () => {
     profile('en');

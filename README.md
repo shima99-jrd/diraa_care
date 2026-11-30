@@ -67,7 +67,7 @@ It sends each photo to each configured model on its own (no fallback chain) and 
 
 ## Demo examples (Plan B)
 
-The app has a **Try a demo product** row: three saved examples that run through the same rules engine with no network (each result carries the tag "Demo example (saved result)"). They are generated from your three photos, never typed by hand:
+The app has a **Try a demo product** row: three saved examples that run through the same rules engine with no network (each result carries the tag "Demo example (saved result, sample label)"). They are generated from the three photos in `public/demo/`, which are generated sample labels, not real products. The text is never typed by hand:
 
 ```powershell
 # put hit.jpg, ambiguous.jpg and nothing.jpg in public/demo/, then:
