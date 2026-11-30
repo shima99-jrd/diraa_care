@@ -20,7 +20,8 @@ export type ProviderErrorKind =
   | 'model_rejected' // provider does not know the model name
   | 'auth' // provider rejected the key
   | 'provider_error' // 5xx, network failure, other 4xx
-  | 'invalid_output'; // not valid JSON / wrong shape, even after one retry
+  | 'invalid_output' // not valid JSON / wrong shape, even after one retry
+  | 'cancelled'; // the caller stopped this attempt because another one already answered
 
 export class ProviderError extends Error {
   constructor(
@@ -91,6 +92,16 @@ async function mapHttpError(resp: Response): Promise<ProviderError> {
   return new ProviderError('provider_error', status);
 }
 
+/** One provider attempt, for the function log: which model, how long it took, how much time it was allowed,
+ *  and the result ('ok' or the error kind, plus the HTTP status when there is one). Never any text or image. */
+export interface Attempt {
+  model: string;
+  ms: number;
+  budgetMs: number;
+  result: string;
+  status?: number;
+}
+
 /** Errors that make the chain move on to the next model: provider busy (503), rate limited (429), timeout. */
 function isFallbackWorthy(e: ProviderError): boolean {
   return e.kind === 'timeout' || e.kind === 'rate_limited' || (e.kind === 'provider_error' && e.status === 503);
@@ -108,6 +119,7 @@ export async function readLabelChain(
   cfg: ServerConfig,
   fetchImpl: typeof fetch = fetch,
   now: () => number = Date.now,
+  onAttempt?: (a: Attempt) => void,
 ): Promise<{ result: ReadResult; model: string }> {
   const models = [cfg.model, ...cfg.fallbacks];
   const deadline = now() + cfg.timeoutMs;
@@ -116,11 +128,14 @@ export async function readLabelChain(
     const remaining = deadline - now();
     if (remaining <= 0) break;
     const share = Math.max(1, Math.floor(remaining / (models.length - i)));
+    const started = now();
     try {
       const result = await readLabel(image, { ...cfg, model: models[i], timeoutMs: share }, fetchImpl);
+      onAttempt?.({ model: models[i], ms: now() - started, budgetMs: share, result: 'ok' });
       return { result, model: models[i] };
     } catch (e) {
       if (!(e instanceof ProviderError)) throw e;
+      onAttempt?.({ model: models[i], ms: now() - started, budgetMs: share, result: e.kind, ...(e.status ? { status: e.status } : {}) });
       last = e;
       if (!isFallbackWorthy(e)) throw e;
     }
@@ -133,7 +148,7 @@ export async function readLabel(
   image: { bytes: Uint8Array; mimeType: ImageMime },
   cfg: ServerConfig,
   fetchImpl: typeof fetch = fetch,
-  opts: { systemPrompt?: string } = {},
+  opts: { systemPrompt?: string; signal?: AbortSignal } = {},
 ): Promise<ReadResult> {
   const dataUrl = `data:${image.mimeType};base64,${Buffer.from(image.bytes).toString('base64')}`;
   // The request carries the model name, the fixed prompt and the image. Nothing else (no profile).
@@ -162,9 +177,10 @@ export async function readLabel(
         method: 'POST',
         headers: { 'content-type': 'application/json', authorization: `Bearer ${cfg.apiKey}` },
         body,
-        signal: AbortSignal.timeout(remaining),
+        signal: opts.signal ? AbortSignal.any([AbortSignal.timeout(remaining), opts.signal]) : AbortSignal.timeout(remaining),
       });
     } catch (e) {
+      if (opts.signal?.aborted) throw new ProviderError('cancelled');
       const name = (e as { name?: string })?.name;
       throw new ProviderError(name === 'TimeoutError' || name === 'AbortError' ? 'timeout' : 'provider_error');
     }
@@ -175,6 +191,7 @@ export async function readLabel(
       const json = (await resp.json()) as { choices?: Array<{ message?: { content?: unknown } }> };
       content = json?.choices?.[0]?.message?.content;
     } catch (e) {
+      if (opts.signal?.aborted) throw new ProviderError('cancelled');
       const name = (e as { name?: string })?.name;
       if (name === 'TimeoutError' || name === 'AbortError') throw new ProviderError('timeout');
       content = undefined; // unreadable body counts as invalid output

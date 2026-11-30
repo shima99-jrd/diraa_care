@@ -9,7 +9,7 @@ import { ConfigError, loadConfig, type ServerConfig } from './config.js';
 import { ProviderError, type ImageMime } from './labelProvider.js';
 import { RateLimiter, stats } from './rateLimit.js';
 import { serverRules } from './rules.js';
-import { readLabelVerified } from './verifiedRead.js';
+import { readLabelVerified, type PassAttempt } from './verifiedRead.js';
 import type { Rule } from '../engine/schema.js';
 
 export interface Deps {
@@ -87,8 +87,10 @@ export async function handleReadLabel(req: Request, deps: Deps): Promise<Respons
   const log = deps.log ?? ((e) => console.log(JSON.stringify(e)));
   let model: string | null = null;
   let reads = 0; // provider reads made for this scan (1, or 2 when Nothing found needed a second read)
+  // Every provider attempt of this scan: model, time used, time allowed, result kind. No text, no image.
+  const attempts: PassAttempt[] = [];
   const done = (status: number, outcome: string, res: Response) => {
-    log({ event: 'read-label', status, outcome, latencyMs: Date.now() - started, model, reads, requests: stats.requests, providerCalls: stats.providerCalls });
+    log({ event: 'read-label', status, outcome, latencyMs: Date.now() - started, model, reads, attempts, requests: stats.requests, providerCalls: stats.providerCalls });
     return res;
   };
 
@@ -123,7 +125,7 @@ export async function handleReadLabel(req: Request, deps: Deps): Promise<Respons
 
   try {
     stats.providerCalls += 1;
-    const { result, model: used, verify } = await readLabelVerified({ bytes, mimeType: real }, cfg, deps.rules ?? serverRules, deps.fetchImpl);
+    const { result, model: used, verify } = await readLabelVerified({ bytes, mimeType: real }, cfg, deps.rules ?? serverRules, deps.fetchImpl, Date.now, (a) => attempts.push(a));
     model = used; // log which model actually answered (never sent to the client)
     reads = verify === undefined ? 1 : 2;
     // Response is { text, legible } whatever the label said, plus verify (the second read, or null if it

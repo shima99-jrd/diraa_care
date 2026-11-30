@@ -318,7 +318,7 @@ describe('privacy', () => {
     expect(everything).not.toContain('203.0.113.99');
     expect(everything).not.toContain(FAKE_ENV.LABEL_API_KEY);
     expect(everything).not.toContain('/9j/'); // base64 of a JPEG start
-    expect(Object.keys(logs[0]).sort()).toEqual(['event', 'latencyMs', 'model', 'outcome', 'providerCalls', 'reads', 'requests', 'status']);
+    expect(Object.keys(logs[0]).sort()).toEqual(['attempts', 'event', 'latencyMs', 'model', 'outcome', 'providerCalls', 'reads', 'requests', 'status']);
     expect(logs[0].model).toBe('test-model');
   });
   it('the profile is never sent to the provider', async () => {

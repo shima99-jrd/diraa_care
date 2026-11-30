@@ -64,11 +64,12 @@ describe('the same values appear everywhere they are documented', () => {
   it('the pre-demo checklist has the "check LABEL_MODEL and LABEL_MODEL_FALLBACKS in Vercel" line', () => {
     expect(read('docs/DEMO_RUNBOOK.md')).toMatch(/Check `LABEL_MODEL` and `LABEL_MODEL_FALLBACKS` in Vercel/);
   });
-  it('the runbook quotes the expected latency: one read for Alert and Uncertain, two reads for Nothing found, about 2.5 s', () => {
+  it('the runbook and the TRD quote the measured latency: one read for Alert and Uncertain, two reads for Nothing found, 2.6 to 4.7 s (median 4.1 s) on the live site', () => {
     const t = read('docs/DEMO_RUNBOOK.md');
     expect(t).toMatch(/one read/i);
     expect(t).toMatch(/two reads/i);
-    expect(t).toContain('2.5 s');
-    expect(read('docs/TRD.md')).toContain('about 2.5 s in total');
+    expect(t).toContain('median 4.1 s');
+    expect(read('docs/TRD.md')).toContain('median 4.1 s');
+    expect(read('docs/TRD.md')).toContain('SECOND_READ_HEDGE_MS');
   });
 });
