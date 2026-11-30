@@ -122,6 +122,8 @@ const WORDING_MEANING: Record<string, string> = {
   'حليب': 'milk', 'لاكتوز': 'lactose', 'بيض': 'egg', 'مكسرات': 'nuts', 'لوز': 'almond', 'بندق': 'hazelnut', 'كاجو': 'cashew', 'بيكان': 'pecan',
   'جوز البرازيل': 'Brazil nut', 'فستق حلبي': 'pistachio', 'مكاديميا': 'macadamia', 'قمح': 'wheat', 'صويا': 'soy', 'سمك': 'fish', 'أسماك': 'fish (plural)',
   'قشريات': 'crustaceans', 'رخويات': 'molluscs', 'سمسم': 'sesame',
+  'ليسيثين الصويا': 'soy lecithin', 'ليسيتين الصويا': 'soy lecithin (alternative spelling)', 'مصل اللبن': 'whey', 'كازين': 'casein', 'كازينات': 'caseinate', 'زبدة': 'butter', 'كريمة': 'cream', 'قشدة': 'cream (clotted / dairy cream)',
+  'روبيان': 'shrimp / prawn', 'جمبري': 'shrimp / prawn', 'سلطعون': 'crab', 'كركند': 'lobster / crayfish',
 };
 const MARKER_MEANING: Record<string, string> = { 'قد يحتوي': 'may contain', 'قد تحتوي': 'may contain (feminine form)', 'اثار من': 'traces of' };
 const PREFIX_MEANING: Record<string, string> = { 'وبال': 'and + with + the', 'وال': 'and + the', 'بال': 'with/in + the', 'لل': 'for + the', 'ال': 'the', 'و': 'and', 'ب': 'with / in', 'ل': 'for / to' };

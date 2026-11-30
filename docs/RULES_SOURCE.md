@@ -54,3 +54,10 @@ Generic Arabic words (for example "جوز" which also means coconut in "جوز �
 ### Arabic
 
 Every Arabic wording, name and explanation in the allergen and medicine rules is a DRAFT translation by the engineer and needs native review (see `docs/ARABIC_REVIEW.md`).
+### Owner-approved label-term synonyms (30 Nov 2026, later the same day)
+
+The founder approved these as label-term synonyms of the existing EU Annex II entries. They add matching words only, not new medical claims. Each is a variant flagged `annex_synonym` on the existing rule; `source_quote` is still the Annex II entry; rules stay `draft`; Arabic equivalents are drafts needing native review.
+- **Soybeans** (`allergy-soy`): soy, soya, soy lecithin, soya lecithin. Arabic: ليسيثين الصويا, ليسيتين الصويا.
+- **Milk** (`allergy-milk`): whey, casein, caseinate, butter, cream (lactose was already in the entry). Arabic: مصل اللبن, كازين, كازينات, زبدة, كريمة, قشدة.
+- **Crustaceans** (`allergy-shellfish`): shrimp, prawn, crab, lobster, crayfish. Arabic: روبيان, جمبري, سلطعون, كركند.
+This supersedes the "Known limits" list above for these words (soy, soya, soy lecithin, whey, casein, butter, cream, shrimp, prawn, crab, lobster). Still not matched: cheese, squid, salmon, tuna, tahini, durum, semolina. Side effect of "butter": cocoa butter and shea butter match for a milk allergy (an extra Alert, not a miss).

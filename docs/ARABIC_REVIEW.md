@@ -168,171 +168,183 @@ Notes for the reviewer:
 | 127 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحليب ومنتجاته (بما في ذلك اللاكتوز)». | EU Regulation (EU) No 1169/2011, Annex II lists “Milk and products thereof (including lactose)” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
 | 128 | variant | حليب | milk | Matching: Arabic wording that triggers this rule |  |  |
 | 129 | variant | لاكتوز | lactose | Matching: Arabic wording that triggers this rule |  |  |
+| 130 | variant | مصل اللبن | whey | Matching: Arabic wording that triggers this rule |  |  |
+| 131 | variant | كازين | casein | Matching: Arabic wording that triggers this rule |  |  |
+| 132 | variant | كازينات | caseinate | Matching: Arabic wording that triggers this rule |  |  |
+| 133 | variant | زبدة | butter | Matching: Arabic wording that triggers this rule |  |  |
+| 134 | variant | كريمة | cream | Matching: Arabic wording that triggers this rule |  |  |
+| 135 | variant | قشدة | cream (clotted / dairy cream) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-egg
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 130 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «البيض ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Eggs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 131 | variant | بيض | egg | Matching: Arabic wording that triggers this rule |  |  |
+| 136 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «البيض ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Eggs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 137 | variant | بيض | egg | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-peanut
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 132 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الفول السوداني ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Peanuts and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 133 | variant | فول سوداني | peanut (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 138 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الفول السوداني ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Peanuts and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 139 | variant | فول سوداني | peanut (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-tree_nuts
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 134 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «المكسرات، وهي: اللوز والبندق والجوز والكاجو والبيكان وجوز البرازيل والفستق الحلبي والمكاديميا، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 135 | variant | مكسرات | nuts | Matching: Arabic wording that triggers this rule |  |  |
-| 136 | variant | لوز | almond | Matching: Arabic wording that triggers this rule |  |  |
-| 137 | variant | بندق | hazelnut | Matching: Arabic wording that triggers this rule |  |  |
-| 138 | variant | كاجو | cashew | Matching: Arabic wording that triggers this rule |  |  |
-| 139 | variant | بيكان | pecan | Matching: Arabic wording that triggers this rule |  |  |
-| 140 | variant | جوز البرازيل | Brazil nut | Matching: Arabic wording that triggers this rule |  |  |
-| 141 | variant | فستق حلبي | pistachio | Matching: Arabic wording that triggers this rule |  |  |
-| 142 | variant | مكاديميا | macadamia | Matching: Arabic wording that triggers this rule |  |  |
+| 140 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «المكسرات، وهي: اللوز والبندق والجوز والكاجو والبيكان وجوز البرازيل والفستق الحلبي والمكاديميا، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Nuts, namely: almonds (Amygdalus communis L.), hazelnuts (Corylus avellana), walnuts (Juglans regia), cashews (Anacardium occidentale), pecan nuts (Carya illinoinensis (Wangenh.) K. Koch), Brazil nuts (Bertholletia excelsa), pistachio nuts (Pistacia vera), macadamia or Queensland nuts (Macadamia ternifolia), and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 141 | variant | مكسرات | nuts | Matching: Arabic wording that triggers this rule |  |  |
+| 142 | variant | لوز | almond | Matching: Arabic wording that triggers this rule |  |  |
+| 143 | variant | بندق | hazelnut | Matching: Arabic wording that triggers this rule |  |  |
+| 144 | variant | كاجو | cashew | Matching: Arabic wording that triggers this rule |  |  |
+| 145 | variant | بيكان | pecan | Matching: Arabic wording that triggers this rule |  |  |
+| 146 | variant | جوز البرازيل | Brazil nut | Matching: Arabic wording that triggers this rule |  |  |
+| 147 | variant | فستق حلبي | pistachio | Matching: Arabic wording that triggers this rule |  |  |
+| 148 | variant | مكاديميا | macadamia | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-wheat
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 143 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحبوب المحتوية على الغلوتين، وهي: القمح والجاودار والشعير والشوفان والسبلت والكاموت أو سلالاتها الهجينة، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 144 | variant | قمح | wheat | Matching: Arabic wording that triggers this rule |  |  |
+| 149 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «الحبوب المحتوية على الغلوتين، وهي: القمح والجاودار والشعير والشوفان والسبلت والكاموت أو سلالاتها الهجينة، ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Cereals containing gluten, namely: wheat, rye, barley, oats, spelt, kamut or their hybridised strains, and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 150 | variant | قمح | wheat | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-soy
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 145 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «فول الصويا ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Soybeans and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 146 | variant | فول الصويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
-| 147 | variant | فول صويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
-| 148 | variant | صويا | soy | Matching: Arabic wording that triggers this rule |  |  |
+| 151 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «فول الصويا ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Soybeans and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 152 | variant | فول الصويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 153 | variant | فول صويا | soybean (excluded: not fava) | Matching: Arabic wording that triggers this rule |  |  |
+| 154 | variant | صويا | soy | Matching: Arabic wording that triggers this rule |  |  |
+| 155 | variant | ليسيثين الصويا | soy lecithin | Matching: Arabic wording that triggers this rule |  |  |
+| 156 | variant | ليسيتين الصويا | soy lecithin (alternative spelling) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-fish
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 149 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «السمك ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Fish and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 150 | variant | سمك | fish | Matching: Arabic wording that triggers this rule |  |  |
-| 151 | variant | أسماك | fish (plural) | Matching: Arabic wording that triggers this rule |  |  |
+| 157 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «السمك ومنتجاته». | EU Regulation (EU) No 1169/2011, Annex II lists “Fish and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 158 | variant | سمك | fish | Matching: Arabic wording that triggers this rule |  |  |
+| 159 | variant | أسماك | fish (plural) | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-shellfish
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 152 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «القشريات ومنتجاتها؛ الرخويات ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Crustaceans and products thereof; Molluscs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 153 | variant | قشريات | crustaceans | Matching: Arabic wording that triggers this rule |  |  |
-| 154 | variant | رخويات | molluscs | Matching: Arabic wording that triggers this rule |  |  |
+| 160 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «القشريات ومنتجاتها؛ الرخويات ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Crustaceans and products thereof; Molluscs and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 161 | variant | قشريات | crustaceans | Matching: Arabic wording that triggers this rule |  |  |
+| 162 | variant | رخويات | molluscs | Matching: Arabic wording that triggers this rule |  |  |
+| 163 | variant | روبيان | shrimp / prawn | Matching: Arabic wording that triggers this rule |  |  |
+| 164 | variant | جمبري | shrimp / prawn | Matching: Arabic wording that triggers this rule |  |  |
+| 165 | variant | سلطعون | crab | Matching: Arabic wording that triggers this rule |  |  |
+| 166 | variant | كركند | lobster / crayfish | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Rules (data/rules.json): allergy-sesame
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 155 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «بذور السمسم ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Sesame seeds and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
-| 156 | variant | سمسم | sesame | Matching: Arabic wording that triggers this rule |  |  |
+| 167 | explanation_ar | تدرج اللائحة الأوروبية (EU) رقم 1169/2011، الملحق II (ترجمة أولية بانتظار مراجعة ناطق أصلي)، ضمن المواد المسببة للحساسية أو عدم التحمل: «بذور السمسم ومنتجاتها». | EU Regulation (EU) No 1169/2011, Annex II lists “Sesame seeds and products thereof” among the substances causing allergies or intolerances. | Result card: reason text |  |  |
+| 168 | variant | سمسم | sesame | Matching: Arabic wording that triggers this rule |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-dapsone
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 157 | active_ingredient_ar | دابسون | dapsone | Not shown yet (the matched wording is shown instead) |  |  |
-| 158 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «دابسون وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “dapsone and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 159 | name | دابسون | dapsone | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 169 | active_ingredient_ar | دابسون | dapsone | Not shown yet (the matched wording is shown instead) |  |  |
+| 170 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «دابسون وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “dapsone and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 171 | name | دابسون | dapsone | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-methylene-blue
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 160 | active_ingredient_ar | أزرق الميثيلين | methylene blue | Not shown yet (the matched wording is shown instead) |  |  |
-| 161 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق الميثيلين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “methylene blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 162 | name | أزرق الميثيلين | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
-| 163 | name | ميثيلين بلو | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 172 | active_ingredient_ar | أزرق الميثيلين | methylene blue | Not shown yet (the matched wording is shown instead) |  |  |
+| 173 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق الميثيلين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “methylene blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 174 | name | أزرق الميثيلين | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 175 | name | ميثيلين بلو | methylene blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-nitrofurantoin
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 164 | active_ingredient_ar | نيتروفورانتوين | nitrofurantoin | Not shown yet (the matched wording is shown instead) |  |  |
-| 165 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «نيتروفورانتوين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “nitrofurantoin and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 166 | name | نيتروفورانتوين | nitrofurantoin | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 176 | active_ingredient_ar | نيتروفورانتوين | nitrofurantoin | Not shown yet (the matched wording is shown instead) |  |  |
+| 177 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «نيتروفورانتوين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “nitrofurantoin and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 178 | name | نيتروفورانتوين | nitrofurantoin | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-pegloticase
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 167 | active_ingredient_ar | بيغلوتيكاز | pegloticase | Not shown yet (the matched wording is shown instead) |  |  |
-| 168 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بيغلوتيكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “pegloticase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 169 | name | بيغلوتيكاز | pegloticase | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 179 | active_ingredient_ar | بيغلوتيكاز | pegloticase | Not shown yet (the matched wording is shown instead) |  |  |
+| 180 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بيغلوتيكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “pegloticase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 181 | name | بيغلوتيكاز | pegloticase | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-primaquine
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 170 | active_ingredient_ar | بريماكين | primaquine | Not shown yet (the matched wording is shown instead) |  |  |
-| 171 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بريماكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “primaquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 172 | name | بريماكين | primaquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 182 | active_ingredient_ar | بريماكين | primaquine | Not shown yet (the matched wording is shown instead) |  |  |
+| 183 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «بريماكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “primaquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 184 | name | بريماكين | primaquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-rasburicase
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 173 | active_ingredient_ar | راسبوريكاز | rasburicase | Not shown yet (the matched wording is shown instead) |  |  |
-| 174 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «راسبوريكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “rasburicase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 175 | name | راسبوريكاز | rasburicase | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 185 | active_ingredient_ar | راسبوريكاز | rasburicase | Not shown yet (the matched wording is shown instead) |  |  |
+| 186 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «راسبوريكاز وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “rasburicase and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 187 | name | راسبوريكاز | rasburicase | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-tafenoquine
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 176 | active_ingredient_ar | تافينوكين | tafenoquine | Not shown yet (the matched wording is shown instead) |  |  |
-| 177 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «تافينوكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “tafenoquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 178 | name | تافينوكين | tafenoquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 188 | active_ingredient_ar | تافينوكين | tafenoquine | Not shown yet (the matched wording is shown instead) |  |  |
+| 189 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «تافينوكين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “tafenoquine and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 190 | name | تافينوكين | tafenoquine | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Medicine rules (data/medicine-rules.json): g6pd-med-toluidine-blue
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 179 | active_ingredient_ar | أزرق التولويدين | toluidine blue | Not shown yet (the matched wording is shown instead) |  |  |
-| 180 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق التولويدين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “toluidine blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
-| 181 | name | أزرق التولويدين | toluidine blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
+| 191 | active_ingredient_ar | أزرق التولويدين | toluidine blue | Not shown yet (the matched wording is shown instead) |  |  |
+| 192 | explanation_ar | تدرج إرشادات CPIC الخاصة بالأدوية في سياق النمط الجيني لإنزيم G6PD (ترجمة أولية بانتظار مراجعة ناطق أصلي) «أزرق التولويدين وG6PD» ضمن «التوصيات القابلة للتنفيذ». | CPIC: Expanded Clinical Pharmacogenetics Implementation Consortium Guideline for Medication Use in the Context of G6PD Genotype, lists “toluidine blue and G6PD” under “With Actionable Recommendations”. | Medicine result card: reason text |  |  |
+| 193 | name | أزرق التولويدين | toluidine blue | Matching: Arabic name that counts as this medicine ingredient |  |  |
 
 ## Matching lists (src/engine/normalize.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 182 | may-contain marker | قد يحتوي | may contain | Matching: starts the "may contain" part of a label |  |  |
-| 183 | may-contain marker | قد تحتوي | may contain (feminine form) | Matching: starts the "may contain" part of a label |  |  |
-| 184 | may-contain marker | اثار من | traces of | Matching: starts the "may contain" part of a label |  |  |
-| 185 | heading word | المكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
-| 186 | heading word | مكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
-| 187 | prefix | وبال | and + with + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 188 | prefix | وال | and + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 189 | prefix | بال | with/in + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 190 | prefix | لل | for + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 191 | prefix | ال | the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 192 | prefix | و | and | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 193 | prefix | ب | with / in | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
-| 194 | prefix | ل | for / to | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 194 | may-contain marker | قد يحتوي | may contain | Matching: starts the "may contain" part of a label |  |  |
+| 195 | may-contain marker | قد تحتوي | may contain (feminine form) | Matching: starts the "may contain" part of a label |  |  |
+| 196 | may-contain marker | اثار من | traces of | Matching: starts the "may contain" part of a label |  |  |
+| 197 | heading word | المكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
+| 198 | heading word | مكونات | ingredients | Matching: heading before the ingredient list, ignored |  |  |
+| 199 | prefix | وبال | and + with + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 200 | prefix | وال | and + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 201 | prefix | بال | with/in + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 202 | prefix | لل | for + the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 203 | prefix | ال | the | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 204 | prefix | و | and | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 205 | prefix | ب | with / in | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
+| 206 | prefix | ل | for / to | Matching: prefix removed so "الفول", "بالفول", "للفول" match "فول" |  |  |
 
 ## Forbidden-word list (src/engine/safetyWords.ts)
 
 | # | Key | Arabic text | English meaning | Where it appears | Approved? | Correction |
 | --- | --- | --- | --- | --- | --- | --- |
-| 195 | forbidden word | امن | safe / secure | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 196 | forbidden word | امنه | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 197 | forbidden word | امنة | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 198 | forbidden word | امنين | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 199 | forbidden word | امنون | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 200 | forbidden word | مامون | trusted / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 201 | forbidden word | مامونه | trusted / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 202 | forbidden word | امان | safety / security | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 203 | forbidden word | سالم | sound / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 204 | forbidden word | سالمه | sound / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
-| 205 | forbidden word | سليم | sound / healthy | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 207 | forbidden word | امن | safe / secure | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 208 | forbidden word | امنه | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 209 | forbidden word | امنة | safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 210 | forbidden word | امنين | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 211 | forbidden word | امنون | safe (pl.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 212 | forbidden word | مامون | trusted / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 213 | forbidden word | مامونه | trusted / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 214 | forbidden word | امان | safety / security | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 215 | forbidden word | سالم | sound / safe | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 216 | forbidden word | سالمه | sound / safe (f.) | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
+| 217 | forbidden word | سليم | sound / healthy | Never shown. A test fails if any of these appears in the app text (normalised spelling). |  |  |
 
-Total: 205 Arabic strings.
+Total: 217 Arabic strings.

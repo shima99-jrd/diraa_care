@@ -26,6 +26,8 @@ export const VariantSchema = Wording.extend({
    * downgrade the match from the rule's grade to 'uncertain'. Used for bare Arabic "فول".
    */
   unknown_follower: z.literal('uncertain').optional(),
+  /** Owner-approved label-term synonym of the rule's source entry (a matching word only, not a new medical claim). */
+  annex_synonym: z.boolean().optional(),
 });
 
 /** An exclusion is a phrase that must NOT count as a match (e.g. Arabic peanut / soybean). */

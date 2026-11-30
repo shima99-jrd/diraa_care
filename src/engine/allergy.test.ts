@@ -90,6 +90,45 @@ describe('matching follows the profile', () => {
   });
 });
 
+describe('approved label-term synonyms match (and keep the safety rules)', () => {
+  const hit = (text: string, a: string) => matchIngredients(`${pad}, ${text}`, profile(false, [a]), { legible: true });
+  it('soy: soy lecithin, soya lecithin, soya, soy are Alerts for a soy allergy', () => {
+    for (const w of ['soy lecithin', 'soya lecithin', 'soya', 'soy flour', 'emulsifier (soy lecithin)']) expect(hit(w, 'soy').outcome, w).toBe('alert');
+    expect(hit('soy lecithin', 'soy').matches[0].ruleId).toBe('allergy-soy');
+  });
+  it('milk: whey, casein, caseinate, butter, cream, lactose', () => {
+    for (const w of ['whey powder', 'casein', 'sodium caseinate', 'butter', 'cream', 'lactose']) expect(hit(w, 'milk').outcome, w).toBe('alert');
+  });
+  it('shellfish: shrimp, prawn, crab, lobster, crayfish (and plurals)', () => {
+    for (const w of ['shrimp', 'prawns', 'crab extract', 'lobster', 'crayfish']) expect(hit(w, 'shellfish').outcome, w).toBe('alert');
+  });
+  it('Arabic equivalents match, also with the article', () => {
+    expect(matchIngredients('المكونات: سكر، ملح، ليسيثين الصويا، نكهة', profile(false, ['soy']), { legible: true }).outcome).toBe('alert');
+    expect(matchIngredients('المكونات: سكر، ملح، مصل اللبن، نكهة', profile(false, ['milk']), { legible: true }).outcome).toBe('alert');
+    expect(matchIngredients('المكونات: سكر، ملح، الكازين، نكهة', profile(false, ['milk']), { legible: true }).outcome).toBe('alert');
+    expect(matchIngredients('المكونات: سكر، ملح، روبيان مجفف، نكهة', profile(false, ['shellfish']), { legible: true }).outcome).toBe('alert');
+  });
+  it('they only apply to the profile that selected the allergen', () => {
+    expect(hit('soy lecithin', 'milk').outcome).toBe('nothing_found');
+    expect(matchIngredients(`${pad}, whey powder, shrimp`, profile(true), { legible: true }).outcome).toBe('nothing_found');
+  });
+  it('in a "may contain" line they are Uncertain, never Alert', () => {
+    const r = matchIngredients(`${pad}. May contain traces of whey, shrimp`, profile(false, ['milk', 'shellfish']), { legible: true });
+    expect(r.outcome).toBe('uncertain');
+    expect(r.matches.every((m) => m.grade === 'uncertain' && m.mayContain)).toBe(true);
+  });
+  it('Nothing found still needs the second read and keeps the not-a-guarantee line', () => {
+    const rules = profile(false, ['soy', 'milk', 'shellfish']);
+    const clean = { text: `${pad}, cocoa mass`, legible: true };
+    expect(combineReads(clean, undefined, rules).outcome).toBe('retake');
+    expect(combineReads(clean, clean, rules).outcome).toBe('nothing_found');
+    expect(combineReads(clean, { text: `${pad}, soy lecithin`, legible: true }, rules).outcome).toBe('alert');
+  });
+  it('known side effect, kept as approved: "cocoa butter" matches butter for a milk allergy (an extra alert, not a miss)', () => {
+    expect(hit('cocoa butter', 'milk').outcome).toBe('alert');
+  });
+});
+
 describe('allergen rules come only from the approved source (EU Regulation 1169/2011, Annex II)', () => {
   const rules = all.filter((r) => r.condition.startsWith('allergy:'));
   it('each has the EUR-Lex URL, a quote, "Not reviewed" evidence (the source states none) and an explanation built from the quote', () => {
@@ -105,7 +144,21 @@ describe('allergen rules come only from the approved source (EU Regulation 1169/
   });
   it('every English wording is a word that appears in the quoted Annex II entry (no outside knowledge)', () => {
     for (const r of rules)
-      for (const v of r.variants.filter((x) => x.lang === 'en')) expect(r.source_quote!.toLowerCase(), `${r.id}: ${v.text}`).toContain(v.text.toLowerCase());
+      for (const v of r.variants.filter((x) => x.lang === 'en' && !x.annex_synonym)) expect(r.source_quote!.toLowerCase(), `${r.id}: ${v.text}`).toContain(v.text.toLowerCase());
+  });
+  it('the owner-approved label-term synonyms (30 Nov 2026) are exactly these, flagged, on the existing rules, with the Annex II quote unchanged', () => {
+    const syn = (id: string) => rules.find((r) => r.id === id)!.variants.filter((v) => v.annex_synonym);
+    expect(syn('allergy-soy').filter((v) => v.lang === 'en').map((v) => v.text)).toEqual(['soy', 'soya', 'soy lecithin', 'soya lecithin']);
+    expect(syn('allergy-milk').filter((v) => v.lang === 'en').map((v) => v.text)).toEqual(['whey', 'casein', 'caseinate', 'butter', 'cream']); // lactose is in the Annex II entry itself
+    expect(syn('allergy-shellfish').filter((v) => v.lang === 'en').map((v) => v.text)).toEqual(['shrimp', 'prawn', 'crab', 'lobster', 'crayfish']);
+    expect(rules.filter((r) => r.variants.some((v) => v.annex_synonym)).map((r) => r.id).sort()).toEqual(['allergy-milk', 'allergy-shellfish', 'allergy-soy']);
+    for (const r of rules) {
+      expect(r.review_status).toBe('draft');
+      for (const v of r.variants.filter((x) => x.annex_synonym && x.lang === 'ar')) expect(v.needs_native_review).toBe(true);
+    }
+    expect(rules.find((r) => r.id === 'allergy-soy')!.source_quote).toBe('Soybeans and products thereof');
+    expect(rules.find((r) => r.id === 'allergy-milk')!.source_quote).toBe('Milk and products thereof (including lactose)');
+    expect(rules.find((r) => r.id === 'allergy-shellfish')!.source_quote).toBe('Crustaceans and products thereof; Molluscs and products thereof');
   });
   it('Arabic wordings are drafts for native review', () => {
     for (const r of rules) for (const v of r.variants.filter((x) => x.lang === 'ar')) expect(v.needs_native_review).toBe(true);

@@ -183,6 +183,67 @@
           "text": "لاكتوز",
           "lang": "ar",
           "needs_native_review": true
+        },
+        {
+          "text": "whey",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "casein",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "caseinate",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "butter",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "cream",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "مصل اللبن",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "كازين",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "كازينات",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "زبدة",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "كريمة",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "قشدة",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
         }
       ],
       "exclusions": [],
@@ -419,6 +480,38 @@
           "text": "صويا",
           "lang": "ar",
           "needs_native_review": true
+        },
+        {
+          "text": "soy",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "soya",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "soy lecithin",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "soya lecithin",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "ليسيثين الصويا",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "ليسيتين الصويا",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
         }
       ],
       "exclusions": [],
@@ -495,6 +588,55 @@
           "text": "رخويات",
           "lang": "ar",
           "needs_native_review": true
+        },
+        {
+          "text": "shrimp",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "prawn",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "crab",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "lobster",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "crayfish",
+          "lang": "en",
+          "annex_synonym": true
+        },
+        {
+          "text": "روبيان",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "جمبري",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "سلطعون",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
+        },
+        {
+          "text": "كركند",
+          "lang": "ar",
+          "needs_native_review": true,
+          "annex_synonym": true
         }
       ],
       "exclusions": [],
